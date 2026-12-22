@@ -382,6 +382,15 @@
 #define DOD3_A_SYSTEM_SETTINGS_DATA    0x01A12E0Cu
 #endif
 
+/* The title ID the build plays: the Asian release's for 1.02, the US one for
+ * 1.00/1.01. Used by the banner and messages only; the runtime's cellGame
+ * title id comes from PARAM.SFO (and is BLES00000 in practice). */
+#if DOD3_EBOOT == 102
+#define DOD3_EBOOT_TITLE_ID "BCAS20311"
+#else
+#define DOD3_EBOOT_TITLE_ID "BLUS31197"
+#endif
+
 /* A code address inside func_00EE6538 (the GC's reachability pass), written
  * as its 1.00 value. */
 #define DOD3_GC_PC(a) ((uint32_t)(a) + DOD3_GC_CODE_SHIFT)

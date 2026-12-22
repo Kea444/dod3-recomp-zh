@@ -838,8 +838,8 @@ static void apply_fps_unlock(void)
     const uint32_t addr = DOD3_A_FPS_NUMERATOR;
     const uint32_t word = vm_read32(addr);
     if (word != 0x3F800000u) {           /* 1.0f: anything else is another build */
-        fprintf(stderr, "[fps] DOD3_FPS=%s ignored: 0x%08X holds 0x%08X, not 1.0 -- not BLUS31197 %s?\n", e, addr, word,
-                DOD3_EBOOT_NAME);
+        fprintf(stderr, "[fps] DOD3_FPS=%s ignored: 0x%08X holds 0x%08X, not 1.0 -- not %s %s?\n", e, addr, word,
+                DOD3_EBOOT_TITLE_ID, DOD3_EBOOT_NAME);
         return;
     }
     s_fps_lock = fps;
@@ -3241,7 +3241,7 @@ int main(int argc, char** argv)
     pgo_writer_start();                 /* nothing unless DOD3_PGO=generate */
 #endif
 
-    printf("=== Drakengard 3 Recompiled %s (BLUS31197 %s) ===\n", DOD3_VERSION_SHOWN, DOD3_EBOOT_NAME);
+    printf("=== Drakengard 3 Recompiled %s (%s %s) ===\n", DOD3_VERSION_SHOWN, DOD3_EBOOT_TITLE_ID, DOD3_EBOOT_NAME);
     fflush(stdout);
     /* The machine and which download this is (docs/DEBUGGING.md, "a player's log"). */
     dod3::log_system(

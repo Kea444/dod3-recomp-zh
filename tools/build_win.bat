@@ -1,8 +1,9 @@
 @echo off
 rem Windows build: clang-cl (LLVM) inside a Visual Studio developer environment.
 rem Usage:  tools\build_win.bat [configure|build|all] [ninja args]   (default: all)
-rem Builds the 1.01 update's lift (recompiled_101/) into build. DOD3_EBOOT=100
-rem builds the disc version (recompiled/, unmaintained) into build_100.
+rem Builds the Asia 1.02 lift (recompiled_asia102/) into build_asia102 by default.
+rem DOD3_EBOOT=101 builds the US 1.01 lift (recompiled_101/) into build_101;
+rem DOD3_EBOOT=100 builds the US disc version (recompiled/, unmaintained) into build_100.
 rem
 rem Needs Visual Studio 2022 or newer (the Build Tools are enough), LLVM with
 rem clang-cl (on PATH, or in C:\Program Files\LLVM), CMake and Ninja, and
@@ -21,15 +22,16 @@ rem tools\package_win.sh ships (docs\BUILDING.md).
 setlocal
 set ACTION=%1
 if "%ACTION%"=="" set ACTION=all
-set BDIR=build
-set EBOOT_ARG=-DDOD3_EBOOT=101
-set RECOMP=recompiled_101
+set BDIR=build_asia102
+set EBOOT_ARG=-DDOD3_EBOOT=102
+set RECOMP=recompiled_asia102
+if "%DOD3_EBOOT%"=="101" set BDIR=build_101
+if "%DOD3_EBOOT%"=="101" set EBOOT_ARG=-DDOD3_EBOOT=101
+if "%DOD3_EBOOT%"=="101" set RECOMP=recompiled_101
 if "%DOD3_EBOOT%"=="100" set BDIR=build_100
 if "%DOD3_EBOOT%"=="100" set EBOOT_ARG=-DDOD3_EBOOT=100
 if "%DOD3_EBOOT%"=="100" set RECOMP=recompiled
-if "%DOD3_EBOOT%"=="102" set BDIR=build_asia102
-if "%DOD3_EBOOT%"=="102" set EBOOT_ARG=-DDOD3_EBOOT=102
-if "%DOD3_EBOOT%"=="102" set RECOMP=recompiled_asia102
+
 if not defined VCPKG_ROOT set VCPKG_ROOT=C:\vcpkg
 set DLSS_ARG=
 if defined PS3RECOMP_DLSS_SDK set DLSS_ARG=-DPS3RECOMP_DLSS_SDK="%PS3RECOMP_DLSS_SDK:\=/%"

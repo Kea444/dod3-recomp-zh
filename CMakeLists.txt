@@ -71,7 +71,7 @@ get_filename_component(PS3RECOMP_DIR "${PS3RECOMP_DIR}" ABSOLUTE)
 # not maintained). src/cpu/eboot.h holds every address the port's own code
 # knows, per version. A 1.00 build sits beside the 1.01 one:
 #   cmake -B build_100 -G Ninja -DDOD3_EBOOT=100
-set(DOD3_EBOOT 101 CACHE STRING "EBOOT version the lift is from: 101, 102 (Asia) or 100")
+set(DOD3_EBOOT 102 CACHE STRING "EBOOT version the lift is from: 102 (Asia, default), 101 or 100 (US)")
 set_property(CACHE DOD3_EBOOT PROPERTY STRINGS 100 101 102)
 if(DOD3_EBOOT STREQUAL "101")
     set(_dod3_recomp_default "${CMAKE_CURRENT_SOURCE_DIR}/recompiled_101")
