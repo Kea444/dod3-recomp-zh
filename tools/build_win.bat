@@ -27,6 +27,9 @@ set RECOMP=recompiled_101
 if "%DOD3_EBOOT%"=="100" set BDIR=build_100
 if "%DOD3_EBOOT%"=="100" set EBOOT_ARG=-DDOD3_EBOOT=100
 if "%DOD3_EBOOT%"=="100" set RECOMP=recompiled
+if "%DOD3_EBOOT%"=="102" set BDIR=build_asia102
+if "%DOD3_EBOOT%"=="102" set EBOOT_ARG=-DDOD3_EBOOT=102
+if "%DOD3_EBOOT%"=="102" set RECOMP=recompiled_asia102
 if not defined VCPKG_ROOT set VCPKG_ROOT=C:\vcpkg
 set DLSS_ARG=
 if defined PS3RECOMP_DLSS_SDK set DLSS_ARG=-DPS3RECOMP_DLSS_SDK="%PS3RECOMP_DLSS_SDK:\=/%"

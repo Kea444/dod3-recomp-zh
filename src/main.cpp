@@ -3513,10 +3513,10 @@ int main(int argc, char** argv)
 #endif
         return 1;
     }
-#if DOD3_EBOOT == 101
-    /* 1.01 is the update: it finds its PATCH folder (the update's script
-     * packages, which its EBOOT's hash table names) only when booted as one
-     * (cellGame, PS3_GAME_PATCH). */
+#if DOD3_EBOOT != 100
+    /* 1.01/1.02 are updates: they find their PATCH folder (the update's
+     * script packages, which the EBOOT's hash table names) only when booted
+     * as one (cellGame, PS3_GAME_PATCH). */
     dod3_setenv("PS3_GAME_PATCH", "1", 0);
 #endif
     apply_fps_unlock();

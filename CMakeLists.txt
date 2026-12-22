@@ -71,10 +71,12 @@ get_filename_component(PS3RECOMP_DIR "${PS3RECOMP_DIR}" ABSOLUTE)
 # not maintained). src/cpu/eboot.h holds every address the port's own code
 # knows, per version. A 1.00 build sits beside the 1.01 one:
 #   cmake -B build_100 -G Ninja -DDOD3_EBOOT=100
-set(DOD3_EBOOT 101 CACHE STRING "EBOOT version the lift is from: 101 or 100")
-set_property(CACHE DOD3_EBOOT PROPERTY STRINGS 100 101)
+set(DOD3_EBOOT 101 CACHE STRING "EBOOT version the lift is from: 101, 102 (Asia) or 100")
+set_property(CACHE DOD3_EBOOT PROPERTY STRINGS 100 101 102)
 if(DOD3_EBOOT STREQUAL "101")
     set(_dod3_recomp_default "${CMAKE_CURRENT_SOURCE_DIR}/recompiled_101")
+elseif(DOD3_EBOOT STREQUAL "102")
+    set(_dod3_recomp_default "${CMAKE_CURRENT_SOURCE_DIR}/recompiled_asia102")
 else()
     set(_dod3_recomp_default "${CMAKE_CURRENT_SOURCE_DIR}/recompiled")
 endif()
@@ -98,6 +100,8 @@ endif()
 # bodies tell the two apart.
 if(DOD3_EBOOT STREQUAL "101")
     set(_dod3_lift_mark "func_00EE7728_lifted")
+elseif(DOD3_EBOOT STREQUAL "102")
+    set(_dod3_lift_mark "func_00EE55B8_lifted")
 else()
     set(_dod3_lift_mark "func_00EE6538_lifted")
 endif()
@@ -133,7 +137,7 @@ endif()
 option(DOD3_DECOMP "Native bodies from the decomp/ submodule (runs its tools/gen.py on RECOMP_DIR)"
        ${_dod3_decomp_default})
 if(DOD3_DECOMP AND NOT DOD3_EBOOT STREQUAL "101")
-    message(FATAL_ERROR "Native bodies require EBOOT 1.01. Configure 1.00 with -DDOD3_DECOMP=OFF.")
+    message(FATAL_ERROR "Native bodies require EBOOT 1.01. Configure 1.00/1.02 with -DDOD3_DECOMP=OFF.")
 endif()
 # DOD3_DECOMP_CHECK: with them, gen.py's copies of lifted bodies that the
 # DOD3_DECOMP=check mode runs to compare (decomp/src/gen/check_NN.cpp). Off on

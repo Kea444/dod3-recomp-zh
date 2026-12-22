@@ -111,6 +111,11 @@ extern "C" void ppu_register_function(uint64_t addr, void (*fn)(ppu_context*));
 #define DOD3_A_MESSAGE_GET_STRING  0x009202B8u
 #define DOD3_FN_MESSAGE_GET_DATA   func_0092045C
 #define DOD3_A_MESSAGE_GET_DATA    0x0092045Cu
+#elif DOD3_EBOOT == 102 && !defined(DOD3_FN_MESSAGE_GET_STRING)
+#define DOD3_FN_MESSAGE_GET_STRING func_0091F980
+#define DOD3_A_MESSAGE_GET_STRING  0x0091F980u
+#define DOD3_FN_MESSAGE_GET_DATA   func_0091FB24
+#define DOD3_A_MESSAGE_GET_DATA    0x0091FB24u
 #endif
 
 namespace {
