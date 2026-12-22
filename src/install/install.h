@@ -152,6 +152,10 @@ Status installed(const fs::path& base);
 
 /* The ELF the game starts from, relative to `base`. */
 const char* eboot_path();
+/* The update this build plays: its display name and package ID for the
+ * setup's texts (US 1.01, or the Asia 1.02). */
+const char* update_name();
+const char* update_package_id();
 
 /* An install: whatever is set is installed (replacing what was there), in
  * the order disc, EBOOT.ELF, update, DLC, mods. */

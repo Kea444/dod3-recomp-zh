@@ -906,16 +906,26 @@ struct Device : Kit {
                                         "package (.pkg) to the install folder:")
                                    : tr("Copy the disc (a decrypted .iso, or the folder holding PS3_GAME) to the "
                                         "install folder:"),
-                 update_required() ? tr("Put the disc (a decrypted .iso, or the folder holding PS3_GAME) or the US PSN "
-                                        "package (.pkg) on this device, then point at it with the buttons below.")
+                 update_required() ? (DOD3_EBOOT == 102
+                                          ? tr("Put the disc (a decrypted .iso, or the folder holding PS3_GAME) or the "
+                                               "Asian package (NPHB00633, .pkg) on this device, then point at it with "
+                                               "the buttons below.")
+                                          : tr("Put the disc (a decrypted .iso, or the folder holding PS3_GAME) or the US PSN "
+                                               "package (.pkg) on this device, then point at it with the buttons below."))
                                    : tr("Put the disc (a decrypted .iso, or the folder holding PS3_GAME) on this device, "
                                         "then point at it with the buttons below."));
         if (update_required())
-            need_row("##update", tr("Update 1.01"), SourceKind::Update, updates, update_pick, have.update, wrong_update,
-                     tr("Copy the update package, UP0082-BLUS31197_00-DOD3PATCH0000000-A0101-V0101-PE.pkg, to the "
-                        "install folder:"),
-                     tr("Put the update package, UP0082-BLUS31197_00-DOD3PATCH0000000-A0101-V0101-PE.pkg, on this "
-                        "device, then point at it with the buttons below."));
+            need_row("##update", tr(update_name()), SourceKind::Update, updates, update_pick, have.update, wrong_update,
+                     DOD3_EBOOT == 102
+                         ? tr("Copy the update package, HP0082-BCAS20311_00-DOD3PATCH0000000 (.pkg), to the install "
+                              "folder:")
+                         : tr("Copy the update package, UP0082-BLUS31197_00-DOD3PATCH0000000-A0101-V0101-PE.pkg, to the "
+                              "install folder:"),
+                     DOD3_EBOOT == 102
+                         ? tr("Put the update package, HP0082-BCAS20311_00-DOD3PATCH0000000 (.pkg), on this device, then "
+                              "point at it with the buttons below.")
+                         : tr("Put the update package, UP0082-BLUS31197_00-DOD3PATCH0000000-A0101-V0101-PE.pkg, on this "
+                              "device, then point at it with the buttons below."));
         if (compact && asks) list_pressed = list_buttons(st.lefts);
 
         section(tr("DLC"));
@@ -1342,7 +1352,9 @@ struct Device : Kit {
             r.dim = true;
             r.mark = kTickMark, r.mark_col = kOk;
             r.title = tr("Drakengard 3 is ready to play.");
-            std::string line = update_required() ? tr("The game and update 1.01") : tr("The game");
+            std::string line = update_required()
+                                   ? (DOD3_EBOOT == 102 ? tr("The game and update 1.02") : tr("The game and update 1.01"))
+                                   : tr("The game");
             line += kMid + trf("{1} of {2} DLC", have.dlc.size(), known_dlc().size());
             if (!have.mods.empty()) line += kMid + trnf(have.mods.size(), "{1} mod", "{1} mods", have.mods.size());
             r.lines.push_back({ line, kDim });

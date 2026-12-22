@@ -1378,7 +1378,7 @@ struct Launcher : Kit {
             ImGui::Dummy(ImVec2(0, px(2)));
         };
         for (const std::string& r : removing) row(tr(r.c_str()), 0, kErr);
-        if (plan.update.set()) row(tr("Update 1.01"), plan.update.bytes, kOk);
+        if (plan.update.set()) row(tr(update_name()), plan.update.bytes, kOk);
         for (const Source& d : plan.dlc) row(d.name, d.bytes, kOk);
         for (const Source& m : plan.mods) {
             row(tr(m.name.c_str()), m.bytes, kOk);

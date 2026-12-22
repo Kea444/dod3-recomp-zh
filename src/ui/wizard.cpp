@@ -405,12 +405,17 @@ struct Wizard : Kit {
     {
         card_begin();
         need_row(tr("The game"),
-                 update_required() ? tr("The disc, as a decrypted .iso or the folder holding PS3_GAME; or the US PSN "
-                                        "package (.pkg).")
+                 update_required() ? (DOD3_EBOOT == 102
+                                          ? tr("The disc, as a decrypted .iso or the folder holding PS3_GAME; or the Asian "
+                                               "package (NPHB00633, .pkg).")
+                                          : tr("The disc, as a decrypted .iso or the folder holding PS3_GAME; or the US PSN "
+                                               "package (.pkg)."))
                                    : tr("The disc, as a decrypted .iso or the folder holding PS3_GAME."),
                  state_of(plan.disc.set(), have.disc, true));
         if (update_required())
-            need_row(tr("Update 1.01"), tr("The update package, UP0082-BLUS31197_00-DOD3PATCH0000000 (.pkg)."),
+            need_row(tr(update_name()),
+                     DOD3_EBOOT == 102 ? tr("The update package, HP0082-BCAS20311_00-DOD3PATCH0000000 (.pkg).")
+                                       : tr("The update package, UP0082-BLUS31197_00-DOD3PATCH0000000 (.pkg)."),
                      state_of(plan.update.set(), have.update, true));
         need_row(tr("DLC"), tr("The DLC packages (.pkg) you own. No licence files are needed."),
                  state_of(!plan.dlc.empty(), !have.dlc.empty(), false));
@@ -475,9 +480,11 @@ struct Wizard : Kit {
                   plan.disc.psn ? tr("PSN package") : folder ? tr("Disc folder") : tr("Disc image"));
         if (update_required())
             game_card(
-                tr("Update 1.01"), "UP0082-BLUS31197_00-DOD3PATCH0000000",
-                tr("Add the update package (.pkg) with Add Files: the disc release's, which the PSN release takes "
-                   "too."),
+                tr(update_name()), update_package_id(),
+                DOD3_EBOOT == 102
+                    ? tr("Add the update package (.pkg) with Add Files: the 1.02 update, HP0082-BCAS20311_00-DOD3PATCH0000000.")
+                    : tr("Add the update package (.pkg) with Add Files: the disc release's, which the PSN release takes "
+                         "too."),
                 plan.update, have.update, tr("Package"));
         status_lines();
     }
@@ -710,7 +717,7 @@ struct Wizard : Kit {
         };
         card_begin();
         if (plan.disc.set()) row(plan.disc.psn ? tr("Game (PSN package)") : tr("Game disc"), plan.disc.bytes);
-        if (plan.update.set()) row(tr("Update 1.01"), plan.update.bytes);
+        if (plan.update.set()) row(tr(update_name()), plan.update.bytes);
         if (plan.eboot.set())
             row("EBOOT.ELF", plan.eboot.bytes);
         else if (make_elf_needed())
@@ -746,7 +753,7 @@ struct Wizard : Kit {
             ImGui::Dummy(ImVec2(0, px(2)));
         };
         row(true, tr("The game"), nullptr);
-        if (update_required()) row(true, tr("Update 1.01"), nullptr);
+        if (update_required()) row(true, tr(update_name()), nullptr);
         const std::string dlc = trf("{1} of {2}", have.dlc.size(), known_dlc().size());
         row(!have.dlc.empty(), tr("DLC"), dlc.c_str());
         if (update_required()) {

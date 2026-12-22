@@ -2077,6 +2077,11 @@ const std::vector<DlcInfo>& known_dlc()
 }
 
 bool update_required() { return DOD3_EBOOT != 100; }
+const char* update_name() { return DOD3_EBOOT == 102 ? "Update 1.02" : "Update 1.01"; }
+const char* update_package_id()
+{
+    return DOD3_EBOOT == 102 ? "HP0082-BCAS20311_00-DOD3PATCH0000000" : "UP0082-BLUS31197_00-DOD3PATCH0000000";
+}
 const char* eboot_path()
 {
     return DOD3_EBOOT == 101 ? "elf/EBOOT_101.ELF"
@@ -2770,7 +2775,7 @@ bool install(const fs::path& base, const Plan& plan,
         const uint64_t start = done;
         if (!pkg_extract(
                 pkg, part,
-                [&](uint64_t d, uint64_t) { return progress(start + d, total, dod3::tr("Installing update 1.01")); },
+                [&](uint64_t d, uint64_t) { return progress(start + d, total, dod3::tr(DOD3_EBOOT == 102 ? "Installing update 1.02" : "Installing update 1.01")); },
                 err))
             return fail(*err);
         /* the whole package, as the console installs it (EBOOT.BIN too, so
