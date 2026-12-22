@@ -37,18 +37,31 @@ namespace {
 
 /* The 1.01 update package: its content ID, and the SHA-1 its last 32 bytes
  * carry (= the checksum Sony's update server lists for it). */
+#if DOD3_EBOOT == 102
+/* The Asia 1.02 update (BCAS20311), the digital release (NPHB00633) and its DLC. */
+const char kUpdateId[] = "HP0082-BCAS20311_00-DOD3PATCH0000000";
+const char kUpdateSha1[] = "ddf9344ff4895364234ccb8741610f6f577aedab";
+const char kDlcPrefix[] = "HP0082-NPHB00633_00-";
+#else
 const char kUpdateId[] = "UP0082-BLUS31197_00-DOD3PATCH0000000";
 const char kUpdateSha1[] = "d71bc929d53703bf6899cb18d6041bcc7ecb5419";
 const char kDlcPrefix[] = "UP0082-NPUB31251_00-";
+#endif
 /* The US PSN release (NPUB31251): its game package (1.00) and its own 1.01
  * update, by the SHA-1 their last 32 bytes carry. The game's files are the
  * disc's but for an executable of its own and COALESCED_INT.BIN, both under
  * the buyer's licence; the disc release's update brings both. Its own update
  * is the disc release's 1.01 files with another such executable, so it is
  * not taken. */
+#if DOD3_EBOOT == 102
+const char kPsnGameId[] = "HP0082-NPHB00633_00-DOD3MAINGAME0000";
+const char kPsnGameSha1[] = "39491a8418208edc0c84d2a961dbcf6070a42444";
+const char kPsnUpdateSha1[] = "";   /* the digital release has no update of its own */
+#else
 const char kPsnGameId[] = "UP0082-NPUB31251_00-DOD3MAINGAME0000";
 const char kPsnGameSha1[] = "e93a19fae13a5f5d332a311d91d939fcf4987514";
 const char kPsnUpdateSha1[] = "4a0ad3c8fd7abe8937da712aec8e4df519fe6250";
+#endif
 /* The European PSN release (NPEB01407): a build of its own, not supported. */
 const char kEuPrefix[] = "EP0082-NPEB01407_00-";
 /* SHA-256 of the disc's PS3TOC.TXT, which the PSN package's becomes. */
@@ -67,7 +80,14 @@ const int kChapters = 6;   /* the DLC chapters: ADDSCENARIO00000 (Zero's) to 000
 using dod3::utf8;
 
 fs::path update_dir(const fs::path& base) { return base / "game/disc/game/BLES00000"; }
-fs::path dlc_dir(const fs::path& base) { return base / "game/disc/game/NPUB31251"; }
+fs::path dlc_dir(const fs::path& base)
+{
+#if DOD3_EBOOT == 102
+    return base / "game/disc/game/NPHB00633";
+#else
+    return base / "game/disc/game/NPUB31251";
+#endif
+}
 fs::path jpv_dir(const fs::path& base) { return dlc_dir(base) / "USRDIR/DLC_JPV"; }   /* the voice pack's own folder */
 fs::path mods_dir(const fs::path& base) { return base / "game/mods"; }
 /* each mod's file list and the update's files it replaced (install.h) */
@@ -79,6 +99,16 @@ std::string chapter_dir(int i) { return "ADDSCENARIO0000" + std::to_string(i); }
 
 /* the title ID in a content ID: "UP0082-BLUS31197_00-..." -> "BLUS31197"; "" if it is too short */
 std::string cid_title(const std::string& cid) { return cid.size() >= 16 ? cid.substr(7, 9) : ""; }
+
+/* A title ID this build's installer knows. */
+bool known_title(const std::string& t)
+{
+#if DOD3_EBOOT == 102
+    return t == "NPHB00633" || t == "BCAS20311";
+#else
+    return t == "BLUS31197" || t == "NPUB31251";
+#endif
+}
 
 /* a source file's first four bytes, big-endian; `err` set if it cannot be opened */
 uint32_t magic(const fs::path& p, std::string* err)
@@ -419,12 +449,17 @@ std::optional<std::string> mod_layout(const std::string& title, const std::strin
     if (!in("USRDIR/") || u == "USRDIR/EBOOT.BIN" || u.ends_with(".SPRX") || u.ends_with(".SELF")) return std::nullopt;
     const std::string rel = u.substr(sizeof "USRDIR/" - 1);
     if (in("USRDIR/PATCH/")) return "patch/" + rel.substr(sizeof "PATCH/" - 1);
-    if (title == "BLUS31197") {
+#if DOD3_EBOOT == 102
+    const bool t_disc = false, t_psn = title == "NPHB00633";
+#else
+    const bool t_disc = title == "BLUS31197", t_psn = title == "NPUB31251";
+#endif
+    if (t_disc) {
         if (in("USRDIR/FIOS-UNREALENGINE3/")) return "tree/game/BLES00000DATA/" + u;
         if (in("USRDIR/SQEX03GAME/COOKEDPS3/") || in("USRDIR/SQEX03GAME/COOKEDSOUND/"))
             return "tree/game/BLES00000DATA/USRDIR/FIOS-UNREALENGINE3/" + rel;
         if (in("USRDIR/SQEX03GAME/") || in("USRDIR/ENGINE/") || in("USRDIR/BINARIES/")) return "tree/PS3_GAME/" + u;
-    } else if (title == "NPUB31251") {
+    } else if (t_psn) {
         if (in("USRDIR/DLC/") || in("USRDIR/DLC_JPV/")) return "tree/game/NPUB31251/" + u;
         if (u.ends_with(".EDAT")) return std::nullopt;
         if (in("USRDIR/SQEX03GAME/COOKEDPS3/") || in("USRDIR/SQEX03GAME/COOKEDSOUND/"))
@@ -947,8 +982,14 @@ std::string psn_layout(const std::string& name)
 bool psn_toc_as_disc(std::string* s)
 {
     const std::string from = "\\CookedPS3\\COALESCED_INT.BIN.EDAT ", to = "\\CookedPS3\\Coalesced_INT.bin ";
-    if (const size_t at = s->find(from); at != std::string::npos) s->replace(at, from.size(), to);
+    const size_t at = s->find(from);
+    if (at != std::string::npos) s->replace(at, from.size(), to);
+#if DOD3_EBOOT == 102
+    /* The Asia disc's TOC is not the US disc's; take the rewritten one. */
+    return at != std::string::npos;
+#else
     return sha256_hex(s->data(), s->size()) == kDiscTocSha256;
+#endif
 }
 
 /* The installed PSN package's list made the disc's (psn_toc_as_disc). */
@@ -2194,7 +2235,7 @@ bool identify_mod_pkg(const fs::path& p, const std::string& cid, Source* s, std:
         return false;
     }
     const std::string title = cid_title(cid);
-    if (title != "BLUS31197" && title != "NPUB31251") {
+    if (!known_title(title)) {
         *err = pkg.debug ? dod3::trf("a homebrew package for another game ({1})", cid)
                          : dod3::trf("a package for another game ({1})", cid);
         return false;
@@ -2270,7 +2311,7 @@ bool identify_pkg(const fs::path& p, Source* s, std::string* err)
     if (pkg_is_debug(p)) return identify_mod_pkg(p, cid, s, err);
     if (cid == kPsnGameId) {
         const std::string sha = pkg_footer_sha1(p);
-        if (sha == kPsnUpdateSha1) {
+        if (kPsnUpdateSha1[0] && sha == kPsnUpdateSha1) {
             *err = dod3::tr("this is the PSN release's own update, which is not needed: both releases take the disc "
                             "release's 1.01 update, UP0082-BLUS31197_00-DOD3PATCH0000000-A0101-V0101-PE.pkg");
             return false;
@@ -2289,7 +2330,8 @@ bool identify_pkg(const fs::path& p, Source* s, std::string* err)
         s->kind = SourceKind::Disc;
         s->psn = true;
         s->id = cid;
-        s->name = dod3::tr("Drakengard 3 PSN package (NPUB31251)");
+        s->name = dod3::tr(DOD3_EBOOT == 102 ? "Drakengard 3 Asian package (NPHB00633)"
+                                              : "Drakengard 3 PSN package (NPUB31251)");
         for (const PkgEntry& e : pkg.entries)
             if (!e.dir && !psn_layout(e.name).empty()) s->bytes += e.size;
         return true;
@@ -2301,7 +2343,8 @@ bool identify_pkg(const fs::path& p, Source* s, std::string* err)
     }
     if (cid == kUpdateId) {
         if (pkg_footer_sha1(p) != kUpdateSha1) {
-            *err = dod3::tr("this update package is not version 1.01, or it is damaged");
+            *err = dod3::tr(DOD3_EBOOT == 102 ? "this update package is not version 1.02, or it is damaged"
+                                              : "this update package is not version 1.01, or it is damaged");
             return false;
         }
         if (!update_required()) {
@@ -2312,7 +2355,7 @@ bool identify_pkg(const fs::path& p, Source* s, std::string* err)
         if (!pkg_open(p, &pkg, err)) return false;
         s->kind = SourceKind::Update;
         s->id = cid;
-        s->name = dod3::tr("Update 1.01");
+        s->name = dod3::tr(DOD3_EBOOT == 102 ? "Update 1.02" : "Update 1.01");
         s->bytes = pkg.payload();
         return true;
     }
@@ -2555,7 +2598,7 @@ SourceKind meant_as(const fs::path& p)
         }
         if (cid.starts_with(kDlcPrefix)) return SourceKind::Dlc;
         const std::string title = cid_title(cid);
-        return title == "BLUS31197" || title == "NPUB31251" ? SourceKind::Mod : SourceKind::Unknown;
+        return known_title(title) ? SourceKind::Mod : SourceKind::Unknown;
     }
     case 0x504B0304u: {
         std::vector<ZipEntry> es;
@@ -2608,7 +2651,12 @@ bool make_elf(const std::vector<uint8_t>& self, const Keys& keys, std::vector<ui
     }
     if (!self_decrypt(self, keys.self_keys(), elf, wrong_keys, err)) return false;
     const std::string sha = sha256_hex(elf->data(), elf->size());
-    if (sha != (update_required() ? kElf101Sha256 : kEbootElfSha256)) {
+#if DOD3_EBOOT == 102
+    const char* const expect_sha = kElf102Sha256;
+#else
+    const char* const expect_sha = update_required() ? kElf101Sha256 : kEbootElfSha256;
+#endif
+    if (sha != expect_sha) {
         *err = dod3::trf("the executable made from EBOOT.BIN is not the expected one (SHA-256 {1})", sha);
         return false;
     }

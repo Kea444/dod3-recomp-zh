@@ -15,7 +15,7 @@ namespace fs = std::filesystem;
 
 const std::vector<KeyField>& needed_keys()
 {
-#if DOD3_EBOOT == 101
+#if DOD3_EBOOT != 100
     static const std::vector<KeyField> k = {
         { "npdrm_erk", TR_NOOP("NPDRM ERK (key revision 0x1C)"), 32 },
         { "npdrm_riv", TR_NOOP("NPDRM RIV (key revision 0x1C)"), 16 },
@@ -47,7 +47,7 @@ SelfKeys Keys::self_keys() const
         auto it = v.find(id);
         if (it != v.end() && it->second.size() == n) memcpy(out, it->second.data(), n);
     };
-#if DOD3_EBOOT == 101
+#if DOD3_EBOOT != 100
     get("npdrm_erk", s.erk, 32);
     get("npdrm_riv", s.riv, 16);
     get("klic_free", s.klic_free, 16);

@@ -19,7 +19,11 @@ namespace dod3setup {
 
 const char* const kEbootElfSha256 = "82e0f955658428b226828c4045d0865185cabc3a57c91fb54fbe2186f44290bb";
 const char* const kEbootBinSha256 = "d251717ade653a74290fd2d5028083c575b9c6f9a253ca0c230f65ea6f5197c8";
+#if DOD3_EBOOT == 102
+const char* const kTitleId = "BCAS20311";
+#else
 const char* const kTitleId = "BLUS31197";
+#endif
 const char* const kAppVer = "01.00";
 
 using dod3::utf8;
