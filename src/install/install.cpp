@@ -56,6 +56,8 @@ const char kDiscTocSha256[] = "7b33d9c816018889ebfb4e1caf6aa6daa51ab5d51df05d358
 /* SHA-256 of the update's EBOOT.BIN as an ELF (1.01); the disc's (1.00) is
  * install/iso.h's kEbootElfSha256. */
 const char kElf101Sha256[] = "ed89e80f2336a948074c32151d2cadfb6965d174a15d9c067aeeff97c21e7e6c";
+/* SHA-256 of the Asia 1.02 update's EBOOT.BIN as an ELF (BCAS20311). */
+const char kElf102Sha256[] = "f879519612eaeb142a124ca67098d22e798e79d9b7a10b6133c9625eb1a9a0b3";
 
 /* The DLC packs and mods the setup handles by name. */
 const char kVoicePackId[] = "ADDJAPANESEVOICE";
@@ -2033,8 +2035,13 @@ const std::vector<DlcInfo>& known_dlc()
     return k;
 }
 
-bool update_required() { return DOD3_EBOOT == 101; }
-const char* eboot_path() { return DOD3_EBOOT == 101 ? "elf/EBOOT_101.ELF" : "elf/EBOOT.ELF"; }
+bool update_required() { return DOD3_EBOOT != 100; }
+const char* eboot_path()
+{
+    return DOD3_EBOOT == 101 ? "elf/EBOOT_101.ELF"
+         : DOD3_EBOOT == 102 ? "elf/EBOOT_ASIA102.ELF"
+                             : "elf/EBOOT.ELF";
+}
 
 uint64_t Plan::bytes() const
 {
@@ -2432,20 +2439,23 @@ bool identify_zip(const fs::path& p, Source* s, std::string* err)
 bool identify_elf(const fs::path& p, Source* s, std::string* err)
 {
     const std::string sha = sha256_file(p);
-    const bool v101 = sha == kElf101Sha256, v100 = sha == kEbootElfSha256;
-    if (update_required() ? v101 : v100) {
+    const bool v101 = sha == kElf101Sha256, v100 = sha == kEbootElfSha256, v102 = sha == kElf102Sha256;
+    const bool wanted = DOD3_EBOOT == 101 ? v101 : DOD3_EBOOT == 102 ? v102 : v100;
+    if (wanted) {
         s->kind = SourceKind::Eboot;
         s->name = std::string("EBOOT.ELF (") + DOD3_EBOOT_NAME + ")";
         s->bytes = source_size(p);
         return true;
     }
     if (v100)
-        *err = dod3::tr("this is the disc's executable (1.00); this build plays 1.01, and makes its executable from "
-                        "the update");
+        *err = dod3::trf("this is the disc's executable (1.00); this build plays {1}, and makes its executable from "
+                         "the update", DOD3_EBOOT_NAME);
     else if (v101)
-        *err = dod3::tr("this is the update's executable (1.01); this build plays 1.00");
+        *err = dod3::trf("this is the US update's executable (1.01); this build plays {1}", DOD3_EBOOT_NAME);
+    else if (v102)
+        *err = dod3::trf("this is the Asia update's executable (1.02); this build plays {1}", DOD3_EBOOT_NAME);
     else
-        *err = dod3::trf("this EBOOT.ELF is not Drakengard 3's (BLUS31197) {1}", DOD3_EBOOT_NAME);
+        *err = dod3::trf("this EBOOT.ELF is not Drakengard 3's {1}", DOD3_EBOOT_NAME);
     return false;
 }
 
