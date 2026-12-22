@@ -1,0 +1,7 @@
+[submodule "ps3recomp"]
+	path = ps3recomp
+	url = https://github.com/soyjxck/ps3recomp.git
+	branch = master
+[submodule "decomp"]
+	path = decomp
+	url = https://github.com/soyjxck/dod3-decomp.git

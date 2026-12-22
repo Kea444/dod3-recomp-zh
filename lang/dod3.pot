@@ -1,0 +1,5047 @@
+# Drakengard 3 Recompiled: the launcher's, the setup's and the game's menus' text, for translators.
+# Written by tools/lang.py from the source; docs/TRANSLATING.md says how to use it.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: dod3-recomp\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. This language's own name, as the launcher's Settings list shows it (a German translation has "Deutsch" here).
+msgctxt "language"
+msgid "English"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "could not move {1} into place: {2}"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "could not read {1}: {2}"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "could not put the previous copy back from {1}: {2}"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "{1} is both in the new copy and in {2}"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "could not move {1} back from {2}: {3}"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "could not write the list of installed mods (game/mods/installed.txt)"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "the PSN package's file list (PS3TOC.TXT) is not the one expected"
+msgstr ""
+
+#: src/install/install.cpp src/install/iso.cpp src/install/source.cpp src/install/update.cpp
+msgid "could not write {1}"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "the PSN package is incomplete: {1} file is missing ({2})"
+msgid_plural "the PSN package is incomplete: {1} files are missing (the first: {2})"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/install/install.cpp
+msgid "the PSN package is damaged: {1} file has the wrong size ({2})"
+msgid_plural "the PSN package is damaged: {1} files have the wrong size (the first: {2})"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/install/install.cpp
+msgid "the DLC chapters' Japanese voices need the Japanese Voice Pack: add its package too"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "no DLC chapter files in {1}"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "could not copy {1}: {2}"
+msgstr ""
+
+#: src/install/install.cpp src/install/iso.cpp src/install/pkg.cpp src/install/zip.cpp
+msgid "cancelled"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "could not move the DLC chapters' Japanese voices into place: {1}"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "the DLC chapters' Japanese voices installed, but the voice pack's file lists could not be written"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "could not move {1} to {2}: {3}"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "{1} and {2} both replace {3}, and two mods that replace the same file cannot be on together: switch {2} off first, on the launcher's Mods page"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "{1} and {2} both replace {3} and {4} other file, and two mods that replace the same file cannot be on together: switch {2} off first, on the launcher's Mods page"
+msgid_plural "{1} and {2} both replace {3} and {4} other files, and two mods that replace the same file cannot be on together: switch {2} off first, on the launcher's Mods page"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/install/install.cpp src/install/iso.cpp
+msgid "could not read {1}"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "could not remove {1}: {2}"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "could not write the voice pack's file lists again"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "the files of {1} were not listed when it was installed: add the update package and remove all the mods"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "could not put back {1}: {2}"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "nothing in it to install"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "{1} goes into the 1.01 update's folder: add the update package too"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Its EBOOT.BIN is not used: the port is its own executable, so a mod that needs a changed one may not work as its author meant."
+msgstr ""
+
+#: src/install/install.cpp
+msgid "{1} file in it has no use here and is left out (system files, or a folder the game does not read)."
+msgid_plural "{1} files in it have no use here and are left out (system files, or a folder the game does not read)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/install/install.cpp
+msgid "It has a script package of its own (SQEX03GAME.XXX). The port adds its menu pages and entries to it (the Settings pages, Quit Game) and what works through them, but leaves out any that need a part the mod has changed itself; dod3.log says which."
+msgstr ""
+
+#: src/install/install.cpp
+msgid "this mod was installed without a list of its files; install it again to switch it on and off"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Japanese voices for the DLC chapters (DLC Undub)"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Spanish translation: the game"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Spanish translation: title screen and menus"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Spanish translation: movies"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Spanish translation: the DLC"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Spanish translation: the Japanese voices' movies"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Turkish translation: the game"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Turkish translation: the DLC"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Russian translation: the game"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Russian translation: title screen and menus"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Russian translation: the DLC"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Japanese Voice Pack"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Zero's Prologue"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "One's Prologue"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Two's Prologue"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Three's Prologue"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Four's Prologue"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Five's Prologue"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Drakengard BGM Remix Pack"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "NieR BGM Remix Pack"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "BGM Remix Pack"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Zero's Garb (Variety Pack)"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Caim's Garb"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Furiae's Garb"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Manah's Garb"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Eris's Garb"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Nier's Garb"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Kainé's Garb"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Beautiful Child"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Tokyo Tower"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Experimental Weapon 7"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "this is a licence fix package, not the DLC itself. It is not needed: add the DLC packages"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "a homebrew package for another game ({1})"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "a package for another game ({1})"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "a package with no file the game reads here ({1})"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "a package that holds only an executable (EBOOT.BIN), which the port, being its own, cannot use"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "a package with nothing in it to install"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "mods are for the 1.01 build"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "this is the PSN release's own update, which is not needed: both releases take the disc release's 1.01 update, UP0082-BLUS31197_00-DOD3PATCH0000000-A0101-V0101-PE.pkg"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "this is not the US PSN release's game package (version 1.00), or it is damaged"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "this build plays version 1.00, made from the disc's executable; the PSN package is for the 1.01 build"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Drakengard 3 PSN package (NPUB31251)"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "this package is from the European PSN release (NPEB01407), a build of its own; only the US release is supported, as the disc (BLUS31197) or the PSN package (NPUB31251)"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "this update package is not version 1.01, or it is damaged"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "this build plays version 1.00, which takes no update"
+msgstr ""
+
+#: src/install/install.cpp src/ui/device_setup.cpp src/ui/launcher.cpp src/ui/wizard.cpp
+msgid "Update 1.01"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "this is a licence fix package, not the DLC itself. It is not needed: add the {1} package"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "an unreadable PS3 package"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "{1} is not a valid Unreal package"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "a .zip that is not a mod: unpack it and add what is inside"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "this is the disc's executable (1.00); this build plays 1.01, and makes its executable from the update"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "this is the update's executable (1.01); this build plays 1.00"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "this EBOOT.ELF is not Drakengard 3's (BLUS31197) {1}"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "not a file or a folder"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "the DLC chapters' Japanese voices are for the 1.01 build"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Drakengard 3 disc (BLUS31197)"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "EBOOT.BIN is not needed: the setup takes the game's executable from the update package"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "EBOOT.BIN is not needed: the setup takes the game's executable from the disc"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "not a file the setup takes: it takes the disc (a decrypted .iso, or the folder holding PS3_GAME), packages (.pkg), a mod's movies (.zip) and a mod's folder"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Drakengard 3 disc image (BLUS31197)"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "cannot read the disc's EBOOT.BIN"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "the update is not installed"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "the disc is not installed"
+msgstr ""
+
+#: src/install/install.cpp src/install/pkg.cpp src/install/update.cpp
+msgid "cannot read {1}"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "the keys for the game's executable are missing"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "the executable made from EBOOT.BIN is not the expected one (SHA-256 {1})"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "{1}. Also, {2}"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Removing the mods"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Removing a mod"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Making the game's executable"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Copying the game"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "could not replace the game's files: {1}"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "could not move the game into place: {1}"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Copying EBOOT.ELF"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "could not copy EBOOT.ELF: {1}"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Installing update 1.01"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Writing the game's executable"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Installing {1}"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "the Japanese Voice Pack installed, but its file lists could not be written"
+msgstr ""
+
+#: src/install/install.cpp src/install/update.cpp src/ui/launcher.cpp src/ui/wizard.cpp
+msgid "Done"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Checking your files"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "this is {1}, not the game: choose the disc (a decrypted .iso, or the folder holding PS3_GAME) or the US PSN game package"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "this is {1}, not the update: choose UP0082-BLUS31197_00-DOD3PATCH0000000-A0101-V0101-PE.pkg"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "this is {1}, not a DLC package"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "The game is not installed yet: choose the disc (a decrypted .iso, or the folder holding PS3_GAME) or the US PSN game package."
+msgstr ""
+
+#: src/install/install.cpp
+msgid "The game is not installed yet: choose the disc (a decrypted .iso, or the folder holding PS3_GAME)."
+msgstr ""
+
+#: src/install/install.cpp
+msgid "The 1.01 update is not installed yet: choose UP0082-BLUS31197_00-DOD3PATCH0000000-A0101-V0101-PE.pkg."
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Already installed"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Not enough free space: the install needs {1} GB and the drive has {2} GB."
+msgstr ""
+
+#: src/install/install.cpp
+msgid "The install failed: {1}"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "The install finished, but the game is not ready to play."
+msgstr ""
+
+#: src/install/install.cpp src/ui/device_setup.cpp src/ui/launcher.cpp src/ui/wizard.cpp
+msgid "Installed"
+msgstr ""
+
+#: src/install/iso.cpp
+msgid "the disc image's folders nest too deep (not an ISO 9660 image?)"
+msgstr ""
+
+#: src/install/iso.cpp
+msgid "the disc image is truncated"
+msgstr ""
+
+#: src/install/iso.cpp
+msgid "the disc image has a file split over several extents, which is not supported"
+msgstr ""
+
+#: src/install/iso.cpp src/install/targz.cpp src/install/zip.cpp
+msgid "the archive is cut short"
+msgstr ""
+
+#: src/install/iso.cpp
+msgid "this is not an ISO 9660 disc image"
+msgstr ""
+
+#: src/install/iso.cpp
+msgid "no PS3_GAME/PARAM.SFO in this disc image: it is not a PS3 game disc, or it is still disc-encrypted"
+msgstr ""
+
+#: src/install/iso.cpp
+msgid "no PS3_GAME/PARAM.SFO in this folder: choose the folder that contains PS3_GAME"
+msgstr ""
+
+#: src/install/iso.cpp
+msgid "this is {1}, not Drakengard 3 (US) {2}. Only the US disc is supported."
+msgstr ""
+
+#: src/install/iso.cpp
+msgid "this disc is version {1}; only version {2} is supported."
+msgstr ""
+
+#: src/install/iso.cpp
+msgid "the disc has no PS3_GAME/USRDIR/EBOOT.BIN"
+msgstr ""
+
+#: src/install/iso.cpp
+msgid "this disc image's EBOOT.BIN does not match the supported release. If the image came straight from a disc drive it is still disc-encrypted: make a decrypted one (for example with PS3 Disc Dumper)."
+msgstr ""
+
+#: src/install/iso.cpp
+msgid "this folder's EBOOT.BIN does not match the supported release (BLUS31197 v01.00, no update)."
+msgstr ""
+
+#: src/install/iso.cpp
+msgid "the disc image is cut short: it holds {1} GB of the {2} GB its files take. Make or download the image again"
+msgstr ""
+
+#: src/install/iso.cpp
+msgid "the disc image is incomplete: it has no file list ({1}). Make the image again"
+msgstr ""
+
+#: src/install/iso.cpp
+msgid "the disc is incomplete: it has no file list ({1}). Copy the whole disc again"
+msgstr ""
+
+#: src/install/iso.cpp
+msgid "the disc image is incomplete: {1} file is missing ({2}). Make the image again"
+msgid_plural "the disc image is incomplete: {1} files are missing (the first: {2}). Make the image again"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/install/iso.cpp
+msgid "the disc is incomplete: {1} file is missing ({2}). Copy the whole disc again"
+msgid_plural "the disc is incomplete: {1} files are missing (the first: {2}). Copy the whole disc again"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/install/iso.cpp
+msgid "the disc image is incomplete: {1} file has the wrong size ({2}). Make the image again"
+msgid_plural "the disc image is incomplete: {1} files have the wrong size (the first: {2}). Make the image again"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/install/iso.cpp
+msgid "the disc is incomplete: {1} file has the wrong size ({2}). Copy the whole disc again"
+msgid_plural "the disc is incomplete: {1} files have the wrong size (the first: {2}). Copy the whole disc again"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/install/iso.cpp
+msgid "a read failed in {1} (the disc image is truncated?)"
+msgstr ""
+
+#: src/install/iso.cpp src/install/source.cpp
+msgid "a write failed for {1} (disk full?)"
+msgstr ""
+
+#: src/install/keys.cpp
+msgid "NPDRM ERK (key revision 0x1C)"
+msgstr ""
+
+#: src/install/keys.cpp
+msgid "NPDRM RIV (key revision 0x1C)"
+msgstr ""
+
+#: src/install/keys.cpp
+msgid "NP klic free"
+msgstr ""
+
+#: src/install/keys.cpp
+msgid "NP klic key"
+msgstr ""
+
+#: src/install/keys.cpp
+msgid "APP ERK (key revision 0x1C)"
+msgstr ""
+
+#: src/install/keys.cpp
+msgid "APP RIV (key revision 0x1C)"
+msgstr ""
+
+#: src/install/keys.cpp
+msgid "not hex"
+msgstr ""
+
+#: src/install/keys.cpp
+msgid "{1} byte; this key is {2} ({3} hex digits)"
+msgid_plural "{1} bytes; this key is {2} ({3} hex digits)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/install/keys.cpp
+msgid "line {1} is not name=hex"
+msgstr ""
+
+#: src/install/keys.cpp
+msgid "cannot read the key file"
+msgstr ""
+
+#: src/install/pkg.cpp src/install/self.cpp
+msgid "internal error: the cryptography self-test failed"
+msgstr ""
+
+#: src/install/pkg.cpp
+msgid "not a PS3 package"
+msgstr ""
+
+#: src/install/pkg.cpp
+msgid "the package is cut short"
+msgstr ""
+
+#: src/install/pkg.cpp
+msgid "cannot read the package"
+msgstr ""
+
+#: src/install/pkg.cpp
+msgid "the package's file table is damaged"
+msgstr ""
+
+#: src/install/pkg.cpp
+msgid "the package names a file outside its folder"
+msgstr ""
+
+#: src/install/pkg.cpp src/install/zip.cpp
+msgid "cannot write {1}"
+msgstr ""
+
+#: src/install/pkg.cpp src/install/zip.cpp
+msgid "disk full or not writable"
+msgstr ""
+
+#: src/install/pkg.cpp
+msgid "the package is damaged (its checksum does not match): {1}"
+msgstr ""
+
+#: src/install/pkg.cpp
+msgid "the package has no {1}"
+msgstr ""
+
+#: src/install/pkg.cpp
+msgid "{1} is too large to read whole"
+msgstr ""
+
+#: src/install/pkg.cpp
+msgid "cannot read {1} from {2}"
+msgstr ""
+
+#: src/install/self.cpp
+msgid "not a SELF"
+msgstr ""
+
+#: src/install/self.cpp
+msgid "the SELF's header is damaged"
+msgstr ""
+
+#: src/install/self.cpp
+msgid "not an application SELF (type {1})"
+msgstr ""
+
+#: src/install/self.cpp
+msgid "this NPDRM SELF has a per-console licence (type {1}), which the setup cannot open"
+msgstr ""
+
+#: src/install/self.cpp
+msgid "the keys do not open this EBOOT.BIN"
+msgstr ""
+
+#: src/install/self.cpp
+msgid "the SELF's metadata is damaged"
+msgstr ""
+
+#: src/install/self.cpp
+msgid "the SELF does not hold a 64-bit big-endian ELF"
+msgstr ""
+
+#: src/install/self.cpp
+msgid "the SELF's ELF headers are damaged"
+msgstr ""
+
+#: src/install/self.cpp
+msgid "the SELF's segment table is damaged"
+msgstr ""
+
+#: src/install/self.cpp
+msgid "a segment of the SELF does not decompress (damaged, or the wrong keys)"
+msgstr ""
+
+#: src/install/source.cpp
+msgid "the folder could not be read: {1}"
+msgstr ""
+
+#: src/install/source.cpp
+msgid "the file could not be opened"
+msgstr ""
+
+#: src/install/source.cpp
+msgid "a read failed in {1}"
+msgstr ""
+
+#: src/install/targz.cpp src/install/zip.cpp
+msgid "cannot read the archive"
+msgstr ""
+
+#: src/install/targz.cpp src/install/update.cpp
+msgid "Could not write {1}."
+msgstr ""
+
+#: src/install/targz.cpp src/install/update.cpp src/ui/device_setup.cpp src/ui/launcher.cpp src/ui/wizard.cpp
+msgid "Cancelled"
+msgstr ""
+
+#: src/install/update.cpp
+msgid "macOS runs this app from a temporary copy until it is moved: move Drakengard 3 Recompiled to Applications, open it from there and update again."
+msgstr ""
+
+#: src/install/update.cpp
+msgid "The app's folder ({1}) cannot be written: move Drakengard 3 Recompiled to a folder of yours, such as Applications, and update again."
+msgstr ""
+
+#: src/install/update.cpp
+msgid "not an https address: {1}"
+msgstr ""
+
+#: src/install/update.cpp
+msgid "GitHub could not be reached (error {1})"
+msgstr ""
+
+#: src/install/update.cpp
+msgid "GitHub answered {1}"
+msgstr ""
+
+#: src/install/update.cpp
+msgid "the download stopped (error {1})"
+msgstr ""
+
+#: src/install/update.cpp
+msgid "could not write the download"
+msgstr ""
+
+#: src/install/update.cpp
+msgid "Downloading"
+msgstr ""
+
+#: src/install/update.cpp
+msgid "Checking the download"
+msgstr ""
+
+#: src/install/update.cpp
+msgid "Unpacking"
+msgstr ""
+
+#: src/install/update.cpp src/ui/device_setup.cpp src/ui/wizard.cpp
+msgid "Installing"
+msgstr ""
+
+#: src/install/update.cpp
+msgid "Android could not install the update. Try again."
+msgstr ""
+
+#: src/install/update.cpp
+msgid "Updates are installed this way on Windows only."
+msgstr ""
+
+#: src/install/update.cpp
+msgid "Could not make the folder {1}."
+msgstr ""
+
+#: src/install/update.cpp
+msgid "Not enough space on the drive: the update needs about {1} MB while it is installed."
+msgstr ""
+
+#: src/install/update.cpp
+msgid "The download failed: {1}."
+msgstr ""
+
+#: src/install/update.cpp
+msgid "The download is not the size GitHub lists for it. Nothing was installed."
+msgstr ""
+
+#: src/install/update.cpp
+msgid "The download does not match the SHA-256 GitHub lists for it. Nothing was installed."
+msgstr ""
+
+#: src/install/update.cpp
+msgid "Allow installing updates for this app in Android Settings, then try again."
+msgstr ""
+
+#: src/install/update.cpp
+msgid "Could not launch the Android package installer."
+msgstr ""
+
+#: src/install/update.cpp
+msgid "The download could not be unpacked: {1}."
+msgstr ""
+
+#: src/install/update.cpp
+msgid "The download names a file outside its folder ({1}). Nothing was installed."
+msgstr ""
+
+#: src/install/update.cpp
+msgid "The download has no Drakengard 3 Recompiled app. Nothing was installed."
+msgstr ""
+
+#: src/install/update.cpp
+msgid "The download has no dod3. Nothing was installed."
+msgstr ""
+
+#: src/install/update.cpp
+msgid "The download has no dod3.exe. Nothing was installed."
+msgstr ""
+
+#: src/install/update.cpp
+msgid "The download could not be unpacked ({1}): {2}."
+msgstr ""
+
+#: src/install/update.cpp
+msgid "{1} could not be replaced (is another program using it?). Every file was put back as it was."
+msgstr ""
+
+#: src/install/update.cpp
+msgid "{1} could not be replaced (is another program using it?). Some files could not be put back: unzip the release over this folder to finish."
+msgstr ""
+
+#: src/install/update.cpp
+msgid "{1} could not be replaced (is another program using it?). Some files could not be put back: unpack the release over this folder to finish."
+msgstr ""
+
+#: src/install/zip.cpp
+msgid "not a .zip archive"
+msgstr ""
+
+#: src/install/zip.cpp
+msgid "a ZIP64 archive, which the setup does not read: unpack it and add what is inside"
+msgstr ""
+
+#: src/install/zip.cpp
+msgid "the archive's directory is damaged"
+msgstr ""
+
+#: src/install/zip.cpp
+msgid "an encrypted archive"
+msgstr ""
+
+#: src/install/zip.cpp
+msgid "the archive uses a compression the setup does not read ({1})"
+msgstr ""
+
+#: src/install/zip.cpp
+msgid "the archive names a file outside its folder"
+msgstr ""
+
+#: src/install/zip.cpp
+msgid "cannot read {1} from the archive"
+msgstr ""
+
+#: src/install/zip.cpp
+msgid "internal error: zlib"
+msgstr ""
+
+#: src/install/zip.cpp
+msgid "{1} in the archive is damaged"
+msgstr ""
+
+#: src/install/zip.cpp
+msgid "{1} in the archive is damaged (its checksum does not match)"
+msgstr ""
+
+#: src/os/android/device_android.cpp
+msgid "it could not be opened: the app may no longer have the right to read it (pick it again)"
+msgstr ""
+
+#: src/os/android/device_android.cpp
+msgid "it can only be read from start to end, as a file on a cloud drive is: copy it onto the phone first, then pick that copy"
+msgstr ""
+
+#: src/os/android/device_android.cpp
+msgid "the folder could not be read"
+msgstr ""
+
+#: src/os/android/device_android.cpp
+msgid "The app's own folder"
+msgstr ""
+
+#: src/os/android/device_android.cpp
+msgid "Android does not let an app look through the whole storage, the Download folder itself or Android/data: put the files in a folder of their own (in Download, say), and choose that folder."
+msgstr ""
+
+#: src/os/android/device_android.cpp
+msgid "Keep this app on the screen until the install is done: Android may stop an app that is not."
+msgstr ""
+
+#: src/os/android/device_android.cpp
+msgid "Uninstalling the app deletes the installed game, unless you choose to keep the app's data when Android asks."
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c src/ui/settings_menu.cpp
+msgid "HDR"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "PORT MENU"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "< BACK"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "HDR: ON"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "HDR: OFF"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "PAPER WHITE"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "PEAK LEVEL"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "CONTRAST"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "SATURATION"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "GAMMA: sRGB"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "GAMMA: 2.2"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "HIGHLIGHTS: ON"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "HIGHLIGHTS: OFF"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "RESUME"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "ON-SCREEN CONTROLS: ON"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "ON-SCREEN CONTROLS: OFF"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "EDIT LAYOUT"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "TOUCH CAMERA: ON"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "TOUCH CAMERA: OFF"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "BUTTON SCALE"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "BUTTON OPACITY"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "TOUCH CAM SENS"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "RESOLUTION"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "FPS"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "UPSCALE"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "SHARPNESS"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "RIGHT STICK: ON"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "RIGHT STICK: OFF"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "VSYNC: ON"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "VSYNC: OFF"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "HDR: ON >"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "HDR: OFF >"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "DYN RES: ON"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "DYN RES: OFF"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "CONFIRM EXIT"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "EXIT TO MENU"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c src/os/android/touchpad/touchpad_bridge.cpp
+msgid "HIDE/SHOW"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c src/os/android/touchpad/touchpad_bridge.cpp
+msgid "HIDE"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c src/os/android/touchpad/touchpad_bridge.cpp
+msgid "SHOW"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c src/os/android/touchpad/touchpad_bridge.cpp
+msgid "SIZE -"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c src/os/android/touchpad/touchpad_bridge.cpp
+msgid "SIZE +"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c src/os/android/touchpad/touchpad_bridge.cpp
+msgid "RESET"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c src/os/android/touchpad/touchpad_bridge.cpp
+msgid "DONE"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "TOUCH CONTROLS"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "On-Screen Controls"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "Show virtual gamepad overlay during gameplay."
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "Touch Camera"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "Swipe the right half of the screen to move the camera."
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "Right Analog Stick"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "Show a dedicated right stick on screen."
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "Button Scale"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "Size of on-screen buttons and sticks."
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "Button Opacity"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "Transparency of the virtual gamepad."
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "Touch Camera Sensitivity"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "Speed of rotating the camera by swiping on the right half."
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "Edit Layout"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "Reset Touch Layout"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c src/ui/settings_menu.cpp
+msgid "Adaptive"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c src/ui/settings_menu.cpp
+msgid "30 (Original)"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c src/ui/settings_menu.cpp
+msgid "Unlimited"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "UPSCALE: OFF"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "UPSCALE: FSR 3"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "UPSCALE: BUILT-IN"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "UPSCALE: FSR1"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "UPSCALE: SGSR2"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "HUE: BALANCED"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "HUE: FULL"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad.c
+msgid "HUE: AS SDR"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad_bridge.cpp
+msgid "On-Screen Layout"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad_bridge.cpp
+msgid "Drag a control to move it. Tap one to select it."
+msgstr ""
+
+#: src/os/android/touchpad/touchpad_bridge.cpp
+msgid "Selected"
+msgstr ""
+
+#: src/os/android/touchpad/touchpad_bridge.cpp
+msgid "No control selected"
+msgstr ""
+
+#: src/os/console/setup_console.cpp
+msgid "USB drive {1}"
+msgstr ""
+
+#: src/os/console/setup_console.cpp src/os/device_desktop.cpp src/ui/device_setup.cpp
+msgid "Install folder"
+msgstr ""
+
+#: src/os/console/setup_console.cpp
+msgid "The game's folder"
+msgstr ""
+
+#: src/os/console/setup_console.cpp src/os/device_desktop.cpp
+msgid "This device"
+msgstr ""
+
+#: src/os/console/setup_console.cpp
+msgid "A console writes slowly after the first gigabyte: installing the whole game here can take hours. Keep the console on until it is done."
+msgstr ""
+
+#: src/os/device_desktop.cpp
+msgid "SD card ({1})"
+msgstr ""
+
+#: src/os/device_desktop.cpp
+msgid "USB drive ({1})"
+msgstr ""
+
+#: src/os/device_desktop.cpp
+msgid "Storage ({1})"
+msgstr ""
+
+#: src/os/device_desktop.cpp
+msgid "The folder your Drakengard 3 files are in"
+msgstr ""
+
+#: src/os/device_desktop.cpp src/ui/wizard.cpp
+msgid "Add Drakengard 3 files"
+msgstr ""
+
+#: src/os/device_desktop.cpp src/ui/wizard.cpp
+msgid "Drakengard 3 files (.iso, .pkg, .zip)"
+msgstr ""
+
+#: src/os/device_desktop.cpp src/ui/launcher.cpp src/ui/wizard.cpp
+msgid "All files"
+msgstr ""
+
+#: src/os/device_desktop.cpp
+msgid "Downloads"
+msgstr ""
+
+#: src/os/device_desktop.cpp
+msgid "Desktop"
+msgstr ""
+
+#: src/os/device_desktop.cpp
+msgid "Home"
+msgstr ""
+
+#: src/os/device_desktop.cpp
+msgid "Drive {1}"
+msgstr ""
+
+#. the Quality Preset row's value when the detail rows below it match no preset. Word it to go with your name for the row (in some languages the word agrees with it).
+#: src/patches/sysset.cpp
+msgctxt "Quality Preset value"
+msgid "Custom"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game: Quality Preset value"
+msgid "Custom"
+msgstr ""
+
+#. the Resolution row's value when it is none of the row's choices, {1} the value (1600x900). Word it to go with your name for the row (in some languages the word agrees with it).
+#: src/patches/sysset.cpp
+msgctxt "Resolution value"
+msgid "Custom ({1})"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game: Resolution value"
+msgid "Custom ({1})"
+msgstr ""
+
+#. the Window Size row's value when it is none of the row's choices, {1} the size (1366x768). Word it to go with your name for the row (in some languages the word agrees with it).
+#: src/patches/sysset.cpp
+msgctxt "Window Size value"
+msgid "Custom ({1})"
+msgstr ""
+
+#. the Frame Rate row's value when it is none of the row's choices, {1} the number (25). Word it to go with your name for the row (in some languages the word agrees with it).
+#: src/patches/sysset.cpp
+msgctxt "Frame Rate value"
+msgid "Custom ({1})"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game: Frame Rate value"
+msgid "Custom ({1})"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "Custom"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "Custom"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "Custom ({1})"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "Quality Preset"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "Quality Preset"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "Sets the detail rows below at once. Changing one shows Custom."
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "Sets the detail rows below at once. Changing one shows Custom."
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "Very Low"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "Very Low"
+msgstr ""
+
+#: src/patches/sysset.cpp src/ui/launcher.cpp
+msgid "Low"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "Low"
+msgstr ""
+
+#: src/patches/sysset.cpp src/ui/launcher.cpp
+msgid "Medium"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "Medium"
+msgstr ""
+
+#: src/patches/sysset.cpp src/ui/settings_menu.cpp
+msgid "Original"
+msgstr ""
+
+#: src/patches/sysset.cpp src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Original"
+msgstr ""
+
+#: src/patches/sysset.cpp src/ui/settings_menu.cpp
+msgid "High"
+msgstr ""
+
+#: src/patches/sysset.cpp src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "High"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "Very High"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "Very High"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "Max"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "Max"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "Shadow Quality"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "Shadow Quality"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "How sharp shadows are, and how many objects cast one."
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "How sharp shadows are, and how many objects cast one."
+msgstr ""
+
+#: src/patches/sysset.cpp src/ui/launcher.cpp src/ui/settings_menu.cpp
+msgid "Off"
+msgstr ""
+
+#: src/patches/sysset.cpp src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Off"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "Texture Quality"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "Texture Quality"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "Lower is softer and lighter on memory. From the next area."
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "Lower is softer and lighter on memory. From the next area."
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "Character Detail"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "Character Detail"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "Simpler character models, sooner, where the game has them."
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "Simpler character models, sooner, where the game has them."
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "Effects Detail"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "Effects Detail"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "Fewer particles and small details. From the next area."
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "Fewer particles and small details. From the next area."
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "Decals"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "Decals"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "Marks such as blood on the ground and walls. From the next area."
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "Marks such as blood on the ground and walls. From the next area."
+msgstr ""
+
+#: src/patches/sysset.cpp src/ui/launcher.cpp src/ui/settings_menu.cpp
+msgid "On"
+msgstr ""
+
+#: src/patches/sysset.cpp src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "On"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "Motion Blur"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "Motion Blur"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "Blur on fast movement of the camera and characters."
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "Blur on fast movement of the camera and characters."
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "Post-Processing"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "Post-Processing"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "Depth of field, bloom and the game's colour grading."
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "Depth of field, bloom and the game's colour grading."
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "Depth of Field"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "Depth of Field"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "The blur of what is near and far. Off keeps the bloom."
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "The blur of what is near and far. Off keeps the bloom."
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "Draw Distance"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "Draw Distance"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "How far away props, plants and other scenery are drawn."
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "How far away props, plants and other scenery are drawn."
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "Tree Detail"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "Tree Detail"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "How far trees show and stay detailed. From the next area."
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "How far trees show and stay detailed. From the next area."
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "Blood on Screen"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "Blood on Screen"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "Blood splashes and the low-health border over the screen."
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "Blood splashes and the low-health border over the screen."
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "Border Only"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "Border Only"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "Combo Counter"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "Combo Counter"
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgid "The number of hits shown while you attack."
+msgstr ""
+
+#: src/patches/sysset.cpp
+msgctxt "in-game"
+msgid "The number of hits shown while you attack."
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Picked by hand"
+msgstr ""
+
+#: src/ui/device_setup.cpp src/ui/wizard.cpp
+msgid "Version {1}  ·  Setup"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Right: to the buttons"
+msgstr ""
+
+#: src/ui/device_setup.cpp src/ui/wizard.cpp
+msgid "PSN package"
+msgstr ""
+
+#: src/ui/device_setup.cpp src/ui/wizard.cpp
+msgid "Disc folder"
+msgstr ""
+
+#: src/ui/device_setup.cpp src/ui/wizard.cpp
+msgid "Disc image"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Found"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Several were found: press to choose which one to install."
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "A copy was found too: press to install it over the one that is installed."
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Looking..."
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Wrong file"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Missing"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Rescan"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Look in Another Folder..."
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Pick Files..."
+msgstr ""
+
+#: src/ui/device_setup.cpp src/ui/launcher.cpp src/ui/wizard.cpp
+msgid "Back"
+msgstr ""
+
+#: src/ui/device_setup.cpp src/ui/wizard.cpp
+msgid "Close"
+msgstr ""
+
+#: src/ui/device_setup.cpp src/ui/launcher.cpp src/ui/wizard.cpp
+msgid "Quit"
+msgstr ""
+
+#: src/ui/device_setup.cpp src/ui/launcher.cpp src/ui/wizard.cpp
+msgid "Play"
+msgstr ""
+
+#: src/ui/device_setup.cpp src/ui/launcher.cpp src/ui/wizard.cpp
+msgid "Install"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "This build cannot make the game's executable"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "It has no keys built in, and they cannot be typed in here. Install the game with the setup on a computer instead."
+msgstr ""
+
+#: src/ui/device_setup.cpp src/ui/wizard.cpp
+msgid "Game"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Copy the disc (a decrypted .iso, or the folder holding PS3_GAME) or the US PSN package (.pkg) to the install folder:"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Copy the disc (a decrypted .iso, or the folder holding PS3_GAME) to the install folder:"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Put the disc (a decrypted .iso, or the folder holding PS3_GAME) or the US PSN package (.pkg) on this device, then point at it with the buttons below."
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Put the disc (a decrypted .iso, or the folder holding PS3_GAME) on this device, then point at it with the buttons below."
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Copy the update package, UP0082-BLUS31197_00-DOD3PATCH0000000-A0101-V0101-PE.pkg, to the install folder:"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Put the update package, UP0082-BLUS31197_00-DOD3PATCH0000000-A0101-V0101-PE.pkg, on this device, then point at it with the buttons below."
+msgstr ""
+
+#: src/ui/device_setup.cpp src/ui/launcher.cpp src/ui/wizard.cpp
+msgid "DLC"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "None found"
+msgstr ""
+
+#: src/ui/device_setup.cpp src/ui/launcher.cpp src/ui/wizard.cpp
+msgid "{1} of {2} installed"
+msgstr ""
+
+#: src/ui/device_setup.cpp src/ui/wizard.cpp
+msgid "Optional"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "The DLC packages (.pkg) you own can be added in the same way. No licence files are needed."
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "The DLC packages (.pkg) you own can be copied to the install folder too. No licence files are needed."
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "MODS"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Needs the Japanese Voice Pack: copy its package to the install folder too."
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "NOT USED"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "LOOKED IN"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Not there"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Cut short"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "It took too long to look through all of it, so files there may have been missed. Copy them to the install folder, or point at their folder with Look in Another Folder."
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Choose in the window that has opened."
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Looking for your files..."
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "{1} file looked at"
+msgid_plural "{1} files looked at"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ui/device_setup.cpp src/ui/wizard.cpp
+msgid "Not enough space. Free {1}, or install fewer DLC packs."
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Point at the missing files with the buttons below."
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Copy the missing files, then press Rescan."
+msgstr ""
+
+#: src/ui/device_setup.cpp src/ui/launcher.cpp
+msgid "Needs {1}; {2} free."
+msgstr ""
+
+#: src/ui/device_setup.cpp src/ui/launcher.cpp
+msgid "Needs {1}."
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Everything found is installed already."
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Keep what is installed"
+msgstr ""
+
+#: src/ui/device_setup.cpp src/ui/wizard.cpp
+msgid "Package"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "The file picker could not be opened"
+msgstr ""
+
+#: src/ui/device_setup.cpp src/ui/launcher.cpp src/ui/wizard.cpp
+msgid "Cancel"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Look Here"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Up one level"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "No folders in here."
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Only the first {1} folders are shown."
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "{1} file in this folder; the folders inside it are looked through too."
+msgid_plural "{1} files in this folder; the folders inside it are looked through too."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ui/device_setup.cpp
+msgid "Choose where your files are. The folders inside the one you choose are looked through too."
+msgstr ""
+
+#: src/ui/device_setup.cpp src/ui/launcher.cpp src/ui/wizard.cpp
+msgid "Cancelling..."
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Leave the device on until it has finished. Cancel takes out the part that is being installed and keeps the parts before it."
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Delete the Files Switched On"
+msgstr ""
+
+#: src/ui/device_setup.cpp src/ui/wizard.cpp
+msgid "Add More"
+msgstr ""
+
+#: src/ui/device_setup.cpp src/ui/wizard.cpp
+msgid "Drakengard 3 is ready to play."
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "The game and update 1.01"
+msgstr ""
+
+#: src/ui/device_setup.cpp src/ui/wizard.cpp
+msgid "The game"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "{1} of {2} DLC"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "{1} mod"
+msgid_plural "{1} mods"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ui/device_setup.cpp
+msgid "FREE UP SPACE"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "The game is installed, so the files it was installed from are not needed any more. Switch off any you want to keep."
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "The game is installed, so the files it was installed from are not needed any more. Switch on any you want deleted."
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "The game is installed, so the files it was installed from are not needed any more. Those in the install folder are switched on: switch off any you want to keep, and on any others you want deleted."
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "{1} file, {2}, would be deleted for good."
+msgid_plural "{1} files, {2}, would be deleted for good."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ui/device_setup.cpp
+msgid "{1} freed"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "{1} file could not be deleted."
+msgid_plural "{1} files could not be deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ui/device_setup.cpp src/ui/launcher.cpp src/ui/wizard.cpp
+msgid "The part that was being installed has been taken out again; the parts before it stay."
+msgstr ""
+
+#: src/ui/device_setup.cpp src/ui/launcher.cpp src/ui/wizard.cpp
+msgid "Game Files"
+msgstr ""
+
+#: src/ui/device_setup.cpp src/ui/wizard.cpp
+msgid "Drakengard 3 is installed. Add DLC here, or replace any of the game's files."
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Put your own game files on this device, then point at them with the buttons below."
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Drakengard 3 is installed. To add DLC, copy the packages to the install folder:"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Copy your own game files to the install folder, then press Rescan:"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Choose the Game"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Choose the Update"
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Several were found. Choose the one to install."
+msgstr ""
+
+#: src/ui/device_setup.cpp
+msgid "Look in Another Folder"
+msgstr ""
+
+#: src/ui/device_setup.cpp src/ui/wizard.cpp
+msgid "The game's files are copied beside the game; this takes a few minutes."
+msgstr ""
+
+#: src/ui/device_setup.cpp src/ui/wizard.cpp
+msgid "From now on the game opens on its launcher: Play, and the mods, the DLC and the settings."
+msgstr ""
+
+#: src/ui/device_setup.cpp src/ui/wizard.cpp
+msgid "Installation Failed"
+msgstr ""
+
+#: src/ui/device_setup.cpp src/ui/wizard.cpp
+msgid "Nothing more was installed."
+msgstr ""
+
+#: src/ui/device_setup.cpp src/ui/wizard.cpp
+msgid "Something went wrong while installing."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Display"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Graphics"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Controls"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "System"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Cheats"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Experimental"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Window Size"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "The window's size when the display mode is Windowed."
+msgstr ""
+
+#: src/ui/launcher.cpp src/ui/setup_shared.cpp
+msgid "Language"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "The game's text and subtitles. The disc has English and French."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Launcher Language"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "This launcher's and the setup's own text. Auto follows the system's language."
+msgstr ""
+
+#: src/ui/launcher.cpp src/ui/settings_menu.cpp
+msgid "Auto"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Trophy Pop-ups"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Show a trophy at the top right of the game as you earn it."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Launcher at Start"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Open this at start. When it is off, hold R1 while the game starts to open it."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Open this at start. Off, DOD3_LAUNCHER=1 in the environment opens it anyway."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Open this at start. Hold Shift (Option on a Mac) to open it anyway."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Infinite Health"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Your health stays full, Zero's or the dragon's. Enemies are hurt as usual."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Full Intoner Gauge"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "The Intoner gauge fills at the first blood and stays full, in Intoner mode too."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Infinite Items"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Items are not used up, and upgrading a weapon keeps its materials (the gold is still paid)."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Frozen Time Limits"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "A mission's time limit does not count down."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Final Song Prompts"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Branch D's final song draws each note down to a line, on the note's own time. Any of the song's buttons still counts."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Final Song Auto-Play"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Branch D's final song presses every note for you, on its time."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Check for Updates"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Ask GitHub for a newer release when this opens; Update, at the bottom, installs it."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "6 GB / Low RAM Mode"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Applies memory-saving defaults (Low VRAM, 2 warmup/async threads, drop particle distortion) for 6 GB RAM devices."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Low VRAM Mode"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Uses smaller GPU memory blocks, frees empty blocks, and trims staging and texture caches. Recommended for Mali and 6–8 GB RAM devices."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Incremental Scene Snapshots"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Forces incremental snapshot swap on Mali and PowerVR GPUs without conservative rasterization for higher FPS in boss fights."
+msgstr ""
+
+#: src/ui/launcher.cpp src/ui/settings_menu.cpp
+msgid "Default"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Force (No Conservative Raster)"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Allow SGSR2 on Non-Adreno GPUs"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Enables Qualcomm SGSR2 upscaling on Mali, Xclipse, and PowerVR GPUs."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Skip Occlusion Queries"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Skips Vulkan occlusion queries on tile-based mobile GPUs (Mali/PowerVR/Adreno) to avoid render-pass splits and stalls."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Big/Prime Core Affinity"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Pins the main, render, and encoder threads to big and prime CPU cores, keeping them off slow efficiency cores."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Half-Res Translucency (Weak GPUs)"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Renders translucent particle and alpha effects at half resolution to reduce fill-rate load on weak GPUs."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Disable Particle Distortion"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Drops particle heat-haze and distortion passes to save GPU time and memory bandwidth."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Low Latency Mode"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Disables UE3's one-frame render-thread lag for lower input latency at the cost of some CPU/GPU overlap."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "FSR 3 Wave / Subgroup Ops"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Disable if FSR 3 shows artifacts on Mali Bifrost or Valhall subgroups."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Off (Mali Safe)"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "FSR 3 FP16 Precision"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Forces full 32-bit float precision in FSR 3 passes if 16-bit floats glitch."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Off (FP32 Safe)"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Shader Warmup Threads"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Limits parallel shader compilation threads to reduce RAM spikes and stalls on Mali."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "2 (Low RAM)"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Async Shader Compile Threads"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Limits background shader compilation worker threads to reduce CPU contention and RAM usage on weak SoCs."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "1 (Weak CPU)"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Async Vulkan Encoder Thread"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Disables the background command encoder thread for troubleshooting driver stalls or glitches."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Off (Safe)"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Software DXT Texture Decoding"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Forces CPU decoding of BC1–BC3 textures (useful for testing Mali behavior or broken driver DXT)."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Force CPU"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Vulkan Extended Dynamic State (EDS)"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Uses Vulkan Extended Dynamic State to reduce pipeline variants and hitching. Disable if a mobile driver glitches."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Shader Compile Wait Budget"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Maximum time in milliseconds to wait for an uncached pipeline compile before falling back to async."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "40 ms"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "80 ms"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "160 ms"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "0 ms (Async)"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Vulkan Dynamic Rendering"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Uses VK_KHR_dynamic_rendering instead of VkRenderPass where supported. Disable if a mobile driver glitches."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Off (VkRenderPass)"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Max Physics Substeps"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Caps UE3 physics substeps per frame to reduce CPU load on weak SoCs during frame drops."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "2 (Weak SoCs)"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "1 (Minimum)"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "NPC Distance LOD"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Tightens dynamic NPC LOD switch distances to lower CPU skinning and draw cost in large fights."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Low (Weak SoCs)"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Particle Budget (Weak SoCs)"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Reduces particle LOD, drops distortion, and downsamples translucency to ease fill-rate pressure on weak GPUs."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Disable Post-Processing (Weak GPUs)"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Disables bloom, depth of field, motion blur, radial blur, lens flares, fog volumes, and light shafts."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Move Forward"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Move Back"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Move Left"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Move Right"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Cross"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Circle"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Square"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Triangle"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Intoner Mode (L3 + R3)"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Start"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Select"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "D-Pad Up"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "D-Pad Down"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "D-Pad Left"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "D-Pad Right"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Camera Up"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Camera Down"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Camera Left"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Camera Right"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Menus: Choose"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Menus: Back"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Switched off: the game starts without it. Its files are kept, to switch it on again."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Drakengard 3 packages and archives (.pkg, .zip)"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "{1}: this is the game itself. To install it again, use Game Files."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "{1} on"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "{1} off"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "{1} was not switched on"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "{1} was not switched off"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Could not save dod3.ini"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Saved"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Spanish translation"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Spanish translation (off)"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Russian translation"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Russian translation (off)"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Turkish translation"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Turkish translation (off)"
+msgstr ""
+
+#: src/ui/launcher.cpp src/ui/setup_shared.cpp
+msgid "DLC Undub"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "{1} other"
+msgid_plural "{1} others"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ui/launcher.cpp
+msgid "None installed"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "The system's driver at the next start"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "{1} at the next start"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "{1} fps"
+msgstr ""
+
+#: src/ui/launcher.cpp src/ui/wizard.cpp
+msgid "Mods"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "GPU Drivers"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Settings"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Trophies"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Version {1}"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Update to {1}"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Credits"
+msgstr ""
+
+#: src/ui/launcher.cpp src/ui/wizard.cpp
+msgid "The game is needed"
+msgstr ""
+
+#: src/ui/launcher.cpp src/ui/wizard.cpp
+msgid "The update is needed"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Installed{1}{2} of {3} DLC"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "This port of the game."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "The recompiler, the runtime and the PS3 libraries."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "The DLSS upscaler, on NVIDIA RTX graphics cards."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "The FSR upscalers and frame generation."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "The XeSS upscaler."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "The interface of this launcher and of the setup."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "The typeface of this launcher and of the setup."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Controllers."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Decompression."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "RecompLauncher's achievements."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "The letters of the button prompts."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Images, sound tables, shader translation and the link icons."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "The full notices and each licence's text are in the files beside the game. This project is not affiliated with or endorsed by Square Enix, Access Games or Sony Interactive Entertainment."
+msgstr ""
+
+#: src/ui/launcher.cpp src/ui/wizard.cpp
+msgid "Partly installed"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Not installed"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Needs the Japanese Voice Pack: add its package on the DLC page first."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Remove"
+msgstr ""
+
+#: src/ui/launcher.cpp src/ui/wizard.cpp
+msgid "Add Files..."
+msgstr ""
+
+#: src/ui/launcher.cpp src/ui/wizard.cpp
+msgid "Add DLC Packages..."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Add mods"
+msgstr ""
+
+#: src/ui/launcher.cpp src/ui/wizard.cpp
+msgid "Add DLC packages"
+msgstr ""
+
+#: src/ui/launcher.cpp src/ui/wizard.cpp
+msgid "Add Folder..."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "A mod's folder (the DLC Undub's holds GAME and ISO)"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Any mod package for the game (.pkg), a movie archive (.zip) or a mod's folder, as downloaded. Your own game files are never changed."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "The PSN packages you own (UP0082-NPUB31251_00-...). No licence files are needed."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Story"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Voices"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Music"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Outfits and Weapons"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "The Japanese Voice Pack brings Japanese voices to the main story (Change Outfits/Music > Voice), and with the DLC Undub to the DLC chapters too."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgctxt "heading"
+msgid "Remove"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Ready to Install"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "The DLC Undub needs the Japanese Voice Pack: add its package too (or install it first)."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "An older version of the setup installed this mod, without a list of its files. Add the 1.01 update package (Add Files) to remove it: the update puts back the files the mod replaced, and all the mods are removed."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "All the installed mods are removed, and the update installed again."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Not enough space on the drive."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Add files"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Removed"
+msgstr ""
+
+#: src/ui/launcher.cpp src/ui/wizard.cpp
+msgid "Failed"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "{1} is out: Update, at the bottom"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Close the launcher and open Drakengard 3 Recompiled again to play {1}."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Close the launcher and start dod3 again to play {1}."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Close the launcher and start dod3.exe again to play {1}."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "{1} of {2} files"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Its SHA-256 against the one GitHub lists"
+msgstr ""
+
+#: src/ui/launcher.cpp src/ui/look.cpp src/ui/wizard.cpp
+msgid "{1} of {2}"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "The launcher starts again when it is done."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Retry"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Install Update"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Release Page"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "The Android installer has been opened. Confirm the update to finish installing."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Your game, saves and settings stay as they are. The launcher starts again when it is done."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Released {1}"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "{1} download"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "you have {1}"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Open the Release Page to download and install the APK."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Download the release from its page and put its app where this one was to finish."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Unpack the release from its page into this folder to finish."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Unzip the release from its page into this folder to finish."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Press a key or a mouse button  ·  Esc cancels"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Not set"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Reset"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "CONTROLLER"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Press a controller button. Esc or right-click cancels."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Select a game button, then press its replacement. The two bindings swap."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Reset Controller"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "System driver"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "In use"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Android's own Vulkan driver. Every phone has one."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Use"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Unusable"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Remove?"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "{1} removed"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Keep"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Working..."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Dismiss"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Install from File..."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "A GPU driver's .zip package"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Driver packages (.zip)"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Browse Drivers..."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "A package is used at the next start. Keep the system driver if the custom one does not run."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Adreno Turbo Mode"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Holds the GPU at its highest clocks while the game runs. Used at the next start."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Adreno Turbo Mode on at the next start"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Adreno Turbo Mode off"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "No custom drivers yet."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Repositories"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Show Packages"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "No .zip packages in the latest releases."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "KEYBOARD"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Click a row, then press the key or mouse button for it. The game's Controller Settings page says what each button does."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Restore Defaults"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Defaults restored"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgctxt "heading"
+msgid "Update"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Fan-made additions, installed beside your own game files."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "The downloadable content you own."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Earned as you play; kept with your saves."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "A newer release of the port, from its GitHub page."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "The Vulkan driver the game starts with. A custom package is used at the next start."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "The work this port is built on."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Saved to dod3.ini as you change them; used at the next start."
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "Updated from {1} to {2}"
+msgstr ""
+
+#: src/ui/look.cpp
+msgid "{1} GB"
+msgstr ""
+
+#: src/ui/look.cpp
+msgid "{1} MB"
+msgstr ""
+
+#: src/ui/look.cpp
+msgid "Starting..."
+msgstr ""
+
+#: src/ui/look.cpp
+msgid "Checking {1} file"
+msgid_plural "Checking {1} files"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ui/overlay.cpp
+msgid "Answered for you: {1}"
+msgstr ""
+
+#: src/ui/overlay.cpp
+msgid "No"
+msgstr ""
+
+#: src/ui/overlay.cpp
+msgid "Yes"
+msgstr ""
+
+#: src/ui/overlay.cpp
+msgid "OK"
+msgstr ""
+
+#: src/ui/overlay.cpp
+msgid "NOW"
+msgstr ""
+
+#: src/ui/overlay.cpp
+msgid "HIT"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Do not close the game."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Adaptive"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "30 (Original)"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Unlimited"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Upscaling"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Upscaling"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Render at a lower resolution."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Draws the scene smaller and rebuilds it at the Resolution. The interface stays sharp."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Built-in"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Built-in"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Upscaling Quality"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Upscaling Quality"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Set the internal render scale."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "How much smaller the scene is drawn. Native keeps its size and only smooths edges."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Auto"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Native"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Native"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Quality"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Quality"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Balanced"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Balanced"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Performance"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Performance"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Ultra Performance"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Ultra Performance"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Upscaling Sharpness"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Upscaling Sharpness"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Sharpen the upscaled image."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "How much an upscaled picture is sharpened."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Default"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Frame Generation"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Frame Generation"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Generate intermediate frames."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Shows generated frames between those the game draws. DLSS: RTX 40 and 50."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Frame Generation Multiplier"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Frame Generation Multiplier"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "DLSS frames per rendered frame."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "DLSS: frames shown for each drawn. Auto follows the display's refresh rate."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "NVIDIA Reflex"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "NVIDIA Reflex"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Reduce input latency."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Lower input latency. Always on while DLSS generates frames."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "On + Boost"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "On + Boost"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "DLSS Model"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "DLSS Model"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Choose a DLSS upscaling model."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Transformer looks best; CNN is lighter on an RTX 20 or 30."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "NVIDIA Default"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "NVIDIA Default"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Transformer (K)"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Transformer (K)"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Transformer 2 (M)"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Transformer 2 (M)"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Transformer 2 (L)"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Transformer 2 (L)"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "CNN (E)"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "CNN (E)"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Performance Overlay"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Performance Overlay"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Show FPS or a frame time graph."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "The frame rate at the top left of the game. Detailed adds the frame times."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Frame Rate"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Frame Rate"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Detailed"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Detailed"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Resolution"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Resolution"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "The resolution the game is drawn at."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "The resolution the game is drawn at."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "1280x720 (Original)"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "1280x720 (Original)"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Draws the scene smaller and enlarges it at the Resolution."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Draws the scene smaller and enlarges it at the Resolution."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Upscale Amount"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Upscale Amount"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "How much of the Resolution the scene is drawn at, with an upscaler on."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "How much of the Resolution the scene is drawn at, with an upscaler on."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Sharpness"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Sharpness"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Sharpens an upscaled picture. 0% is off, 100% the most."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Sharpens an upscaled picture. 0% is off, 100% the most."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Dynamic Resolution"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Dynamic Resolution"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Lowers the scene's size to hold the Frame Rate. No upscaler runs with it."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Lowers the scene's size to hold the Frame Rate. No upscaler runs with it."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Display Mode"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Display Mode"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Window, borderless window or fullscreen."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Window, borderless window or fullscreen."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Windowed"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Windowed"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Borderless"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Borderless"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Fullscreen"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Fullscreen"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "The frame rate limit. 60 is recommended."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "The frame rate limit. 60 is recommended."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "V-Sync"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "V-Sync"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Wait for the display's refresh."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Wait for the display's refresh."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Anti-Aliasing"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Anti-Aliasing"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Smooths jagged edges. FXAA softens the picture slightly."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Smooths jagged edges. FXAA softens the picture slightly."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Texture Filtering"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Texture Filtering"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Sharper ground and walls when seen at an angle."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Sharper ground and walls when seen at an angle."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Original (Trilinear)"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Original (Trilinear)"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "2x Anisotropic"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "2x Anisotropic"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "4x Anisotropic"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "4x Anisotropic"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "8x Anisotropic"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "8x Anisotropic"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "16x Anisotropic"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "16x Anisotropic"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Field of View"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Field of View"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Widens the gameplay camera. Cutscenes keep their framing."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Widens the gameplay camera. Cutscenes keep their framing."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Aspect Ratio"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Aspect Ratio"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Your screen's shape. Auto follows the window."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Your screen's shape. Auto follows the window."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Skip Intro"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Skip Intro"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Skip the logos and the opening movie."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Skip the logos and the opening movie."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "When Unfocused"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "When Unfocused"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "What the game does while its window is in the background."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "What the game does while its window is in the background."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Keep Running"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Keep Running"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Mute"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Mute"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Pause"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Pause"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Button Prompts"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Button Prompts"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "The buttons the game shows. Auto follows the pad you hold."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "The buttons the game shows. Auto follows the pad you hold."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Keyboard"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Keyboard"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Mouse Sensitivity"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Mouse Sensitivity"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "How far the mouse turns the camera."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "How far the mouse turns the camera."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Renderer"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Renderer"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "The graphics API the game is drawn with."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "The graphics API the game is drawn with."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "HDR"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "On a display with HDR (EDR) headroom, such as a MacBook Pro's."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "On a display with HDR (EDR) headroom, such as a MacBook Pro's."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "On a display with HDR on in Windows. Direct3D 12."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "On a display with HDR on in Windows. Direct3D 12."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "On a display with HDR on, where the system gives the game HDR output."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "On a display with HDR on, where the system gives the game HDR output."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "HDR Brightness"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "HDR Brightness"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "How bright white is in HDR. Auto: as the system's SDR white."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "How bright white is in HDR. Auto: as the system's SDR white."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "How bright white is in HDR. Default: 203 nits, as in HDR games."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "How bright white is in HDR. Default: 203 nits, as in HDR games."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "As Windows"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "As Windows"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "100 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "100 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "150 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "150 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "200 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "200 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "250 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "250 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "300 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "300 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "350 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "350 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "400 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "400 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "450 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "450 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "500 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "500 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "550 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "550 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "600 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "600 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "650 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "650 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "700 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "700 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "750 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "750 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "800 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "800 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "850 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "850 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "900 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "900 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "950 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "950 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "1000 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "1000 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "HDR Peak Brightness"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "HDR Peak Brightness"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "The brightest the display shows. Auto: what the display reports."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "The brightest the display shows. Auto: what the display reports."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "1200 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "1200 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "1500 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "1500 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "2000 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "2000 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "2500 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "2500 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "3000 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "3000 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "3500 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "3500 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "4000 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "4000 nits"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "HDR Contrast"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "HDR Contrast"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Adjusts mid-tone contrast in HDR. Default: 1.00."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Adjusts mid-tone contrast in HDR. Default: 1.00."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "HDR Saturation"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "HDR Saturation"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Adjusts colour richness in HDR. Default: 1.00."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Adjusts colour richness in HDR. Default: 1.00."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "HDR Gamma"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "HDR Gamma"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Tone curve used to decode the frame: 2.2 power or sRGB."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Tone curve used to decode the frame: 2.2 power or sRGB."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "HDR Highlight Colour"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "HDR Highlight Colour"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "How much colour the brightest light, such as fire, keeps."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "How much colour the brightest light, such as fire, keeps."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Full"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Full"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "As SDR"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "As SDR"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "HDR Highlights"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "HDR Highlights"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Expands bright highlights above paper white in HDR."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Expands bright highlights above paper white in HDR."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Post-Processing Quality"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Post-Processing Quality"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "High: depth of field and bloom drawn smoothly above 720p."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "High: depth of field and bloom drawn smoothly above 720p."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Mouse Camera"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Mouse Camera"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Turn the camera with the mouse."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "The mouse turns the camera while the game is in front."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Camera Speed"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Camera Speed"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Console keeps stick speed constant as FPS changes."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Console keeps the stick's speed at any frame rate."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgid "Console"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Console"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Quit Game"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Unsaved progress is lost. Choose Yes, then confirm."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "No"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Yes"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid " (next start)"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid " Applies after a restart."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Graphics"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Adjust the resolution, frame rate, picture quality and effects."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "System Settings"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Adjust the start-up, focus, prompt and mouse options."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Graphics Settings"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Adjust settings related to graphics and the display."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Adjust the start-up, focus, prompt, mouse and renderer options."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Advanced Graphics"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Adjust the engine's shadows, motion blur and post-processing."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Picture Settings"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Adjust the post-processing quality and HDR."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Close the game."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Quit the game?"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Quit the game? Unsaved progress is lost."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Photo Mode"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Free the camera and set up a picture. The game is held still meanwhile."
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "Back"
+msgstr ""
+
+#: src/ui/settings_menu.cpp
+msgctxt "in-game"
+msgid "No outfits, music or voices are available to change."
+msgstr ""
+
+#: src/ui/setup_shared.cpp
+msgid "  ·  {1} MB/s  ·  about {2} s left"
+msgstr ""
+
+#: src/ui/setup_shared.cpp
+msgid "  ·  {1} MB/s  ·  about {2} min {3} s left"
+msgstr ""
+
+#: src/ui/setup_shared.cpp
+msgid "Spanish Translation"
+msgstr ""
+
+#: src/ui/setup_shared.cpp
+msgid "The whole game in Spanish: text, menus, the title screen and subtitled movies. Add the US release's downloads as they are: the two .pkg files and MOVIES.zip, and the DLC and voice packages if you have those."
+msgstr ""
+
+#: src/ui/setup_shared.cpp
+msgid "Story and mission text"
+msgstr ""
+
+#: src/ui/setup_shared.cpp
+msgid "Title screen and menus"
+msgstr ""
+
+#: src/ui/setup_shared.cpp
+msgid "Movies"
+msgstr ""
+
+#: src/ui/setup_shared.cpp
+msgid "DLC chapters"
+msgstr ""
+
+#: src/ui/setup_shared.cpp
+msgid "with the DLC"
+msgstr ""
+
+#: src/ui/setup_shared.cpp
+msgid "Japanese voices' movies"
+msgstr ""
+
+#: src/ui/setup_shared.cpp
+msgid "with the Japanese Voice Pack"
+msgstr ""
+
+#: src/ui/setup_shared.cpp
+msgid "Russian Translation"
+msgstr ""
+
+#: src/ui/setup_shared.cpp
+msgid "The whole game in Russian: text, menus, title screen and DLC chapters. Add the translation's game, menu and DLC packages (.pkg) or archives (.zip) with Add Files."
+msgstr ""
+
+#: src/ui/setup_shared.cpp
+msgid "Turkish Translation"
+msgstr ""
+
+#: src/ui/setup_shared.cpp
+msgid "Add the Turkish game and DLC packages (.pkg) or archives (.zip) with Add Files. Unpack the outer archive first."
+msgstr ""
+
+#: src/ui/setup_shared.cpp
+msgid "Story, mission text and menus"
+msgstr ""
+
+#: src/ui/setup_shared.cpp
+msgid "Canzah and Slow · prototype 0.707"
+msgstr ""
+
+#: src/ui/setup_shared.cpp
+msgid "Japanese voices for the six DLC chapters, retimed to match. Follows the game's own Voice setting (Change Outfits/Music > Voice). Add its folder, the one holding GAME and ISO, with Add Folder."
+msgstr ""
+
+#: src/ui/setup_shared.cpp
+msgid "Japanese voices for the DLC chapters"
+msgstr ""
+
+#: src/ui/setup_shared.cpp
+msgid "Choose the launcher's language. You can change it later in Settings."
+msgstr ""
+
+#: src/ui/setup_shared.cpp
+msgid "Continue"
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgid "Earned"
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgid "Jan"
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgid "Feb"
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgid "Mar"
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgid "Apr"
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgid "May"
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgid "Jun"
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgid "Jul"
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgid "Aug"
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgid "Sep"
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgid "Oct"
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgid "Nov"
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgid "Dec"
+msgstr ""
+
+#. a date: {1} the day, {2} the month's short name, {3} the year ("4 Oct 2026")
+#: src/ui/trophies.cpp
+msgid "{1} {2} {3}"
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgid "Platinum"
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgid "Gold"
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgid "Silver"
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgid "Bronze"
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgid "Trophy"
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgid "No trophy list in this install"
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgid "{1} of {2} earned"
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgid "Not earned"
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgid "Hidden Trophy"
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgid "Earn it to see what it is."
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgid "Reading the trophy list..."
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgid "No trophy list"
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgid "This install has no PS3_GAME/TROPDIR. Game Files, at the bottom, installs the disc again with it."
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgid "{1} of {2} trophies earned"
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgctxt "filter"
+msgid "All"
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgctxt "filter"
+msgid "Earned"
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgctxt "filter"
+msgid "Not Earned"
+msgstr ""
+
+#: src/ui/trophies.cpp
+msgid "Show Hidden"
+msgstr ""
+
+#. the mark between groups of three digits in a count ("2,031"): a comma in English, a full stop or a space in many languages.
+#: src/ui/warmup_bar.cpp
+msgctxt "digit grouping"
+msgid ","
+msgstr ""
+
+#: src/ui/warmup_bar.cpp
+msgid "Preparing shaders"
+msgstr ""
+
+#: src/ui/warmup_bar.cpp
+msgid "The game starts when they are ready."
+msgstr ""
+
+#: src/ui/warmup_bar.cpp
+msgid "Esc to skip"
+msgstr ""
+
+#: src/ui/warmup_bar.cpp
+msgid "Preparing shaders: {1} / {2}"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "The folder that holds PS3_GAME, or a mod's folder"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Adding {1}"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Added"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Required"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "The disc, as a decrypted .iso or the folder holding PS3_GAME; or the US PSN package (.pkg)."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "The disc, as a decrypted .iso or the folder holding PS3_GAME."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "The update package, UP0082-BLUS31197_00-DOD3PATCH0000000 (.pkg)."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "The DLC packages (.pkg) you own. No licence files are needed."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Fan-made additions: the Spanish, Russian or Turkish translation, the DLC Undub, any other mod package."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Keys"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "The keys that open the update's EBOOT.BIN, the game's executable."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "The keys that open the disc's EBOOT.BIN, the game's executable."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Add files on the next pages to replace any of the game's, or to add DLC."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Files can be added on any page; each one is recognised by itself. Nothing is changed in the files you add."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Installed in "
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Installing to "
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Find My Files Automatically"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Looks for them in the install folder beside the game, and shows where that is. Works with a controller or a touch screen alone."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Needed"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Installed. Add it again to replace it."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "The disc (BLUS31197) or the US PSN package (NPUB31251)"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "The disc (BLUS31197)"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Add a decrypted .iso or the PSN package (UP0082-NPUB31251_00-DOD3MAINGAME0000) with Add Files, or the folder holding PS3_GAME with Add Folder."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Add a decrypted .iso with Add Files, or the folder holding PS3_GAME with Add Folder."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Add the update package (.pkg) with Add Files: the disc release's, which the PSN release takes too."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "STORY"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "VOICES"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "MUSIC"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "OUTFITS AND WEAPONS"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Switched off"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Not added"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "added"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "installed"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Needs the Japanese Voice Pack: add its package on the DLC page too."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Any other mod package for the game (.pkg) can be added too."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Installed mods are taken out with Remove, in the launcher's Mods page."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "The game's executable is made from the update's EBOOT.BIN, which is encrypted. Enter the keys that open it, as hex. They are checked by decrypting it, and kept in this install for next time."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "The game's executable is made from the disc's EBOOT.BIN, which is encrypted. Enter the keys that open it, as hex. They are checked by decrypting it, and kept in this install for next time."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "{1} byte"
+msgid_plural "{1} bytes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ui/wizard.cpp
+msgid "Load Key File..."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "A key file (name=hex lines)"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Key files (.txt)"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "{1} of {2} keys found in {3}"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Add the update package on the Game Files page: the executable is made from it."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Add the disc on the Game Files page: the executable is made from it."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Checking the keys..."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "These keys open the game's executable."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "These keys do not open EBOOT.BIN. Check each one against your key set (key revision 0x1C)."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Everything added is installed already."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Add the game's files first."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Game (PSN package)"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Game disc"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "The game's executable, made with your keys"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "The game's executable, made from the update"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "The game's executable, made from the disc"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Needs {1}; {2} free on the drive."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "To "
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "none"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Choose the port's PS5 folder (PPSA93100, from the PS5 release) with Choose Port."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "{1} is not the port's PS5 folder: it has no sce_sys/param.json."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "This makes the folder PPSA93100 for a PlayStation 5 that runs homebrew: the port's PS5 folder with your installed game added."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Copy the PPSA93100 folder to /data/homebrew/ on the console: with an FTP program, or to a USB drive first and then with a file manager on the console."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Your settings and saves are kept in that folder too. To update the port later, copy its new PPSA93100 folder over the old one."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Port: "
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Looking at the installed game..."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "{1} in all. On this drive the game's files are hard links: they take no extra space, and deleting the folder does not touch your install."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "{1} in all. This drive cannot link to the game's files, so they are copied: {2} free here."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Include the DLC"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Listing the game's files"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Linking the files"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Copying the files"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Reading the folder back"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "The PPSA93100 folder is ready."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "All {1} files were read back: {2} are links to their sources, {3} are copies with the same bytes."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Now copy the PPSA93100 folder to /data/homebrew/ on the console."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Stopped. What was written stays; Prepare carries on from there."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "{1} added"
+msgid_plural "{1} added"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ui/wizard.cpp
+msgid "{1} installed"
+msgid_plural "{1} installed"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ui/wizard.cpp
+msgid "Checked"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Needed for the executable"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Welcome"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgctxt "heading"
+msgid "Install"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Prepare for PS5..."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Choose Port..."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "The port's PS5 folder (PPSA93100, from the PS5 release)"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Choose Folder..."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Where to make the PPSA93100 folder (a USB drive, for example)"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Next"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Skip"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Prepare"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Drakengard 3 Recompiled installs the game from your own copy of it."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "The game and its 1.01 update."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "The game disc."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Optional: the packs you own. More can be added later, from the launcher."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Optional: fan-made additions, installed beside your own game files."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "The keys that open the game's executable, EBOOT.BIN."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Ready to install."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Nothing new to install."
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "Prepare for PS5"
+msgstr ""
+
+#: src/ui/wizard.cpp
+msgid "The port and your installed game, as one folder for a PlayStation 5."
+msgstr ""
