@@ -1,0 +1,12 @@
+// D3FN 00F0DC94 SparseArrayEmpty ret=none unused=r3 depth=2
+// TSparseArray::Empty (array, expected elements) (24 callers, UFont among them) for 12-byte elements: d3/tset.h's
+// sparse_empty.
+// D3ALSO 0001028C 00EA1968
+#include "d3/tset.h"
+
+template <class M> void d3_SparseArrayEmpty(ppu_context* ctx)
+{
+    tset::sparse_empty<M>(ctx, (uint32_t)ctx->gpr[3], (uint32_t)ctx->gpr[4], 12, 0xB0);
+}
+template void d3_SparseArrayEmpty<MemDirect>(ppu_context*);
+template void d3_SparseArrayEmpty<MemOverlay>(ppu_context*);

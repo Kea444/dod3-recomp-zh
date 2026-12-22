@@ -1,0 +1,126 @@
+"""Make decomp_asia102/ from decomp/: the native bodies with their 1.01
+addresses moved to the Asia 1.02 build.
+
+  .venv/Scripts/python.exe tools/make_decomp_asia102.py
+
+Uses out/asia102/mapping_eboot_diff.json (function starts), asia_resolve for
+addresses inside functions, and out/asia102/datamap_decomp.txt (data/rodata
+addresses from tools/data_map.py; regenerate it when decomp gains new data
+addresses). src/gen/ is not copied: tools/gen.py writes it at configure time.
+"""
+import json, os, re, sys, shutil
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import asia_resolve as R  # noqa: E402
+
+SRC = os.path.join(ROOT, "decomp")
+DST = os.path.join(ROOT, "decomp_asia102")
+DATAMAP = os.path.join(ROOT, "out", "asia102", "datamap_decomp.txt")
+MAP = os.path.join(ROOT, "out", "asia102", "mapping_eboot_diff.json")
+PORT = {"000C1E50": "000C1E50", "00EE7728": "00EE55B8", "00272E58": "00272F58"}
+
+TOKEN = re.compile(r"(?<![0-9A-Fa-fxX_])[0-9A-F]{8}(?![0-9A-Fa-f])")
+SKIP_DIRS = {os.path.join("src", "gen"), ".git", "work", "db"}
+
+
+def load_maps():
+    fmap = {int(k, 16): int(v, 16) for k, v in json.load(open(MAP)).items()}
+    dmap = {}
+    if os.path.exists(DATAMAP):
+        for line in open(DATAMAP, encoding="utf-8", errors="ignore"):
+            m = re.match(r"\s*([0-9A-Fa-f]{6,8})\s*->\s*(0[0-9A-Fa-f]{6,8})\b", line)
+            if m:
+                dmap[int(m.group(1), 16)] = int(m.group(2), 16)
+    return fmap, dmap
+
+
+def main():
+    fmap, dmap = load_maps()
+    res = R.Resolver()
+    cache = {}
+    stats = {"fn": 0, "data": 0, "resolve": 0, "same": 0, "unres": 0}
+    unresolved = {}
+
+    def conv(m):
+        s = m.group(0)
+        a = int(s, 16)
+        if a in cache:
+            return cache[a]
+        out = s
+        if a in fmap:
+            out = "%08X" % fmap[a]
+            stats["fn"] += 1
+        elif a in dmap:
+            out = "%08X" % dmap[a]
+            stats["data"] += 1
+        elif 0x10000 <= a < 0x157FC00:
+            t, st, _, _ = res.resolve(a)
+            if t is not None and st in ("same", "same-around-changed-func"):
+                out = "%08X" % t
+                stats["resolve"] += 1
+            elif t is None and st == "not-in-function":
+                stats["same"] += 1
+            else:
+                stats["unres"] += 1
+                unresolved["%08X" % a] = st
+        else:
+            stats["same"] += 1
+        cache[a] = out
+        return out
+
+    if os.path.exists(DST):
+        shutil.rmtree(DST)
+    os.makedirs(DST)
+    for dirpath, dirs, files in os.walk(SRC):
+        rel = os.path.relpath(dirpath, SRC)
+        dirs[:] = [d for d in dirs if os.path.join(rel, d) not in SKIP_DIRS]
+        outdir = DST if rel == "." else os.path.join(DST, rel)
+        os.makedirs(outdir, exist_ok=True)
+        for fn in files:
+            sp = os.path.join(dirpath, fn)
+            outname = fn
+            if rel == os.path.join("src", "fn"):
+                mm = re.match(r"([0-9A-Fa-f]{8})_(.*)", fn)
+                if mm:
+                    a = int(mm.group(1), 16)
+                    t = fmap.get(a)
+                    if t is None:
+                        tt, st, _, _ = res.resolve(a)
+                        t = tt if (tt is not None and st in ("same", "same-around-changed-func")) else None
+                    if t is not None:
+                        outname = "%08X_%s" % (t, mm.group(2))
+                    else:
+                        unresolved["%08X" % a] = "file-unmapped"
+            if fn.endswith((".cpp", ".h", ".hpp", ".c", ".txt", ".py", ".md", ".json")):
+                t = open(sp, encoding="utf-8", errors="ignore").read()
+                t = TOKEN.sub(conv, t)
+                if rel == "tools" and fn == "gen.py":
+                    t = t.replace('PORT = {"000C1E50", "00EE7728", "00272E58"}',
+                                  'PORT = {"000C1E50", "00EE55B8", "00272F58"}')
+                open(os.path.join(outdir, outname), "w", encoding="utf-8", newline="").write(t)
+            else:
+                shutil.copy2(sp, os.path.join(outdir, outname))
+    # any native body that still holds an unresolved (changed or missing)
+    # function address falls back to the lifted code
+    dropped = []
+    fndir = os.path.join(DST, "src", "fn")
+    for fn in sorted(os.listdir(fndir)):
+        t = open(os.path.join(fndir, fn), encoding="utf-8", errors="ignore").read()
+        if any(k in t for k in unresolved):
+            os.remove(os.path.join(fndir, fn))
+            dropped.append(fn)
+    print("dropped (fallback to lift):", dropped)
+    print(stats)
+    print("unresolved %d distinct:" % len(unresolved))
+    for k, v in sorted(unresolved.items(), key=lambda x: -1):
+        print("  ", k, v)
+    # .gitignore for the generated directory
+    gi = os.path.join(DST, ".gitignore")
+    if not os.path.exists(gi):
+        open(gi, "w").write(open(os.path.join(SRC, ".gitignore")).read())
+    print("wrote", DST)
+
+
+if __name__ == "__main__":
+    main()
