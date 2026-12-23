@@ -28,6 +28,14 @@
 #include <stdint.h>
 #include <string.h>
 
+/* USkeletalMeshComponent::Tick: D3_CALL dispatches it through the function
+ * table (above), so the address has to be the running version's. */
+#if DOD3_EBOOT == 102
+#define D3_SKELETAL_COMPONENT_TICK 0x0054A170u
+#else
+#define D3_SKELETAL_COMPONENT_TICK 0x0054A090u
+#endif
+
 /* ---- the memory ---------------------------------------------------------- */
 struct MemDirect {
     static constexpr bool overlay = false;
@@ -110,7 +118,7 @@ template <class M> static inline void d3_wf(uint32_t ea, float f) { uint32_t v; 
 #define D3_CALL(M, ctx, ADDR)                                       \
     do {                                                            \
         if constexpr (M::overlay) dod3_ovl_call((ctx), 0x##ADDR##u); \
-        else if constexpr (0x##ADDR##u == 0x0054A090u)              \
+        else if constexpr (0x##ADDR##u == D3_SKELETAL_COMPONENT_TICK) \
             d3_icall<M>((ctx), 0x##ADDR##u);                        \
         else {                                                      \
             func_##ADDR(ctx);                                       \
