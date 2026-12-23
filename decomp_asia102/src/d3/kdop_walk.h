@@ -1,4 +1,4 @@
-// The two walks of a static mesh's collision tree: a line (func_012B1FF8) and a moving box (func_012B32D0). Nearer
+// The two walks of a static mesh's collision tree: a line (func_012AFE88) and a moving box (func_012B1160). Nearer
 // child first. The originals call themselves for each child; these are loops with a stack.
 //
 // C is where the query's numbers are and where a hit goes: GuestCheck, the engine's own structure in guest memory

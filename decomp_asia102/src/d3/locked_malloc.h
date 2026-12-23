@@ -19,12 +19,12 @@ template <class M> inline void lock(ppu_context* ctx, uint32_t self)
 {
     ctx->gpr[3] = self + 16;
     ctx->gpr[4] = 0;
-    D3_CALL(M, ctx, 0157F0A0);          // sys_lwmutex_lock(the lock, no time limit)
+    D3_CALL(M, ctx, 0157CB80);          // sys_lwmutex_lock(the lock, no time limit)
 }
 template <class M> inline void unlock(ppu_context* ctx, uint32_t self)
 {
     ctx->gpr[3] = self + 16;
-    D3_CALL(M, ctx, 0157F0D8);          // sys_lwmutex_unlock
+    D3_CALL(M, ctx, 0157CBB8);          // sys_lwmutex_unlock
 }
 
 // The allocator behind: its Malloc, Free and Realloc, r1 as its callers have it.

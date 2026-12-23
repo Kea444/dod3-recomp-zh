@@ -1,5 +1,5 @@
 // The compact box tree of a static mesh's collision (the engine's TkDOPTreeCompact), as the two walks of it
-// (func_012B1FF8, a line; func_012B32D0, a moving box) read it.
+// (func_012AFE88, a line; func_012B1160, a moving box) read it.
 //
 // The tree:      +0 nodes (6 bytes each), +4 their number, +10 triangles (8 bytes: three vertex numbers, material)
 // A node's six bytes say, for each of its box's six sides, which child has a smaller box there and by how much
@@ -31,7 +31,7 @@ enum : uint32_t {
     kStopAtAnyHit = 0x200,
 };
 
-// What the engine asks at a hit: the material from the component (its vtable's slot 0x288), and func_012B1B70 for the
+// What the engine asks at a hit: the material from the component (its vtable's slot 0x288), and func_012AFA00 for the
 // physical material, with the point of the hit in memory. provider: in guest memory.
 template <class M>
 __attribute__((noinline)) void ask(ppu_context* ctx, uint32_t provider, uint32_t triangle, uint32_t material, const d3v::V3& point, uint32_t* mat,

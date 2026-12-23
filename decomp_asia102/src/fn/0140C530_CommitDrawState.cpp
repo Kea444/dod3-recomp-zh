@@ -10,7 +10,7 @@ D3_LIFTED_DECL(0140C530);
 template <class M> void d3_CommitDrawState(ppu_context* ctx)
 {
     if constexpr (!M::overlay)
-        if (__builtin_expect(d3px::checking(), 0)) return d3px::checked_call(ctx, func_0140E6A0_lifted);
+        if (__builtin_expect(d3px::checking(), 0)) return d3px::checked_call(ctx, func_0140C530_lifted);
     if (!d3px::commit_draw_state<M>()) D3_LIFTED(M, ctx, 0140C530);
 }
 template void d3_CommitDrawState<MemDirect>(ppu_context*);

@@ -4,7 +4,7 @@
 // here) is written into it, step for step, since it decides the order of equal keys.
 #include "d3/particle.h"
 
-void func_00705FA0_lifted(ppu_context*);
+void func_00706060_lifted(ppu_context*);
 
 namespace {
 struct Item {
@@ -79,7 +79,7 @@ template <class M> void d3_SortSprites(ppu_context* ctx)
     if (mode < 1 || mode > 4 || n > kMost) {
         if constexpr (M::overlay) dod3_ovl_call(ctx, 0x00705FA0u);
         else {
-            func_00705FA0_lifted(ctx);
+            func_00706060_lifted(ctx);
             dod3_drain(ctx);
         }
         return;

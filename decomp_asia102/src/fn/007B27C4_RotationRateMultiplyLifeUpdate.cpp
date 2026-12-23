@@ -4,7 +4,7 @@
 // plain table is left to the lifted body.
 #include "d3/particle.h"
 
-void func_007B2704_lifted(ppu_context*);
+void func_007B27C4_lifted(ppu_context*);
 
 template <class M> void d3_RotationRateMultiplyLifeUpdate(ppu_context* ctx)
 {
@@ -28,7 +28,7 @@ template <class M> void d3_RotationRateMultiplyLifeUpdate(ppu_context* ctx)
             if (!d3p_has_table<M>(dist)) {
                 if constexpr (M::overlay) dod3_ovl_call(ctx, 0x007B2704u);
                 else {
-                    func_007B2704_lifted(ctx);
+                    func_007B27C4_lifted(ctx);
                     dod3_drain(ctx);
                 }
                 return;

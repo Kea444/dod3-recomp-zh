@@ -8,7 +8,7 @@
 #include "d3/simd.h"
 #include "d3/kdop_walk.h"
 
-void func_0069C870_lifted(ppu_context* ctx);
+void func_0069C930_lifted(ppu_context* ctx);
 
 namespace {
 #if D3_AVX2
@@ -168,7 +168,7 @@ template <class M> struct HostCheck {
     }
 };
 
-// The line against the whole mesh's box (func_012B2A18): true if the tree is worth walking.
+// The line against the whole mesh's box (func_012B08A8): true if the tree is worth walking.
 template <class M> inline bool line_meets(uint32_t mesh, const V3& s, const V3& d, const V3& inv)
 {
     const V3 mn = rd3<M>(mesh + kMeshBox), mx = rd3<M>(mesh + kMeshBox + 12);
@@ -240,7 +240,7 @@ template <class M> inline bool box_meets(uint32_t mesh, const V3& s, const V3& d
     return !(p.x <= mn.x - eps) && !(p.x >= mx.x + eps) && !(p.y <= mn.y - eps) && !(p.y >= mx.y + eps) && !(p.z <= mn.z - eps) && !(p.z >= mx.z + eps);
 }
 
-// The extent's half size in the mesh's space: the box's eight corners through the inverse matrix (func_00104450).
+// The extent's half size in the mesh's space: the box's eight corners through the inverse matrix (func_001045A0).
 inline V3 local_extent(__m128 r0, __m128 r1, __m128 r2, __m128 r3, const V3& ext, float half)
 {
     const __m128 m = splat(-0.0f), zn = splat(-ext.z), zp = splat(ext.z);
@@ -415,7 +415,7 @@ template <class M> void d3_StaticMeshLineCheck(ppu_context* ctx)
     if (line_check<M>(ctx)) return;
     if constexpr (M::overlay) dod3_ovl_call(ctx, 0x0069C870u);
     else {
-        func_0069C870_lifted(ctx);
+        func_0069C930_lifted(ctx);
         dod3_drain(ctx);
     }
 }

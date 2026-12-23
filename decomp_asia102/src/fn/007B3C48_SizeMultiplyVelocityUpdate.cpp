@@ -5,7 +5,7 @@
 // With no axis on, the vectors are for nothing: only the random numbers are drawn.
 #include "d3/particle.h"
 
-void func_007B3B88_lifted(ppu_context*);
+void func_007B3C48_lifted(ppu_context*);
 
 namespace {
 enum : uint32_t {
@@ -57,7 +57,7 @@ template <class M> void d3_SizeMultiplyVelocityUpdate(ppu_context* ctx)
             if (!ours) {
                 if constexpr (M::overlay) dod3_ovl_call(ctx, 0x007B3B88u);
                 else {
-                    func_007B3B88_lifted(ctx);
+                    func_007B3C48_lifted(ctx);
                     dod3_drain(ctx);
                 }
                 return;

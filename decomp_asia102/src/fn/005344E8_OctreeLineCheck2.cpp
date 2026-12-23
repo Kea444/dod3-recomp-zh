@@ -6,7 +6,7 @@
 #include "d3/simd.h"
 #include "d3/octree_walk.h"
 
-void func_00534408_lifted(ppu_context* ctx);
+void func_005344E8_lifted(ppu_context* ctx);
 
 template <class M> void d3_OctreeLineCheck2(ppu_context* ctx)
 {
@@ -15,7 +15,7 @@ template <class M> void d3_OctreeLineCheck2(ppu_context* ctx)
 #else
     if constexpr (M::overlay) dod3_ovl_call(ctx, 0x00534408u);
     else {
-        func_00534408_lifted(ctx);
+        func_005344E8_lifted(ctx);
         dod3_drain(ctx);
     }
 #endif

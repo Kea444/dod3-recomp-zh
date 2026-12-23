@@ -142,7 +142,7 @@ template <class M> inline void to_offset(ppu_context* ctx, uint32_t address, uin
 {
     ctx->gpr[3] = address;
     ctx->gpr[4] = out;
-    D3_CALL(M, ctx, 0157EB60);
+    D3_CALL(M, ctx, 0157C640);
 }
 template <class M> inline void copy(ppu_context* ctx, uint32_t to, uint32_t from, uint32_t n)
 {

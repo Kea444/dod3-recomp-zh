@@ -56,9 +56,11 @@ def main():
             stats["data"] += 1
         elif 0x10000 <= a < 0x157FC00:
             t, st, _, _ = res.resolve(a)
-            if t is not None and st in ("same", "same-around-changed-func"):
+            if t is not None and st in ("same", "same-around-changed-func", "code-differs"):
                 out = "%08X" % t
                 stats["resolve"] += 1
+                if st == "code-differs":
+                    stats["diff"] = stats.get("diff", 0) + 1
             elif t is None and st == "not-in-function":
                 stats["same"] += 1
             else:
@@ -87,18 +89,22 @@ def main():
                     t = fmap.get(a)
                     if t is None:
                         tt, st, _, _ = res.resolve(a)
-                        t = tt if (tt is not None and st in ("same", "same-around-changed-func")) else None
+                        t = tt if (tt is not None and st in ("same", "same-around-changed-func", "code-differs")) else None
                     if t is not None:
                         outname = "%08X_%s" % (t, mm.group(2))
                     else:
                         unresolved["%08X" % a] = "file-unmapped"
             if fn.endswith((".cpp", ".h", ".hpp", ".c", ".txt", ".py", ".md", ".json")):
                 t = open(sp, encoding="utf-8", errors="ignore").read()
+                # func_<addr> identifiers refer to the lift's symbols: move them too
+                t = re.sub(r"func_([0-9A-Fa-f]{8})", lambda m: "func_" + conv(re.match(r"[0-9A-Fa-f]{8}", m.group(1))), t)
                 t = TOKEN.sub(conv, t)
                 if rel == "tools" and fn == "gen.py":
                     t = t.replace('PORT = {"000C1E50", "00EE7728", "00272E58"}',
                                   'PORT = {"000C1E50", "00EE55B8", "00272F58"}')
-                open(os.path.join(outdir, outname), "w", encoding="utf-8", newline="").write(t)
+                outp = os.path.join(outdir, outname)
+                if not (os.path.exists(outp) and open(outp, encoding="utf-8", errors="ignore").read() == t):
+                    open(outp, "w", encoding="utf-8", newline="").write(t)
             else:
                 shutil.copy2(sp, os.path.join(outdir, outname))
     # any native body that still holds an unresolved (changed or missing)
@@ -110,6 +116,17 @@ def main():
         if any(k in t for k in unresolved):
             os.remove(os.path.join(fndir, fn))
             dropped.append(fn)
+    # a body whose D3FN address is not a lifted function of the 102 lift
+    # (its 1.01 function moved onto code the 102 lifter merged elsewhere)
+    lh = os.path.join(ROOT, "recompiled_asia102", "ppu_recomp.h")
+    if os.path.exists(lh):
+        names = set(re.findall(r"func_([0-9A-F]{8})", open(lh, encoding="utf-8", errors="ignore").read()))
+        for fn in sorted(os.listdir(fndir)):
+            m = re.search(r"//\s*D3FN\s+([0-9A-Fa-f]{8})", open(os.path.join(fndir, fn), encoding="utf-8",
+                                                                  errors="ignore").read(4096))
+            if m and m.group(1).upper() not in names:
+                os.remove(os.path.join(fndir, fn))
+                dropped.append(fn + " (not in lift)")
     print("dropped (fallback to lift):", dropped)
     print(stats)
     print("unresolved %d distinct:" % len(unresolved))

@@ -1,6 +1,6 @@
 // A line (or moving box) check through the world's octree, node by node: each component once (its tag), its owner, its
 // box against the path, the filters, then the component's own check; a hit goes to the front of the list. Then the
-// child nodes the path meets. The engine's is func_00534408, the pawns' func_009417D0; they are the same, except for
+// child nodes the path meets. The engine's is func_005344E8, the pawns' func_00940AF0; they are the same, except for
 // where their constants are.
 //   the node: +0 components, +4 their number, +C its eight children (16 bytes each)
 //   the query: +C list of hits, +10 memory stack, +20 start, +2C flags, +30 1 / direction, +3C the asking actor,

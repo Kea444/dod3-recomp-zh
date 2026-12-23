@@ -5,7 +5,7 @@
 // f1, v2 stay unused=: the original's are the last sprite's scratch in its loop, which this does not keep.
 #include "d3/particle.h"
 
-void func_007079E0_lifted(ppu_context*);
+void func_00707AA0_lifted(ppu_context*);
 
 namespace {
 enum : uint32_t {
@@ -69,7 +69,7 @@ template <class M> void d3_SpriteVertices(ppu_context* ctx)
         ctx->gpr[3] = self;
         if constexpr (M::overlay) dod3_ovl_call(ctx, 0x007079E0u);
         else {
-            func_007079E0_lifted(ctx);
+            func_00707AA0_lifted(ctx);
             dod3_drain(ctx);
         }
         return;

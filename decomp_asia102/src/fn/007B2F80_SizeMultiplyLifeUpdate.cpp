@@ -3,7 +3,7 @@
 // its age, out of a table. One axis or two, or a distribution object, are left to the lifted body.
 #include "d3/particle.h"
 
-void func_007B2EC0_lifted(ppu_context*);
+void func_007B2F80_lifted(ppu_context*);
 
 template <class M> void d3_SizeMultiplyLifeUpdate(ppu_context* ctx)
 {
@@ -22,7 +22,7 @@ template <class M> void d3_SizeMultiplyLifeUpdate(ppu_context* ctx)
     if (M::r32(self + 0x60) >> 29 != 7 || !d3p_has_table<M>(dist)) {
         if constexpr (M::overlay) dod3_ovl_call(ctx, 0x007B2EC0u);
         else {
-            func_007B2EC0_lifted(ctx);
+            func_007B2F80_lifted(ctx);
             dod3_drain(ctx);
         }
         return;

@@ -6,7 +6,7 @@
 // f1 stays unused=: the original's is the last float its loop copied (orbit rate, dynamic parameter or time).
 #include "d3/particle.h"
 
-void func_00726540_lifted(ppu_context*);
+void func_00726600_lifted(ppu_context*);
 
 namespace {
 enum : uint32_t { kMaxModules = 16 };
@@ -40,7 +40,7 @@ template <class M> void d3_ResetParticleParameters(ppu_context* ctx)
     if (n > (int32_t)kMaxModules) {
         if constexpr (M::overlay) dod3_ovl_call(ctx, 0x00726540u);
         else {
-            func_00726540_lifted(ctx);
+            func_00726600_lifted(ctx);
             dod3_drain(ctx);
         }
         return;

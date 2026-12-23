@@ -7,7 +7,7 @@
 // f1 stays unused=: the original's is the last z its sum loop reads back from the scratch offsets, kept here in registers.
 #include "d3/particle.h"
 
-void func_00726DE8_lifted(ppu_context*);
+void func_00726EA8_lifted(ppu_context*);
 
 namespace {
 enum : uint32_t {
@@ -113,7 +113,7 @@ template <class M> void d3_UpdateOrbitData(ppu_context* ctx)
     if (n > (int32_t)kMaxModules) {
         if constexpr (M::overlay) dod3_ovl_call(ctx, 0x00726DE8u);
         else {
-            func_00726DE8_lifted(ctx);
+            func_00726EA8_lifted(ctx);
             dod3_drain(ctx);
         }
         return;

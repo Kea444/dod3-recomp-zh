@@ -3,7 +3,7 @@
 // two distributions' tables. Without both tables (a distribution object is asked then) it is left to the lifted body.
 #include "d3/particle.h"
 
-void func_0079C860_lifted(ppu_context*);
+void func_0079C920_lifted(ppu_context*);
 
 namespace {
 enum : uint32_t { kColor = 0x44, kAlpha = 0x60 };
@@ -26,7 +26,7 @@ template <class M> void d3_ColorOverLifeUpdate(ppu_context* ctx)
     if (!d3p_has_table<M>(self + kColor) || !d3p_has_table<M>(self + kAlpha)) {
         if constexpr (M::overlay) dod3_ovl_call(ctx, 0x0079C860u);
         else {
-            func_0079C860_lifted(ctx);
+            func_0079C920_lifted(ctx);
             dod3_drain(ctx);
         }
         return;

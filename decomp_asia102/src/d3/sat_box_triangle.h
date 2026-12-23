@@ -1,16 +1,16 @@
-// A box moving along a line against a triangle: sorting out what func_00272E58 (the engine's FindSeparatingAxis, 13
+// A box moving along a line against a triangle: sorting out what func_00272F58 (the engine's FindSeparatingAxis, 13
 // axes) would reject, without calling it.
 //
 // The original works out every axis from scratch for every triangle. Here Query keeps what depends on the box and its
 // path alone, and a leaf's triangles are tried against the three box axes together (not_apart). One in 14 gets past
 // those; its ten other axes follow in lots of 8 and 2 (sat_rest). What then may be a hit, about one in 1,000, goes to
-// func_00272E58 itself, so what is stored is its own.
+// func_00272F58 itself, so what is stored is its own.
 //
 // The vector code rounds a little differently (d3/vec3_exact.h), so it says "apart" only with a margin of a few times
 // that. A triangle that is sorted out leaves nothing behind in the original either, so the order of the axes does not
 // matter.
 //
-// Also left to func_00272E58: a number that is not finite, and a path nearly, but not quite, at right angles to an axis
+// Also left to func_00272F58: a number that is not finite, and a path nearly, but not quite, at right angles to an axis
 // with the start just outside the triangle on it (the original may then report a hit at time 0 for touching).
 #pragma once
 #include "d3/simd.h"
@@ -26,7 +26,7 @@
 namespace sat {
 using namespace d3v;
 
-// Where func_00272E58 finds the numbers, in guest memory.
+// Where func_00272F58 finds the numbers, in guest memory.
 struct Addresses { uint32_t x, y, z, ext, start, end; };
 
 struct Query {
@@ -44,7 +44,7 @@ struct Query {
 #endif
 };
 
-// func_00272E58 itself. best: the latest time that is a hit.
+// func_00272F58 itself. best: the latest time that is a hit.
 template <class M>
 __attribute__((noinline)) bool original(ppu_context* ctx, const Addresses& q, uint32_t p0, uint32_t p1, uint32_t p2, float best, float* t, V3* n)
 {
@@ -233,7 +233,7 @@ template <class M> __attribute__((noinline)) void prepare(Query& q, const V3& x,
 }
 
 #if D3_AVX2
-// The ten axes after the box's own: true if it takes func_00272E58 to tell. t0, t1: entry and exit so far.
+// The ten axes after the box's own: true if it takes func_00272F58 to tell. t0, t1: entry and exit so far.
 __attribute__((noinline)) static bool sat_rest(const Query& q, __m128 v0, __m128 v1, __m128 v2, float t0, float t1, float best)
 {
     SAT_NOTE(4);
@@ -281,7 +281,7 @@ __attribute__((noinline)) static bool sat_rest(const Query& q, __m128 v0, __m128
 }
 
 // Up to five triangles (vertex addresses) against the box axes: the ones that are not apart, as bits. in, out: each
-// one's entry and exit times; hard: the ones that only func_00272E58 can tell.
+// one's entry and exit times; hard: the ones that only func_00272F58 can tell.
 template <class M> inline int not_apart(const Query& q, const uint32_t* p0, const uint32_t* p1, const uint32_t* p2, int n, float* in, float* out, int* hard)
 {
     const Lanes v0 = five<M>(p0), v1 = five<M>(p1), v2 = five<M>(p2);
