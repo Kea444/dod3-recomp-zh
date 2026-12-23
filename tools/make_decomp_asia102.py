@@ -189,6 +189,23 @@ def main():
                 os.remove(os.path.join(fndir, fn))
                 dropped.append(fn + " (not in lift)")
     print("dropped (fallback to lift):", dropped)
+    # Places where 102's own machine code changed beyond relocated addresses
+    # (found by in-game bisection / check). Each entry: function start,
+    # [(old text in the generated body, new text)].
+    overrides = {
+        "0097B188": [("vcall(M::r32(p + 0x460), 0x50C, -1)", "vcall(M::r32(p + 0x460), 0x508, -1)")],
+    }
+    for addr, edits in overrides.items():
+        for fn in sorted(os.listdir(fndir)):
+            if not fn.startswith(addr):
+                continue
+            p = os.path.join(fndir, fn)
+            t = open(p, encoding="utf-8", errors="ignore").read()
+            for a, b in edits:
+                assert a in t, (fn, a)
+                t = t.replace(a, b)
+            open(p, "w", encoding="utf-8", newline="").write(t)
+            print("override:", fn, len(edits), "edit(s)")
     # Bodies whose 102 behaviour still differs from the lift under
     # DOD3_DECOMP=check. They keep their hook (so the function is still
     # covered and counted) but run the lifted body until the port is fixed.

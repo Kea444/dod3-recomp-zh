@@ -32,7 +32,7 @@ template <class M> void d3_PawnCanStartAction(ppu_context* ctx)
             break;
         }
         if (vcall(M::r32(p + 0x460), 0x3E4, -1)) break;
-        r = vcall(M::r32(p + 0x460), 0x50C, -1) ? 1 : 0;
+        r = vcall(M::r32(p + 0x460), 0x508, -1) ? 1 : 0;
     } while (0);
     ctx->gpr[1] = sp;
     ctx->gpr[3] = r;
