@@ -109,16 +109,50 @@ void trophy_cup(ImDrawList* dl, ImVec2 c, float size, ImU32 col)
                       size * 0.05f);
 }
 
+/* A font with CJK glyphs from the system, for the Chinese UI: Inter has none
+ * and ImGui showed "?" for every character. */
+static std::string cjk_font_path()
+{
+#ifdef _WIN32
+    char win[MAX_PATH];
+    if (!GetWindowsDirectoryA(win, sizeof win)) return {};
+    const fs::path dir = fs::path(win) / "Fonts";
+    for (const char* n : {"msyh.ttc", "msyh.ttf", "simhei.ttf", "simsun.ttc", "Deng.ttf", "msjh.ttc"})
+        if (fs::exists(dir / n)) return (dir / n).string();
+#elif defined(__APPLE__)
+    for (const char* p : {"/System/Library/Fonts/PingFang.ttc", "/System/Library/Fonts/STHeiti Light.ttc",
+                          "/Library/Fonts/Arial Unicode.ttf"})
+        if (fs::exists(p)) return p;
+#else
+    for (const char* p : {"/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+                          "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+                          "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"})
+        if (fs::exists(p)) return p;
+#endif
+    return {};
+}
+
 void load_fonts(Fonts& F)
 {
     ImGuiIO& io = ImGui::GetIO();
     ImFontConfig cfg;
     cfg.FontDataOwnedByAtlas = false;   /* the arrays are the program's own */
-    F.regular = io.Fonts->AddFontFromMemoryTTF((void*)kFont_Inter_Regular, (int)sizeof kFont_Inter_Regular, 17, &cfg);
-    F.medium = io.Fonts->AddFontFromMemoryTTF((void*)kFont_Inter_Medium, (int)sizeof kFont_Inter_Medium, 17, &cfg);
-    F.semibold = io.Fonts->AddFontFromMemoryTTF((void*)kFont_Inter_SemiBold, (int)sizeof kFont_Inter_SemiBold, 17, &cfg);
-    F.display =
-        io.Fonts->AddFontFromMemoryTTF((void*)kFont_InterDisplay_Bold, (int)sizeof kFont_InterDisplay_Bold, 17, &cfg);
+    const bool cjk = dod3::language().rfind("zh", 0) == 0;
+    const std::string cjk_path = cjk ? cjk_font_path() : std::string();
+    auto add = [&](const unsigned char* data, int n) {
+        ImFont* f = io.Fonts->AddFontFromMemoryTTF((void*)data, n, 17, &cfg);
+        if (!cjk_path.empty()) {
+            ImFontConfig m;
+            m.MergeMode = true;
+            m.GlyphRanges = io.Fonts->GetGlyphRangesChineseFull();
+            io.Fonts->AddFontFromFileTTF(cjk_path.c_str(), 17, &m);
+        }
+        return f;
+    };
+    F.regular = add(kFont_Inter_Regular, (int)sizeof kFont_Inter_Regular);
+    F.medium = add(kFont_Inter_Medium, (int)sizeof kFont_Inter_Medium);
+    F.semibold = add(kFont_Inter_SemiBold, (int)sizeof kFont_Inter_SemiBold);
+    F.display = add(kFont_InterDisplay_Bold, (int)sizeof kFont_InterDisplay_Bold);
     io.FontDefault = F.regular;
     ImGui::GetStyle().FontSizeBase = 17;
 }
