@@ -36,8 +36,16 @@ TOC_DELTA = -0x38
 LIFT101 = os.path.join(ROOT, "recompiled_101", "ppu_recomp.h")
 
 
+EXTRA = os.path.join(ROOT, "tools", "asia102_extra_map.txt")
+
+
 def load_maps():
     fmap = {int(k, 16): int(v, 16) for k, v in json.load(open(MAP)).items()}
+    if os.path.exists(EXTRA):
+        for line in open(EXTRA, encoding="utf-8", errors="ignore"):
+            m = re.match(r"\s*([0-9A-Fa-f]{8})\s*->\s*([0-9A-Fa-f]{8})", line)
+            if m:
+                fmap.setdefault(int(m.group(1), 16), int(m.group(2), 16))
     dmap = {}
     for path in (DATAMAP, DATAMAP2):
         if os.path.exists(path):

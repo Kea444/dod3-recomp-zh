@@ -1,0 +1,4 @@
+# 101 -> 102 function starts confirmed by hand after the automatic pass (first bytes match)
+00159464 -> 00159564
+0015A244 -> 0015A344
+0093D1B8 -> 0093C4D8
