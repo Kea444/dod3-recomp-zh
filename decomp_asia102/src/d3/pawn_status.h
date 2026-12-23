@@ -231,7 +231,7 @@ template <class M> void gauges_tick(ppu_context* ctx, uint32_t p)
                             float f = whole(v) * d3_rf<M>(M::r32(p + 0x5EC) + 0x20C);
                             f = (float)((double)f * k);
                             sum = (float)__builtin_fma((double)f, (double)dt, sum);
-                            if (sum > zero) M::w32(p + 0x10E8, M::r32(p + 0x10E8) & ~0x4000000u);
+                            if (sum > zero) M::w32(p + 0x10E8, M::r32(p + 0x10E8) & ~0x04000000u);
                             else if (!(M::r32(p + 0x10E8) & 0x04000000)) {
                                 set_timer<M>(ctx, M::r32(p + 0x5D4), 31, d3_rf<M>(M::r32(p + 0x2CB8) + 0x2E8));
                                 M::w32(p + 0x10E8, M::r32(p + 0x10E8) | 0x04000000);

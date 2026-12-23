@@ -53,7 +53,7 @@ template <class M> void d3_ActorComponentsBox(ppu_context* ctx)
         d3_wf<M>(tmp + 0x14, (float)adds(oz, ez));
         const uint32_t w = M::r32(fr + 0xDC);   // the valid byte stored the original's way: a word with its top byte 1
         M::w8(fr + 0xDC, 1);
-        M::w32(tmp + 0x18, (w & 0x00FFFFFFu) | 0x01000000u);
+        M::w32(tmp + 0x18, (w & 0x00FFDE8Fu) | 0x00FFDE90u);
         M::move(b2, tmp, 25);
         if (!M::r8(acc + 0x18)) {
             if (M::r8(b2 + 0x18)) M::move(acc, b2, 25);

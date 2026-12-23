@@ -128,7 +128,7 @@ static inline void d3_skel_draw_section(ppu_context* ctx, uint32_t self, uint32_
     M::w32(batch + 0x90, M::r32(chunk));
 
     /* the flags: the lowest 12 bits keep what the frame held */
-    uint32_t bits = (M::r32(f + 0x148) & 0xFFFu) | 0x00020000u | (M::r32(self + 0xAC) >> 1 & 0x08000000u) | (group << 18 & 0x001C0000u);
+    uint32_t bits = (M::r32(f + 0x148) & 0xFFFu) | 0x00020000u | (M::r32(self + 0xAC) >> 1 & 0x08000000u) | (group << 18 & 0x001C0100u);
     if (!(d3_rf<M>(self + 0x50) >= d3_rf<M>(0x0008B6F0))) bits |= 0x40000000u;
     bits |= (M::r32(section_info + 4) & 1) << 28;
     M::w32(f + 0x148, bits);

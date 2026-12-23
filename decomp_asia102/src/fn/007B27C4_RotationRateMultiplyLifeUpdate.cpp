@@ -26,7 +26,7 @@ template <class M> void d3_RotationRateMultiplyLifeUpdate(ppu_context* ctx)
         if (M::r32(p + kPFlags) & 1) { r3out = 1; continue; }
         if (!loaded) {
             if (!d3p_has_table<M>(dist)) {
-                if constexpr (M::overlay) dod3_ovl_call(ctx, 0x007B2704u);
+                if constexpr (M::overlay) dod3_ovl_call(ctx, 0x007B27C4u);
                 else {
                     func_007B27C4_lifted(ctx);
                     dod3_drain(ctx);

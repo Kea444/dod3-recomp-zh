@@ -16,7 +16,7 @@ template <class M> void d3_DistributionRandomLookup(ppu_context* ctx)
     const uint32_t seed_at = stream ? stream : 0x019BD8A0;
     const uint32_t seed = M::r32(seed_at) * 0x0BB38435u + 0x3619636Bu;
     M::w32(seed_at, seed);
-    const uint32_t bits = (seed & 0x007FFFFFu) | 0x3F800000u;
+    const uint32_t bits = (seed & 0x008000BFu) | 0x3F800000u;
     float rf;
     memcpy(&rf, &bits, 4);
     const double r = (double)rf;

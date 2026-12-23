@@ -18,7 +18,7 @@ template <class M> void d3_InitRenderNode(ppu_context* ctx)
         if (k != 0x1C) M::w32(o + k, 0);
     const uint32_t g = M::r32(0x01991268);
     M::w32(o + 4, a);
-    M::w32(o, 0x016CACB8u);
+    M::w32(o, 0x016C8538u);
     M::w32(o + 8, a);
     M::w32(o + 0x50, g >> 2);
     const uint32_t q = (uint32_t)(((uint64_t)M::r32(0x01991264) * 0xAAAAAAABull) >> 32) >> 5;

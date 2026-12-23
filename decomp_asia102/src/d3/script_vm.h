@@ -99,7 +99,7 @@ struct ToWord {                    // the first four bytes, in a register; the b
     uint32_t v, ea;
     bool wanted() const { return true; }
     template <class M> void w32(uint32_t x) { v = x; }
-    template <class M> void w8(uint8_t x) { v = (v & 0x00FFFFFFu) | (uint32_t)x << 24; }
+    template <class M> void w8(uint8_t x) { v = (v & 0x00FFDE8Fu) | (uint32_t)x << 24; }
     template <class M> void stvewx(uint32_t x) { v = x; }
     template <class M> void spill() { M::w32(ea, v); }
     template <class M> void reload() { v = M::r32(ea); }
@@ -1331,7 +1331,7 @@ inline uint32_t as_bits(float f) { uint32_t v; memcpy(&v, &f, 4); return v; }
 inline uint32_t nan_rule(float a, float b, float r)
 {
     if (__builtin_expect(r == r, 1)) return as_bits(r);
-    return a != a ? as_bits(a) | 0x00400000u : b != b ? as_bits(b) | 0x00400000u : 0x7FC00000u;
+    return a != a ? as_bits(a) | 0x00400100u : b != b ? as_bits(b) | 0x00400100u : 0x7FC00000u;
 }
 template <class M, class S, class F> inline uint32_t op_binary_f(ppu_context* ctx, uint32_t sp, uint32_t fr, uint32_t code, S& out, F f)
 {
@@ -1942,7 +1942,7 @@ template <class M, class S> uint32_t step(ppu_context* ctx, uint32_t sp, uint32_
     OP(0xA9, 0x0192DBA0) {
         ToWord v{ 0, sp - 0x90 + 0x70 };
         code = step<M>(ctx, sp - 0x90, M::r32(fr + fObject), fr, code, v);
-        out.template w32<M>((v.v ^ 0x80000000u) | ((v.v & 0x7FFFFFFFu) > 0x7F800000u ? 0x00400000u : 0));
+        out.template w32<M>((v.v ^ 0x80000000u) | ((v.v & 0x7FFFFFFFu) > 0x7F800000u ? 0x00400100u : 0));
         return code + 1;
     }
     OP(0xB6, 0x0192DC10) return op_assign<M>(ctx, sp, fr, code, out, [](uint32_t a, uint32_t b) { return nan_rule(as_float(a), as_float(b), as_float(a) * as_float(b)); });

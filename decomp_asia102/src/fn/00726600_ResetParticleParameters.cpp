@@ -38,7 +38,7 @@ template <class M> void d3_ResetParticleParameters(ppu_context* ctx)
     const uint32_t lod0 = M::r32(M::r32(M::r32(inst + kInstTemplate) + 0x4C));
     const int32_t n = (int32_t)M::r32(M::r32(inst + kInstLod) + kLodOrbitModules + 4);
     if (n > (int32_t)kMaxModules) {
-        if constexpr (M::overlay) dod3_ovl_call(ctx, 0x00726540u);
+        if constexpr (M::overlay) dod3_ovl_call(ctx, 0x00726600u);
         else {
             func_00726600_lifted(ctx);
             dod3_drain(ctx);

@@ -82,7 +82,7 @@ static inline float less(float a, float b)  // vsubfp; b is fixed
         uint32_t v;
         if (a != a) {
             memcpy(&v, &a, 4);
-            v |= 0x00400000u;
+            v |= 0x00400100u;
         } else v = 0x7FC00000u;
         memcpy(&r, &v, 4);
     }

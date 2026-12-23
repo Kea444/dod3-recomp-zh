@@ -11,7 +11,7 @@ template <class M> void d3_PrimitiveDrawCost(ppu_context* ctx)
 {
     using namespace ppud;
     const uint32_t s = (uint32_t)ctx->gpr[3], obj = (uint32_t)ctx->gpr[4];
-    const auto c = [](uint32_t k) { return (double)d3_rf<M>(0x00766420u + 4u * k); };
+    const auto c = [](uint32_t k) { return (double)d3_rf<M>(0x007664E0u + 4u * k); };
     const uint32_t a = M::r32(s + 0x4BC), b = M::r32(s + 0x4C0);
     double v = muls((double)d3_rf<M>(0x01A13348), c(0));
     v = divs(v, single((double)(a < b ? b : a)));

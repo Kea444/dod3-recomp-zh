@@ -13,7 +13,7 @@ template <class M> void d3_DrawDenormalizedQuad(ppu_context* ctx)
     using namespace ppud;
     const uint64_t entry = ctx->gpr[1];
     const uint32_t e = (uint32_t)entry, fr = (uint32_t)(entry - 0x110), v = fr + 0x70;
-    const auto c = [](uint32_t k) { return (double)d3_rf<M>(0x00600F10u + 4u * k); };
+    const auto c = [](uint32_t k) { return (double)d3_rf<M>(0x00600FD0u + 4u * k); };
     const double* f = ctx->fpr;
     const double x0 = f[1], y0 = f[2], x1 = adds(f[3], f[1]), y1 = adds(f[4], f[2]);
     const double u0 = f[5], v0 = f[6], u1 = adds(f[7], f[5]), v1 = adds(f[8], f[6]), z = f[9];

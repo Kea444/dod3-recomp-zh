@@ -22,7 +22,7 @@ template <class M> void d3_LineCheckTree(ppu_context* ctx)
         return;
     }
 #endif
-    if constexpr (M::overlay) dod3_ovl_call(ctx, 0x012B1FF8u);
+    if constexpr (M::overlay) dod3_ovl_call(ctx, 0x012AFE88u);
     else {
         func_012AFE88_lifted(ctx);
         dod3_drain(ctx);

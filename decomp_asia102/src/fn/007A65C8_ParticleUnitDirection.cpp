@@ -15,12 +15,12 @@ template <class M> void d3_ParticleUnitDirection(ppu_context* ctx)
 {
     using namespace ppud;
     const uint32_t m = (uint32_t)ctx->gpr[3], out = (uint32_t)ctx->gpr[5], stream = (uint32_t)ctx->gpr[6];
-    const uint32_t at = stream ? stream : 0x019BD6A0u;
+    const uint32_t at = stream ? stream : 0x019BD8A0u;
     uint32_t seed = M::r32(at);
     double r[3];
     for (int i = 0; i < 3; i++) {
         seed = seed * 0x0BB38435u + 0x3619636Bu;
-        const uint32_t bits = (seed & 0x007FFFFFu) | 0x3F800000u;
+        const uint32_t bits = (seed & 0x008000BFu) | 0x3F800000u;
         float u;
         memcpy(&u, &bits, 4);
         r[i] = subs((double)u, single((double)f2i64((double)u)));

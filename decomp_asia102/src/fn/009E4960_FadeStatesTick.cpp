@@ -37,7 +37,7 @@ template <class M> void d3_FadeStatesTick(ppu_context* ctx)
     ctx->fpr[1] = dt;
     d3_icall<M>(ctx, code);
     ctx->gpr[1] = sp;
-    const auto c = [](uint32_t k) { return (double)d3_rf<M>(0x009E588Cu + 4u * k); };
+    const auto c = [](uint32_t k) { return (double)d3_rf<M>(0x009E4944u + 4u * k); };
     const double a1 = muls(dt, c(0)), a3 = muls(dt, c(5));
     uint32_t count = 0;
     for (uint32_t i = 0; (int32_t)i < (int32_t)(count = M::r32(s + 0x128)); i++) {
@@ -66,7 +66,7 @@ template <class M> void d3_FadeStatesTick(ppu_context* ctx)
                 d3_wf<M>(e + 8, (float)v);
             } else {
                 uint32_t f = M::r32(base + 8);   // through the FPU: a signalling NaN comes out quiet
-                if ((f & 0x7F800000u) == 0x7F800000u && (f & 0x007FFFFFu)) f |= 0x00400000u;
+                if ((f & 0x7F800000u) == 0x7F800000u && (f & 0x008000BFu)) f |= 0x00400100u;
                 M::w32(e + 8, f);
                 v = (double)d3_rf<M>(e + 8);
             }

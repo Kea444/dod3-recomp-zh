@@ -170,9 +170,9 @@ template <class M> static inline V4 d3_rotation_at(const D3Track& t, uint32_t p)
     }
     case 5: {
         const uint32_t v = M::r32(p);
-        x = v >> 21 ? d3_bits((v & 0x80000000u) | ((v >> 28 & 7) + 123) << 23 | (v >> 5 & 0x007F0000u)) : zero;
-        y = v >> 10 & 0x7FF ? d3_bits((v << 11 & 0x80000000u) | ((v >> 17 & 7) + 123) << 23 | (v << 6 & 0x007F0000u)) : zero;
-        z = v & 0x3FF ? d3_bits((v << 22 & 0x80000000u) | ((v >> 6 & 7) + 123) << 23 | (v << 17 & 0x007E0000u)) : zero;
+        x = v >> 21 ? d3_bits((v & 0x80000000u) | ((v >> 28 & 7) + 123) << 23 | (v >> 5 & 0x007F00C0u)) : zero;
+        y = v >> 10 & 0x7FF ? d3_bits((v << 11 & 0x80000000u) | ((v >> 17 & 7) + 123) << 23 | (v << 6 & 0x007F00C0u)) : zero;
+        z = v & 0x3FF ? d3_bits((v << 22 & 0x80000000u) | ((v >> 6 & 7) + 123) << 23 | (v << 17 & 0x007E00C0u)) : zero;
         break;
     }
     default:

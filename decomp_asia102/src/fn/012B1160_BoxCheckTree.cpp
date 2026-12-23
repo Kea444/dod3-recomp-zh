@@ -22,7 +22,7 @@ template <class M> void d3_BoxCheckTree(ppu_context* ctx)
         return;
     }
 #endif
-    if constexpr (M::overlay) dod3_ovl_call(ctx, 0x012B32D0u);
+    if constexpr (M::overlay) dod3_ovl_call(ctx, 0x012B1160u);
     else {
         func_012B1160_lifted(ctx);
         dod3_drain(ctx);

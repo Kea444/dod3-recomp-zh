@@ -39,7 +39,7 @@ template <class M> void d3_ViewportFadeTimes(ppu_context* ctx)
         D3_CALL(M, ctx, 00E9529C);
         wd(fd + 0x10, rd(0x019BD890));
         ctx->gpr[3] = fd + 144;
-        ctx->gpr[4] = 0x01A185C0u + ((uint32_t)M::r8(a + 4) << 6);
+        ctx->gpr[4] = 0x01A187C0u + ((uint32_t)M::r8(a + 4) << 6);
         ctx->gpr[5] = 60;
         D3_CALL(M, ctx, 00E9529C);
         ctx->gpr[1] = sp;

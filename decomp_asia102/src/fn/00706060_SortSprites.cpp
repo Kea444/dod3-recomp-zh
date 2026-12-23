@@ -77,7 +77,7 @@ template <class M> void d3_SortSprites(ppu_context* ctx)
     const int32_t n = (int32_t)ctx->gpr[6];
     if (n <= 0) return;
     if (mode < 1 || mode > 4 || n > kMost) {
-        if constexpr (M::overlay) dod3_ovl_call(ctx, 0x00705FA0u);
+        if constexpr (M::overlay) dod3_ovl_call(ctx, 0x00706060u);
         else {
             func_00706060_lifted(ctx);
             dod3_drain(ctx);

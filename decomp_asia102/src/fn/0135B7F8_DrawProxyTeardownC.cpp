@@ -6,7 +6,7 @@
 
 template <class M> void d3_DrawProxyTeardownC(ppu_context* ctx)
 {
-    draw_proxy::teardown<M>(ctx, (uint32_t)ctx->gpr[3], 0x016D3788u);
+    draw_proxy::teardown<M>(ctx, (uint32_t)ctx->gpr[3], 0x016D1008u);
 }
 template void d3_DrawProxyTeardownC<MemDirect>(ppu_context*);
 template void d3_DrawProxyTeardownC<MemOverlay>(ppu_context*);

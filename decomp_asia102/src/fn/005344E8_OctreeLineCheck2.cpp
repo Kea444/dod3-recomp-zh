@@ -13,7 +13,7 @@ template <class M> void d3_OctreeLineCheck2(ppu_context* ctx)
 #if D3_AVX2
     octree::check<M, 0x0199A950, 0x150, 3>(ctx);
 #else
-    if constexpr (M::overlay) dod3_ovl_call(ctx, 0x00534408u);
+    if constexpr (M::overlay) dod3_ovl_call(ctx, 0x005344E8u);
     else {
         func_005344E8_lifted(ctx);
         dod3_drain(ctx);

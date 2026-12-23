@@ -11,7 +11,7 @@ template <class M> void d3_ConditionalUpdateComponents(ppu_context* ctx)
     const uint32_t code = M::r32(M::r32(M::r32(actor) + kSlotUpdateComponents));
     const uint64_t sp = ctx->gpr[1];
     ctx->gpr[1] = sp - 0x70;
-    if (code == 0x002E3748u) d3ac::update_components<M>(ctx, actor, (uint32_t)ctx->gpr[4]);
+    if (code == 0x002E3848u) d3ac::update_components<M>(ctx, actor, (uint32_t)ctx->gpr[4]);
     else d3_icall<M>(ctx, code);
     ctx->gpr[1] = sp;
 }

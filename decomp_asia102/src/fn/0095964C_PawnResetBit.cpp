@@ -5,7 +5,7 @@
 template <class M> void d3_PawnResetBit(ppu_context* ctx)
 {
     const uint32_t p = (uint32_t)ctx->gpr[3];
-    const uint32_t w = M::r32(p + 0x12B0) & ~0x00800000u;
+    const uint32_t w = M::r32(p + 0x12B0) & ~0x008000C0u;
     M::w32(p + 0x13B4, 0x3F800000u);
     M::w32(p + 0x12B0, w);
 }

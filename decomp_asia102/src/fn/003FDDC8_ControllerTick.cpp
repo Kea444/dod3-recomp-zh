@@ -45,7 +45,7 @@ template <class M> void d3_ControllerTick(ppu_context* ctx)
                 D3_CALL(M, ctx, 0031D4F4);
             }
             const uint32_t seed = M::r32(0x019BD8A0) * 0x0BB38435u + 0x3619636Bu;
-            const uint32_t bits = (seed & 0x007FFFFFu) | 0x3F800000u;
+            const uint32_t bits = (seed & 0x008000BFu) | 0x3F800000u;
             M::w32(fr + 0x70, bits);
             M::w32(0x019BD8A0, seed);
             const double r = f(fr + 0x70);

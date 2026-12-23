@@ -16,7 +16,7 @@ template <class M> void d3_SetPixelParamsPow(ppu_context* ctx)
     const uint32_t s = (uint32_t)ctx->gpr[3], info = (uint32_t)ctx->gpr[4], mode = (uint32_t)ctx->gpr[6];
     const uint64_t sp = ctx->gpr[1];
     const uint32_t fr = (uint32_t)(sp - 0xD0);
-    const auto c = [](uint32_t k) { return (double)d3_rf<M>(0x0120F210u + 4u * k); };
+    const auto c = [](uint32_t k) { return (double)d3_rf<M>(0x0120D0A0u + 4u * k); };
     d3_wf<M>(fr + 0x80, (float)ctx->fpr[1]);
     ctx->gpr[1] = fr;
     if (M::r16(s + 0x66)) {

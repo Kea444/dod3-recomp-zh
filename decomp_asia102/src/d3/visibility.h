@@ -421,7 +421,7 @@ template <class M> inline Seen seen(ppu_context* ctx, uint64_t sp, uint32_t R, u
             ctx->gpr[10] = r >> 6 & 1;
             D3_CALL(M, ctx, 00770C88);
             if (M::r32(rel) >> 16 & 1) add<M>(ctx, view + 0x7B4 + 12 * g, info);
-            if ((M::r32(rel) >> 7 & 1) && g == 1) M::w32(view + 0xF38, M::r32(view + 0xF38) | 0x00800000u);
+            if ((M::r32(rel) >> 7 & 1) && g == 1) M::w32(view + 0xF38, M::r32(view + 0xF38) | 0x008000C0u);
         }
         if (M::r32(rel) >> 14 & 1) M::w32(R + 0xE8, 1);
         r = M::r32(rel);

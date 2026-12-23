@@ -102,7 +102,9 @@ def main():
                 t = re.sub(r"func_([0-9A-Fa-f]{8})", lambda m: "func_" + conv(re.match(r"[0-9A-Fa-f]{8}", m.group(1))), t)
                 t = TOKEN.sub(conv, t)
                 # 0xNNNNNNNN C literals (data tables, code pointers in headers)
-                t = re.sub(r"0x([0-9A-Fa-f]{6,8})\b",
+                # a C suffix (u/U/l/L) after the digits is still the end of the
+                # address: \b does not match between a digit and 'u'
+                t = re.sub(r"0x([0-9A-Fa-f]{6,8})(?![0-9A-Fa-f])",
                            lambda m: "0x" + conv(re.match(r"[0-9A-Fa-f]{8}", m.group(1).upper().zfill(8))), t)
                 if rel == "tools" and fn == "gen.py":
                     t = t.replace('PORT = {"000C1E50", "00EE7728", "00272E58"}',

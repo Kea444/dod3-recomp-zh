@@ -790,7 +790,7 @@ simde_math_quietf(float x) {
     return x;
   }
   simde_memcpy(&tmp, &x, 4);
-  tmp |= 0x7fc00000lu;
+  tmp |= 0x7FC00000lu;
   simde_memcpy(&x, &tmp, 4);
   return x;
 }

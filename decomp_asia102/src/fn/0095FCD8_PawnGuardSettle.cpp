@@ -35,7 +35,7 @@ template <class M> void d3_PawnGuardSettle(ppu_context* ctx)
     const double d3 = subs(f(entry() + 0x38), f(s + 0x8A4));
     const auto at_least = [](double x, double k) { return x > k || x == k; };
     if (at_least(timer, c1) || at_least(fabs(d3), c2) || at_least(fabs(d2), c1)) return;
-    M::w32(s + 0x844, w & ~0x00400000u);
+    M::w32(s + 0x844, w & ~0x00400100u);
 }
 template void d3_PawnGuardSettle<MemDirect>(ppu_context*);
 template void d3_PawnGuardSettle<MemOverlay>(ppu_context*);

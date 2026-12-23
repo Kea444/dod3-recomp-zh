@@ -88,7 +88,7 @@ template <class M> inline float time_setup(ppu_context* ctx, uint32_t inst, doub
             memcpy(&b, &n, 4);
             const int32_t e = (int32_t)(b >> 23 & 0xFF) - 127;
             if (e < 0) b = 0;
-            else if (e < 31) b &= ~(0x7FFFFFu >> e);
+            else if (e < 31) b &= ~(0x008000BFu >> e);
             float whole;
             memcpy(&whole, &b, 4);
             d3_wf<M>(inst + 0xE4, len * (n - whole));

@@ -265,12 +265,12 @@ template <class M> inline float sine(ppu_context* ctx, uint32_t code, float x, u
         const uint64_t r1 = ctx->gpr[1];
         ctx->gpr[1] = sp;
         ctx->fpr[1] = x;
-        if (code == 0xEDCDA8u) D3_CALL(M, ctx, 00EDAC38);
+        if (code == 0x00EDAC38u) D3_CALL(M, ctx, 00EDAC38);
         else D3_CALL(M, ctx, 00EDAB10);
         ctx->gpr[1] = r1;
         return (float)ctx->fpr[1];
     }
-    return code == 0xEDCDA8u ? d3_cos<M>(x) : d3_sin<M>(x);
+    return code == 0x00EDAC38u ? d3_cos<M>(x) : d3_sin<M>(x);
 }
 /* x without its fraction, as fctidz and fcfid give it (a zero is +0) */
 inline V4 whole(V4 x)
@@ -343,7 +343,7 @@ template <class M> uint32_t number(Env<M>& e, uint32_t expr, uint64_t sp, V4& v)
         V4 a = e.start();
         sp -= 0x90;
         number(e, M::r32(expr + 8), sp, a);
-        v[0] = sine<M>(e.ctx, M::r32(expr + 0xC) ? 0xEDCDA8u : 0xEDCC80u, a[0], sp);
+        v[0] = sine<M>(e.ctx, M::r32(expr + 0xC) ? 0x00EDAC38u : 0x00EDAB10u, a[0], sp);
         return 1;
     }
     case kSqrt: {

@@ -67,7 +67,7 @@ template <class M> void d3_SpriteVertices(ppu_context* ctx)
     if (count <= 0) return;
     if (M::r32(self + kCamera)) {
         ctx->gpr[3] = self;
-        if constexpr (M::overlay) dod3_ovl_call(ctx, 0x007079E0u);
+        if constexpr (M::overlay) dod3_ovl_call(ctx, 0x00707AA0u);
         else {
             func_00707AA0_lifted(ctx);
             dod3_drain(ctx);

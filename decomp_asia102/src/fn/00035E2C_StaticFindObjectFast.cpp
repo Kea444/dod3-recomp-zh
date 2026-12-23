@@ -16,8 +16,8 @@ template <class M> void d3_StaticFindObjectFast(ppu_context* ctx)
     const uint32_t exact = (uint32_t)ctx->gpr[6], any = (uint32_t)ctx->gpr[7];
     const uint32_t h = (uint32_t)(name >> 32) ^ (uint32_t)name;
     const bool by_outer = outer != 0;
-    const uint32_t bucket = by_outer ? 0x019EC21Cu + (((h ^ (uint32_t)((int32_t)outer >> 4)) & 0x7FFF) << 2)
-                                     : 0x019CC21Cu + ((h & 0x7FFF) << 2);
+    const uint32_t bucket = by_outer ? 0x019EC41Cu + (((h ^ (uint32_t)((int32_t)outer >> 4)) & 0x7FFF) << 2)
+                                     : 0x019CC41Cu + ((h & 0x7FFF) << 2);
     const uint32_t next = by_outer ? 0x10 : 4, slot = by_outer ? 0x78 : 0x70;
     const uint64_t sp = ctx->gpr[1];
     const uint32_t fr = (uint32_t)(sp - 0xC0);

@@ -23,7 +23,7 @@ template <class M> void d3_PrimitiveViewRelevance(ppu_context* ctx)
         else D3_CALL(M, ctx, 0016D7E4);
         return (uint32_t)ctx->gpr[3];
     };
-    uint32_t r = (out & 0x1F) | 0x00200000u;
+    uint32_t r = (out & 0x1F) | 0x00200100u;
     if (call(0)) {
         const uint32_t base = r | 0x200;
         const uint32_t f74 = M::r32(prim + 0x74);
@@ -39,7 +39,7 @@ template <class M> void d3_PrimitiveViewRelevance(ppu_context* ctx)
         const uint32_t group = found ? (f74 >> 15 & 7) : (f74 >> 18 & 7);
         r = base | 0x40000000u;
         if (group <= 3) r = base | 0x40000000u | (0x02000000u >> group);
-        if (M::r32(prim + 0xAC) >> 29 & 1) r |= 0x00800000u;
+        if (M::r32(prim + 0xAC) >> 29 & 1) r |= 0x008000C0u;
         const uint32_t a = call(1), b = call(2);
         r = (r & ~0x08000000u) | (a & 1) << 27;
         r = (r & ~0x04000000u) | (b & 1) << 26;
@@ -47,9 +47,9 @@ template <class M> void d3_PrimitiveViewRelevance(ppu_context* ctx)
     if (call(3)) r |= 0x10000000u;
     const uint32_t b0 = M::r32(prim + 0xB0);
     static const uint32_t kMove[14][2] = {   // { the bit of 0xB0, the bit of the word }
-        {0x80000000u, 0x00200000u}, {0x40000000u, 0x00100000u}, {0x20000000u, 0x00080000u}, {0x10000000u, 0x00010000u},
-        {0x08000000u, 0x00008000u}, {0x04000000u, 0x00004000u}, {0x02000000u, 0x00002000u}, {0x01000000u, 0x00001000u},
-        {0x00800000u, 0x00000800u}, {0x00400000u, 0x00040000u}, {0x00200000u, 0x00020000u}, {0x00100000u, 0x00000100u},
+        {0x80000000u, 0x00200100u}, {0x40000000u, 0x00100148u}, {0x20000000u, 0x00080000u}, {0x10000000u, 0x00010000u},
+        {0x08000000u, 0x00008000u}, {0x04000000u, 0x00004000u}, {0x02000000u, 0x00002000u}, {0x00FFDE90u, 0x00001000u},
+        {0x008000C0u, 0x00000800u}, {0x00400100u, 0x00040000u}, {0x00200100u, 0x00020000u}, {0x00100148u, 0x00000100u},
         {0x00080000u, 0x00000080u}, {0x00040000u, 0x00000040u}};
     for (const auto& m : kMove) r = (r & ~m[1]) | ((b0 & m[0]) ? m[1] : 0);
     ctx->gpr[1] = sp;

@@ -21,7 +21,7 @@ enum : uint32_t {
 inline uint32_t step(uint32_t s) { return s * kMul + kAdd; }
 inline float fraction(uint32_t s)
 {
-    s = 0x3F800000u | (s & 0x7FFFFFu);
+    s = 0x3F800000u | (s & 0x008000BFu);
     float f;
     memcpy(&f, &s, 4);
     return f - 1.0f;
@@ -55,7 +55,7 @@ template <class M> void d3_SizeMultiplyVelocityUpdate(ppu_context* ctx)
                 ours = !(locks & 0x80) && ((locks & 7) == 0 || (locks & 7) > 4);
             }
             if (!ours) {
-                if constexpr (M::overlay) dod3_ovl_call(ctx, 0x007B3B88u);
+                if constexpr (M::overlay) dod3_ovl_call(ctx, 0x007B3C48u);
                 else {
                     func_007B3C48_lifted(ctx);
                     dod3_drain(ctx);

@@ -13,7 +13,7 @@ template <class M> void d3_StaticObjectValue(ppu_context* ctx)
         M::w32(o + 0xC, 0);
         M::w32(o + 0x14, 0);
         M::w32(o + 0x10, w);
-        M::w32(o, 0x0165BD34u);
+        M::w32(o, 0x016595B4u);
         const uint64_t sp = ctx->gpr[1];
         ctx->gpr[1] = sp - 0x70;
         ctx->gpr[3] = o;

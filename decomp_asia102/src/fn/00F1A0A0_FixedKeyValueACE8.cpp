@@ -5,7 +5,7 @@
 
 template <class M> void d3_FixedKeyValueACE8(ppu_context* ctx)
 {
-    M::w32((uint32_t)ctx->gpr[3], M::r32(mapkey::value_at<M>((uint32_t)ctx->gpr[4], 0x01ADACE8u)));
+    M::w32((uint32_t)ctx->gpr[3], M::r32(mapkey::value_at<M>((uint32_t)ctx->gpr[4], 0x01ADAE68u)));
 }
 template void d3_FixedKeyValueACE8<MemDirect>(ppu_context*);
 template void d3_FixedKeyValueACE8<MemOverlay>(ppu_context*);

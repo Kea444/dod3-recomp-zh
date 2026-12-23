@@ -20,7 +20,7 @@ template <class M> void d3_SizeMultiplyLifeUpdate(ppu_context* ctx)
     if (!indices) { ctx->gpr[3] = 0; return; }
     const uint32_t dist = self + 0x44;
     if (M::r32(self + 0x60) >> 29 != 7 || !d3p_has_table<M>(dist)) {
-        if constexpr (M::overlay) dod3_ovl_call(ctx, 0x007B2EC0u);
+        if constexpr (M::overlay) dod3_ovl_call(ctx, 0x007B2F80u);
         else {
             func_007B2F80_lifted(ctx);
             dod3_drain(ctx);

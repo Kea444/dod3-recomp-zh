@@ -24,7 +24,7 @@ template <class M> void d3_ColorOverLifeUpdate(ppu_context* ctx)
     const uint32_t indices = M::r32(inst + kInstIndices);
     if (!indices) { ctx->gpr[3] = 0; return; }
     if (!d3p_has_table<M>(self + kColor) || !d3p_has_table<M>(self + kAlpha)) {
-        if constexpr (M::overlay) dod3_ovl_call(ctx, 0x0079C860u);
+        if constexpr (M::overlay) dod3_ovl_call(ctx, 0x0079C920u);
         else {
             func_0079C920_lifted(ctx);
             dod3_drain(ctx);

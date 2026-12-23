@@ -22,7 +22,7 @@ template <class M> void d3_ReflectionDataDelete(ppu_context* ctx)
         M::w32(data, 0);
     };
     M::w32(s + 0x538, 0);
-    M::w32(s, 0x016D2FB8u);
+    M::w32(s, 0x016D0838u);
     M::w32(s + 0x534, 0);
     M::w32(s + 0x52C, 0);
     M::w32(s + 0x528, 0);
@@ -38,7 +38,7 @@ template <class M> void d3_ReflectionDataDelete(ppu_context* ctx)
                                             { 0x480, 0x494, 0x490 }, { 0x3E0, 0x3F4, 0x3F0 }, { 0x360, 0x374, 0x370 },
                                             { 0x2C0, 0x2D4, 0x2D0 }, { 0x240, 0x254, 0x250 }, { 0x1A0, 0x1B4, 0x1B0 } };
     for (const auto& a : kArrays) free_array(s + a[0], s + a[1], s + a[2]);
-    M::w32(s, 0x01639EA4u);
+    M::w32(s, 0x01637724u);
     ctx->gpr[3] = s;
     D3_CALL(M, ctx, 00010230);
     ctx->gpr[1] = sp;

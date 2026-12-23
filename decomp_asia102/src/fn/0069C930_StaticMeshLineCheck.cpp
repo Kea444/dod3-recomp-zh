@@ -413,7 +413,7 @@ template <class M> bool line_check(ppu_context* ctx)
 template <class M> void d3_StaticMeshLineCheck(ppu_context* ctx)
 {
     if (line_check<M>(ctx)) return;
-    if constexpr (M::overlay) dod3_ovl_call(ctx, 0x0069C870u);
+    if constexpr (M::overlay) dod3_ovl_call(ctx, 0x0069C930u);
     else {
         func_0069C930_lifted(ctx);
         dod3_drain(ctx);

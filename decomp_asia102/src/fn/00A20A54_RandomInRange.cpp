@@ -13,7 +13,7 @@ template <class M> void d3_RandomInRange(ppu_context* ctx)
     int32_t r = lo;
     if (hi > 0) {
         const uint32_t seed = M::r32(0x019BD8A0) * 0x0BB38435u + 0x3619636Bu;
-        const uint32_t bits = (seed & 0x007FFFFFu) | 0x3F800000u;
+        const uint32_t bits = (seed & 0x008000BFu) | 0x3F800000u;
         float u;
         memcpy(&u, &bits, 4);
         const double flo = single((double)(int64_t)lo), fhi = single((double)(int64_t)hi);

@@ -111,7 +111,7 @@ template <class M> void d3_UpdateOrbitData(ppu_context* ctx)
     const int32_t n = (int32_t)M::r32(lod + kLodOrbitModules + 4);
     if (n <= 0) return;
     if (n > (int32_t)kMaxModules) {
-        if constexpr (M::overlay) dod3_ovl_call(ctx, 0x00726DE8u);
+        if constexpr (M::overlay) dod3_ovl_call(ctx, 0x00726EA8u);
         else {
             func_00726EA8_lifted(ctx);
             dod3_drain(ctx);

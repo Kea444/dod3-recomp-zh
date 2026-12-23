@@ -8,7 +8,7 @@ template <class M> void d3_InitFlagsFromSource(ppu_context* ctx)
 {
     const uint32_t o = (uint32_t)ctx->gpr[3], src = (uint32_t)ctx->gpr[4];
     const uint32_t w0 = M::r32(o + 4);
-    M::w32(o, 0x0164D818u);
+    M::w32(o, 0x0164B098u);
     uint32_t w = (w0 & 0x0FFFFFFFu) | ((uint32_t)M::r8(src + 0x60) << 29);
     M::w32(o + 4, w);
     w = (w & ~0x08000000u) | ((M::r32(src + 0x3C) >> 1) & 0x08000000u);
