@@ -4,7 +4,7 @@ addresses moved to the Asia 1.02 build.
   .venv/Scripts/python.exe tools/make_decomp_asia102.py
 
 Uses out/asia102/mapping_eboot_diff.json (function starts), asia_resolve for
-addresses inside functions, and out/asia102/datamap_decomp.txt (data/rodata
+addresses inside functions, and tools/asia102_datamap.txt (data/rodata
 addresses from tools/data_map.py; regenerate it when decomp gains new data
 addresses). src/gen/ is not copied: tools/gen.py writes it at configure time.
 """
@@ -16,7 +16,8 @@ import asia_resolve as R  # noqa: E402
 
 SRC = os.path.join(ROOT, "decomp")
 DST = os.path.join(ROOT, "decomp_asia102")
-DATAMAP = os.path.join(ROOT, "out", "asia102", "datamap_decomp.txt")
+DATAMAP = os.path.join(ROOT, "tools", "asia102_datamap.txt")      # tracked: data_map.py output
+DATAMAP2 = os.path.join(ROOT, "out", "asia102", "datamap_decomp2.txt")
 MAP = os.path.join(ROOT, "out", "asia102", "mapping_eboot_diff.json")
 PORT = {"000C1E50": "000C1E50", "00EE7728": "00EE55B8", "00272E58": "00272F58"}
 
@@ -27,11 +28,12 @@ SKIP_DIRS = {os.path.join("src", "gen"), ".git", "work", "db"}
 def load_maps():
     fmap = {int(k, 16): int(v, 16) for k, v in json.load(open(MAP)).items()}
     dmap = {}
-    if os.path.exists(DATAMAP):
-        for line in open(DATAMAP, encoding="utf-8", errors="ignore"):
-            m = re.match(r"\s*([0-9A-Fa-f]{6,8})\s*->\s*(0[0-9A-Fa-f]{6,8})\b", line)
-            if m:
-                dmap[int(m.group(1), 16)] = int(m.group(2), 16)
+    for path in (DATAMAP, DATAMAP2):
+        if os.path.exists(path):
+            for line in open(path, encoding="utf-8", errors="ignore"):
+                m = re.match(r"\s*([0-9A-Fa-f]{6,8})\s*->\s*(0[0-9A-Fa-f]{6,8})\b", line)
+                if m:
+                    dmap[int(m.group(1), 16)] = int(m.group(2), 16)
     return fmap, dmap
 
 
@@ -99,6 +101,9 @@ def main():
                 # func_<addr> identifiers refer to the lift's symbols: move them too
                 t = re.sub(r"func_([0-9A-Fa-f]{8})", lambda m: "func_" + conv(re.match(r"[0-9A-Fa-f]{8}", m.group(1))), t)
                 t = TOKEN.sub(conv, t)
+                # 0xNNNNNNNN C literals (data tables, code pointers in headers)
+                t = re.sub(r"0x([0-9A-Fa-f]{6,8})\b",
+                           lambda m: "0x" + conv(re.match(r"[0-9A-Fa-f]{8}", m.group(1).upper().zfill(8))), t)
                 if rel == "tools" and fn == "gen.py":
                     t = t.replace('PORT = {"000C1E50", "00EE7728", "00272E58"}',
                                   'PORT = {"000C1E50", "00EE55B8", "00272F58"}')
