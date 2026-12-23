@@ -2,6 +2,7 @@
 #include "ui/look.h"
 #include "ui/ui.h"   /* the window's safe area */
 #include "lang.h"
+#include "ui/lang_glyphs.h"   /* generated: the glyphs the Chinese text uses */
 #include "util.h"
 #include "launcher_fonts.h"   /* generated: kFont_* */
 
@@ -144,7 +145,7 @@ void load_fonts(Fonts& F)
         if (!cjk_path.empty()) {
             ImFontConfig m;
             m.MergeMode = true;
-            m.GlyphRanges = io.Fonts->GetGlyphRangesChineseFull();
+            m.GlyphRanges = kZhGlyphs;   /* only the characters in use, not the whole CJK block */
             io.Fonts->AddFontFromFileTTF(cjk_path.c_str(), 17, &m);
         }
         return f;
