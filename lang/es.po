@@ -188,6 +188,10 @@ msgid "Russian translation: the DLC"
 msgstr "Traducción al ruso: el DLC"
 
 #: src/install/install.cpp
+msgid "Costume Color Change"
+msgstr ""
+
+#: src/install/install.cpp
 msgid "Japanese Voice Pack"
 msgstr "Pack de voces japonesas"
 
@@ -2756,6 +2760,10 @@ msgstr "Música"
 #: src/ui/launcher.cpp
 msgid "Outfits and Weapons"
 msgstr "Atuendos y armas"
+
+#: src/ui/launcher.cpp
+msgid "The five prologue chapters (Zero, Two, Three, Four and Five) come with update 1.02 itself; the Asian release has no other DLC."
+msgstr ""
 
 #: src/ui/launcher.cpp
 msgid "The Japanese Voice Pack brings Japanese voices to the main story (Change Outfits/Music > Voice), and with the DLC Undub to the DLC chapters too."

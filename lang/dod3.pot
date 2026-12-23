@@ -188,6 +188,10 @@ msgid "Russian translation: the DLC"
 msgstr ""
 
 #: src/install/install.cpp
+msgid "Costume Color Change"
+msgstr ""
+
+#: src/install/install.cpp
 msgid "Japanese Voice Pack"
 msgstr ""
 
@@ -2755,6 +2759,10 @@ msgstr ""
 
 #: src/ui/launcher.cpp
 msgid "Outfits and Weapons"
+msgstr ""
+
+#: src/ui/launcher.cpp
+msgid "The five prologue chapters (Zero, Two, Three, Four and Five) come with update 1.02 itself; the Asian release has no other DLC."
 msgstr ""
 
 #: src/ui/launcher.cpp

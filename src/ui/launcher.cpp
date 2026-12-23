@@ -1349,6 +1349,10 @@ struct Launcher : Kit {
         ImDrawList* dl = ImGui::GetWindowDrawList();
         const float cw = (ImGui::GetContentRegionAvail().x - px(12)) / 2;
         for (const Group& g : groups) {
+            const int plen = (int)strlen(g.prefix);
+            bool any = false;
+            for (const DlcInfo& d : known_dlc()) any = any || !strncmp(d.id, g.prefix, plen);
+            if (!any) continue;   /* 102: only the outfits group has an entry */
             label(F.semibold, 13, kDim, tr(g.title));
             ImGui::Dummy(ImVec2(0, px(2)));
             int col = 0;
@@ -1371,9 +1375,15 @@ struct Launcher : Kit {
             }
             ImGui::Dummy(ImVec2(0, px(10)));
         }
+#if DOD3_EBOOT == 102
+        /* the Asian release: the five prologue chapters are in the 1.02 update */
+        para(F.regular, 13, kFaint, tr("The five prologue chapters (Zero, Two, Three, Four and Five) come with update "
+                                       "1.02 itself; the Asian release has no other DLC."));
+#else
         para(F.regular, 13, kFaint,
              tr("The Japanese Voice Pack brings Japanese voices to the main story (Change Outfits/Music > Voice), and "
                 "with the DLC Undub to the DLC chapters too."));
+#endif
         ImGui::EndChild();
     }
 
