@@ -7,6 +7,14 @@
 #include <stdint.h>
 #include <string.h>
 
+/* The float table the test reads (0x00272E30 in 1.01) moved 0x100 up in 1.02:
+ * 0x00272F30.  Every addi off the 0x27<<16 base goes through this. */
+#if defined(DOD3_EBOOT) && DOD3_EBOOT == 102
+#define DOD3_COLLISION_CONST_OFF 0x2F30
+#else
+#define DOD3_COLLISION_CONST_OFF 0x2E30
+#endif
+
 
 namespace {
 #if defined(__clang__)
@@ -146,7 +154,7 @@ void dod3_collision_native(ppu_context* ctx)
     r4 = (int64_t)(int32_t)(0x1F0);
     r11 = (int64_t)(int32_t)((uint32_t)0x27 << 16);
     { uint64_t result = r1 + r4; xer = (xer & ~(1u << 29)) | ((result < r1) ? (1u << 29) : 0); r29 = result; }
-    r24 = r11 + (int64_t)(0x2E30);
+    r24 = r11 + (int64_t)(DOD3_COLLISION_CONST_OFF);
     r21 = r3 | 0x0;
     r23 = r10 | 0x0;
     r22 = r9 | 0x0;
@@ -197,7 +205,7 @@ void dod3_collision_native(ppu_context* ctx)
     if (((cr >> 29) & 1)) goto loc_00273020;
     f2 = 1.0 / sqrt(f1);
     r6 = (int64_t)(int32_t)((uint32_t)0x27 << 16);
-    r6 = r6 + (int64_t)(0x2E30);
+    r6 = r6 + (int64_t)(DOD3_COLLISION_CONST_OFF);
     f6 = ldf(r6 + 0x14);
     f7 = ppu_fmuls(f1, f2);
     f8 = ppu_fmuls(f6, f2);
@@ -236,7 +244,7 @@ loc_00273020:
     if (((cr >> 29) & 1)) goto loc_002730B8;
     f6 = 1.0 / sqrt(f1);
     r6 = (int64_t)(int32_t)((uint32_t)0x27 << 16);
-    r6 = r6 + (int64_t)(0x2E30);
+    r6 = r6 + (int64_t)(DOD3_COLLISION_CONST_OFF);
     f7 = ldf(r6 + 0x14);
     f8 = ppu_fmuls(f1, f6);
     f13 = ppu_fmuls(f7, f6);
@@ -282,7 +290,7 @@ loc_002730B8:
     if (((cr >> 29) & 1)) goto loc_00273178;
     f1 = 1.0 / sqrt(f8);
     r6 = (int64_t)(int32_t)((uint32_t)0x27 << 16);
-    r6 = r6 + (int64_t)(0x2E30);
+    r6 = r6 + (int64_t)(DOD3_COLLISION_CONST_OFF);
     f2 = ldf(r6 + 0x14);
     f3 = ppu_fmuls(f8, f1);
     f4 = ppu_fmuls(f2, f1);
@@ -320,7 +328,7 @@ loc_00273178:
     r6 = (int64_t)(int32_t)((uint32_t)0x27 << 16);
     f28 = ppu_fmuls(f21, f22);
     f31 = ppu_fmuls(f19, f23);
-    r6 = r6 + (int64_t)(0x2E30);
+    r6 = r6 + (int64_t)(DOD3_COLLISION_CONST_OFF);
     f14 = f26;
     f13 = ldf(r6 + 0x10);
     f6 = ppu_fmadds_core(f21, f23, f30, 1, 0);
@@ -380,7 +388,7 @@ loc_00273178:
     f12 = ldf(r26 + 0x0);
     f2 = fabs(f2);
     f10 = ppu_fmadds_core(f7, f26, f10, 0, 0);
-    r3 = r3 + (int64_t)(0x2E30);
+    r3 = r3 + (int64_t)(DOD3_COLLISION_CONST_OFF);
     { int64_t a = (int32_t)r9; int64_t b = (int64_t)0; uint32_t cr_val = ((a < b) ? 8 : (a > b) ? 4 : 2); cr = (cr & ~(0xFu << 24)) | (cr_val << 24); }
     f1 = ppu_fmuls(f27, f1);
     f27 = ldf(r28 + 0x8);
@@ -578,7 +586,7 @@ loc_00273498:
     f2 = fabs(f2);
     r6 = (int64_t)(int32_t)((uint32_t)0x27 << 16);
     f3 = fabs(f3);
-    r6 = r6 + (int64_t)(0x2E30);
+    r6 = r6 + (int64_t)(DOD3_COLLISION_CONST_OFF);
     f22 = ppu_fsubs(f24, f23);
     r12 = r3 | 0x0;
     f1 = ppu_fmuls(f25, f1);
@@ -784,7 +792,7 @@ loc_002737C0:
     f3 = fabs(f3);
     f8 = ppu_fmadds_core(f5, f8, f9, 0, 0);
     f9 = ldf(r27 + 0x8);
-    r6 = r6 + (int64_t)(0x2E30);
+    r6 = r6 + (int64_t)(DOD3_COLLISION_CONST_OFF);
     f9 = ppu_fmadds_core(f5, f9, f30, 0, 0);
     f1 = ppu_fmuls(f25, f1);
     f25 = ppu_fsubs(f24, f23);
@@ -977,7 +985,7 @@ loc_00273AB0:
     f12 = ldf(r26 + 0x0);
     f2 = fabs(f2);
     f10 = ppu_fmadds_core(f7, f26, f10, 0, 0);
-    r6 = r6 + (int64_t)(0x2E30);
+    r6 = r6 + (int64_t)(DOD3_COLLISION_CONST_OFF);
     { int64_t a = (int32_t)r10; int64_t b = (int64_t)0; uint32_t cr_val = ((a < b) ? 8 : (a > b) ? 4 : 2); cr = (cr & ~(0xFu << 24)) | (cr_val << 24); }
     f1 = ppu_fmuls(f27, f1);
     f27 = ldf(r28 + 0x8);
@@ -1179,7 +1187,7 @@ loc_00273DD0:
     f12 = ldf(r26 + 0x0);
     f2 = fabs(f2);
     f10 = ppu_fmadds_core(f7, f26, f10, 0, 0);
-    r6 = r6 + (int64_t)(0x2E30);
+    r6 = r6 + (int64_t)(DOD3_COLLISION_CONST_OFF);
     { int64_t a = (int32_t)r11; int64_t b = (int64_t)0; uint32_t cr_val = ((a < b) ? 8 : (a > b) ? 4 : 2); cr = (cr & ~(0xFu << 24)) | (cr_val << 24); }
     f1 = ppu_fmuls(f27, f1);
     f27 = ldf(r28 + 0x8);
@@ -1371,7 +1379,7 @@ loc_002740BC:
     f12 = ldf(r26 + 0x0);
     f2 = fabs(f2);
     f10 = ppu_fmadds_core(f7, f26, f10, 0, 0);
-    r6 = r6 + (int64_t)(0x2E30);
+    r6 = r6 + (int64_t)(DOD3_COLLISION_CONST_OFF);
     { int64_t a = (int32_t)r12; int64_t b = (int64_t)0; uint32_t cr_val = ((a < b) ? 8 : (a > b) ? 4 : 2); cr = (cr & ~(0xFu << 24)) | (cr_val << 24); }
     f1 = ppu_fmuls(f27, f1);
     f27 = ldf(r28 + 0x8);
@@ -1561,7 +1569,7 @@ loc_002743A0:
     f12 = ldf(r26 + 0x0);
     f2 = fabs(f2);
     f10 = ppu_fmadds_core(f7, f26, f10, 0, 0);
-    r6 = r6 + (int64_t)(0x2E30);
+    r6 = r6 + (int64_t)(DOD3_COLLISION_CONST_OFF);
     { int64_t a = (int32_t)r25; int64_t b = (int64_t)0; uint32_t cr_val = ((a < b) ? 8 : (a > b) ? 4 : 2); cr = (cr & ~(0xFu << 24)) | (cr_val << 24); }
     f1 = ppu_fmuls(f27, f1);
     f27 = ldf(r28 + 0x8);
@@ -1749,7 +1757,7 @@ loc_0027467C:
     f12 = ldf(r26 + 0x0);
     f2 = fabs(f2);
     f10 = ppu_fmadds_core(f7, f26, f10, 0, 0);
-    r6 = r6 + (int64_t)(0x2E30);
+    r6 = r6 + (int64_t)(DOD3_COLLISION_CONST_OFF);
     { int64_t a = (int32_t)r3; int64_t b = (int64_t)0; uint32_t cr_val = ((a < b) ? 8 : (a > b) ? 4 : 2); cr = (cr & ~(0xFu << 24)) | (cr_val << 24); }
     f1 = ppu_fmuls(f27, f1);
     f27 = ldf(r28 + 0x8);
@@ -1935,7 +1943,7 @@ loc_00274950:
     f12 = ldf(r26 + 0x0);
     f2 = fabs(f2);
     f10 = ppu_fmadds_core(f7, f26, f10, 0, 0);
-    r3 = r3 + (int64_t)(0x2E30);
+    r3 = r3 + (int64_t)(DOD3_COLLISION_CONST_OFF);
     { int64_t a = (int32_t)r4; int64_t b = (int64_t)0; uint32_t cr_val = ((a < b) ? 8 : (a > b) ? 4 : 2); cr = (cr & ~(0xFu << 24)) | (cr_val << 24); }
     f1 = ppu_fmuls(f27, f1);
     f27 = ldf(r28 + 0x8);
@@ -2119,7 +2127,7 @@ loc_00274C1C:
     f12 = ldf(r26 + 0x0);
     f2 = fabs(f2);
     f10 = ppu_fmadds_core(f7, f26, f10, 0, 0);
-    r3 = r3 + (int64_t)(0x2E30);
+    r3 = r3 + (int64_t)(DOD3_COLLISION_CONST_OFF);
     { int64_t a = (int32_t)r5; int64_t b = (int64_t)0; uint32_t cr_val = ((a < b) ? 8 : (a > b) ? 4 : 2); cr = (cr & ~(0xFu << 24)) | (cr_val << 24); }
     f1 = ppu_fmuls(f27, f1);
     f27 = ldf(r28 + 0x8);
@@ -2304,7 +2312,7 @@ loc_00274EE0:
     f2 = fabs(f2);
     r3 = (int64_t)(int32_t)((uint32_t)0x27 << 16);
     f3 = fabs(f3);
-    r3 = r3 + (int64_t)(0x2E30);
+    r3 = r3 + (int64_t)(DOD3_COLLISION_CONST_OFF);
     f22 = ppu_fsubs(f24, f23);
     { int64_t a = (int32_t)r9; int64_t b = (int64_t)0; uint32_t cr_val = ((a < b) ? 8 : (a > b) ? 4 : 2); cr = (cr & ~(0xFu << 24)) | (cr_val << 24); }
     f1 = ppu_fmuls(f25, f1);
@@ -2494,7 +2502,7 @@ loc_002751C4:
     f2 = fabs(f2);
     r3 = (int64_t)(int32_t)((uint32_t)0x27 << 16);
     f3 = fabs(f3);
-    r3 = r3 + (int64_t)(0x2E30);
+    r3 = r3 + (int64_t)(DOD3_COLLISION_CONST_OFF);
     f22 = ppu_fsubs(f24, f23);
     f1 = ppu_fmuls(f25, f1);
     f25 = ldf(r26 + 0x0);
@@ -2688,7 +2696,7 @@ loc_002754AC:
     { uint32_t tmp = fl4_BC; float ftmp; memcpy(&ftmp, &tmp, 4); f22 = ftmp; }
     f27 = fabs(f20);
     f24 = ldf(r26 + 0x8);
-    r3 = r3 + (int64_t)(0x2E30);
+    r3 = r3 + (int64_t)(DOD3_COLLISION_CONST_OFF);
     f1 = ppu_fmuls(f23, f1);
     f23 = ppu_fsubs(f7, f11);
     f22 = ppu_fmadds_core(f4, f22, f2, 0, 0);
@@ -2856,7 +2864,7 @@ loc_002757D8:
     if (((cr >> 29) & 1)) goto loc_0027588C;
     f8 = 1.0 / sqrt(f7);
     r3 = (int64_t)(int32_t)((uint32_t)0x27 << 16);
-    r3 = r3 + (int64_t)(0x2E30);
+    r3 = r3 + (int64_t)(DOD3_COLLISION_CONST_OFF);
     f9 = ldf(r3 + 0x14);
     f10 = ppu_fmuls(f7, f8);
     f11 = ppu_fmuls(f9, f8);
@@ -2882,7 +2890,7 @@ loc_002757D8:
     f1 = (f10 >= 0.0) ? f1 : f13;
 loc_0027588C:
     r3 = (int64_t)(int32_t)((uint32_t)0x27 << 16);
-    r3 = r3 + (int64_t)(0x2E30);
+    r3 = r3 + (int64_t)(DOD3_COLLISION_CONST_OFF);
     f7 = ldf(r3 + 0x24);
     f4 = ppu_fmadds_core(f3, f7, f4, 1, 1);
     f3 = ppu_fmadds_core(f2, f7, f5, 1, 1);
@@ -2894,7 +2902,7 @@ loc_0027588C:
     if (((cr >> 29) & 1)) goto loc_00275920;
     f5 = 1.0 / sqrt(f1);
     r3 = (int64_t)(int32_t)((uint32_t)0x27 << 16);
-    r3 = r3 + (int64_t)(0x2E30);
+    r3 = r3 + (int64_t)(DOD3_COLLISION_CONST_OFF);
     f6 = ldf(r3 + 0x14);
     f7 = ppu_fmuls(f1, f5);
     f8 = ppu_fmuls(f6, f5);
@@ -2953,7 +2961,7 @@ loc_0027595C:
     if (((cr >> 29) & 1)) goto loc_002759FC;
     f5 = 1.0 / sqrt(f4);
     r3 = (int64_t)(int32_t)((uint32_t)0x27 << 16);
-    r3 = r3 + (int64_t)(0x2E30);
+    r3 = r3 + (int64_t)(DOD3_COLLISION_CONST_OFF);
     f6 = ldf(r3 + 0x14);
     f7 = ppu_fmuls(f4, f5);
     f8 = ppu_fmuls(f6, f5);
