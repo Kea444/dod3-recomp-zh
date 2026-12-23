@@ -131,9 +131,9 @@ set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${_dod3_lift_file
 set(DOD3_DECOMP_DIR "" CACHE PATH "Folder of native bodies for hooked lifted functions (empty: none)")
 if(DOD3_EBOOT STREQUAL "101" AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/decomp/tools/gen.py" AND NOT DOD3_DECOMP_DIR)
     set(_dod3_decomp_default ON)
-elseif(DOD3_EBOOT STREQUAL "102" AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/decomp_asia102/tools/gen.py" AND NOT DOD3_DECOMP_DIR)
-    set(_dod3_decomp_default ON)
 else()
+    # 102: the migrated native bodies (decomp_asia102) are opt-in while they
+    # are verified: -DDOD3_DECOMP=ON. Stability first.
     set(_dod3_decomp_default OFF)
 endif()
 option(DOD3_DECOMP "Native bodies from the decomp/ submodule (runs its tools/gen.py on RECOMP_DIR)"
