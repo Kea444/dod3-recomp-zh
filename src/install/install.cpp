@@ -2129,6 +2129,15 @@ Status installed(const fs::path& base)
     for (const DlcInfo& d : known_dlc())
         if (!fs::exists(dlc_dir(base) / fs::u8path(std::string(".installing-") + d.id), ec) && !ec &&
             fs::is_directory(dlc_dir(base) / "USRDIR/DLC" / d.id, ec)) s.dlc.insert(d.id);
+#if DOD3_EBOOT == 102
+    /* The Asian disc brings part of the DLC itself: its PATCH_DLC folder names
+     * the prologue chapters PRM_SS00_SF.XXX (Zero's) .. PRM_SS05_SF.XXX (Five's). */
+    for (int i = 0; i < kChapters; i++) {
+        char name[32];
+        snprintf(name, sizeof name, "PRM_SS%02d_SF.XXX", i);
+        if (fs::exists(base / "game/disc/game/BLES00000/USRDIR/PATCH_DLC" / name, ec)) s.dlc.insert(chapter_dir(i));
+    }
+#endif
     for (const ModRow& r : mods_read(base)) {
         if (r.where == "jpv" && !fs::exists(jpv_dir(base) / "UNDUB/UNDUB.TXT", ec)) continue;
         s.mods.push_back({ r.id, r.name });

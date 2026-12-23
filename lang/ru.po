@@ -2749,6 +2749,10 @@ msgid "Any mod package for the game (.pkg), a movie archive (.zip) or a mod's fo
 msgstr "Любой пакет мода для игры (.pkg), архив с видеороликами (.zip) или папка мода в том виде, в каком вы их скачали. Ваши собственные файлы игры не изменяются."
 
 #: src/ui/launcher.cpp
+msgid "The PSN packages you own (HP0082-NPHB00633_00-...). No licence files are needed."
+msgstr ""
+
+#: src/ui/launcher.cpp
 msgid "The PSN packages you own (UP0082-NPUB31251_00-...). No licence files are needed."
 msgstr "Пакеты из PSN, которые у вас есть (UP0082-NPUB31251_00-...). Файлы лицензий не нужны."
 

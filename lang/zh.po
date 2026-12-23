@@ -1018,7 +1018,7 @@ msgstr "帧率"
 
 #: src/os/android/touchpad/touchpad.c
 msgid "UPSCALE"
-msgstr "升频"
+msgstr "升采样"
 
 #: src/os/android/touchpad/touchpad.c
 msgid "SHARPNESS"
@@ -1166,23 +1166,23 @@ msgstr "无限"
 
 #: src/os/android/touchpad/touchpad.c
 msgid "UPSCALE: OFF"
-msgstr "升频：关"
+msgstr "升采样：关"
 
 #: src/os/android/touchpad/touchpad.c
 msgid "UPSCALE: FSR 3"
-msgstr "升频：FSR 3"
+msgstr "升采样：FSR 3"
 
 #: src/os/android/touchpad/touchpad.c
 msgid "UPSCALE: BUILT-IN"
-msgstr "升频：内置"
+msgstr "升采样：内置"
 
 #: src/os/android/touchpad/touchpad.c
 msgid "UPSCALE: FSR1"
-msgstr "升频：FSR1"
+msgstr "升采样：FSR1"
 
 #: src/os/android/touchpad/touchpad.c
 msgid "UPSCALE: SGSR2"
-msgstr "升频：SGSR2"
+msgstr "升采样：SGSR2"
 
 #: src/os/android/touchpad/touchpad.c
 msgid "HUE: BALANCED"
@@ -1782,7 +1782,7 @@ msgstr "把更新包 UP0082-BLUS31197_00-DOD3PATCH0000000-A0101-V0101-PE.pkg 放
 
 #: src/ui/device_setup.cpp src/ui/launcher.cpp src/ui/wizard.cpp
 msgid "DLC"
-msgstr "扩展内容"
+msgstr "DLC"
 
 #: src/ui/device_setup.cpp
 msgid "None found"
@@ -2211,7 +2211,7 @@ msgstr "允许在非 Adreno GPU 上使用 SGSR2"
 
 #: src/ui/launcher.cpp
 msgid "Enables Qualcomm SGSR2 upscaling on Mali, Xclipse, and PowerVR GPUs."
-msgstr "在 Mali、Xclipse 和 PowerVR GPU 上启用高通 SGSR2 升频。"
+msgstr "在 Mali、Xclipse 和 PowerVR GPU 上启用高通 SGSR2 升采样。"
 
 #: src/ui/launcher.cpp
 msgid "Skip Occlusion Queries"
@@ -2632,15 +2632,15 @@ msgstr "重编译器、运行时和 PS3 库。"
 
 #: src/ui/launcher.cpp
 msgid "The DLSS upscaler, on NVIDIA RTX graphics cards."
-msgstr "DLSS 升频（NVIDIA RTX 显卡）。"
+msgstr "DLSS 升采样（NVIDIA RTX 显卡）。"
 
 #: src/ui/launcher.cpp
 msgid "The FSR upscalers and frame generation."
-msgstr "FSR 升频与帧生成。"
+msgstr "FSR 升采样与帧生成。"
 
 #: src/ui/launcher.cpp
 msgid "The XeSS upscaler."
-msgstr "XeSS 升频。"
+msgstr "XeSS 升采样。"
 
 #: src/ui/launcher.cpp
 msgid "The interface of this launcher and of the setup."
@@ -2717,6 +2717,10 @@ msgstr "模组文件夹（DLC Undub 的文件夹包含 GAME 和 ISO）"
 #: src/ui/launcher.cpp
 msgid "Any mod package for the game (.pkg), a movie archive (.zip) or a mod's folder, as downloaded. Your own game files are never changed."
 msgstr "任意已下载的模组包（.pkg）、影片压缩包（.zip）或模组文件夹。你自己的游戏文件不会被修改。"
+
+#: src/ui/launcher.cpp
+msgid "The PSN packages you own (HP0082-NPHB00633_00-...). No licence files are needed."
+msgstr "你拥有的 PSN 包（HP0082-NPHB00633_00-...）。不需要授权文件。"
 
 #: src/ui/launcher.cpp
 msgid "The PSN packages you own (UP0082-NPUB31251_00-...). No licence files are needed."
@@ -3095,12 +3099,12 @@ msgstr "无限"
 
 #: src/ui/settings_menu.cpp
 msgid "Upscaling"
-msgstr "升频"
+msgstr "升采样"
 
 #: src/ui/settings_menu.cpp
 msgctxt "in-game"
 msgid "Upscaling"
-msgstr "升频"
+msgstr "升采样"
 
 #: src/ui/settings_menu.cpp
 msgctxt "in-game"
@@ -3122,12 +3126,12 @@ msgstr "内置"
 
 #: src/ui/settings_menu.cpp
 msgid "Upscaling Quality"
-msgstr "升频质量"
+msgstr "升采样质量"
 
 #: src/ui/settings_menu.cpp
 msgctxt "in-game"
 msgid "Upscaling Quality"
-msgstr "升频质量"
+msgstr "升采样质量"
 
 #: src/ui/settings_menu.cpp
 msgctxt "in-game"
@@ -3190,21 +3194,21 @@ msgstr "超高性能"
 
 #: src/ui/settings_menu.cpp
 msgid "Upscaling Sharpness"
-msgstr "升频锐度"
+msgstr "升采样锐度"
 
 #: src/ui/settings_menu.cpp
 msgctxt "in-game"
 msgid "Upscaling Sharpness"
-msgstr "升频锐度"
+msgstr "升采样锐度"
 
 #: src/ui/settings_menu.cpp
 msgctxt "in-game"
 msgid "Sharpen the upscaled image."
-msgstr "锐化升频后的画面。"
+msgstr "锐化升采样后的画面。"
 
 #: src/ui/settings_menu.cpp
 msgid "How much an upscaled picture is sharpened."
-msgstr "升频画面的锐化程度。"
+msgstr "升采样画面的锐化程度。"
 
 #: src/ui/settings_menu.cpp
 msgctxt "in-game"
@@ -3286,7 +3290,7 @@ msgstr "DLSS 模型"
 #: src/ui/settings_menu.cpp
 msgctxt "in-game"
 msgid "Choose a DLSS upscaling model."
-msgstr "选择 DLSS 升频模型。"
+msgstr "选择 DLSS 升采样模型。"
 
 #: src/ui/settings_menu.cpp
 msgid "Transformer looks best; CNN is lighter on an RTX 20 or 30."
@@ -3411,21 +3415,21 @@ msgstr "以较小分辨率绘制场景，再放大到“分辨率”的尺寸。
 
 #: src/ui/settings_menu.cpp
 msgid "Upscale Amount"
-msgstr "升频比例"
+msgstr "升采样比例"
 
 #: src/ui/settings_menu.cpp
 msgctxt "in-game"
 msgid "Upscale Amount"
-msgstr "升频比例"
+msgstr "升采样比例"
 
 #: src/ui/settings_menu.cpp
 msgid "How much of the Resolution the scene is drawn at, with an upscaler on."
-msgstr "开启升频时，场景占“分辨率”的比例。"
+msgstr "开启升采样时，场景占“分辨率”的比例。"
 
 #: src/ui/settings_menu.cpp
 msgctxt "in-game"
 msgid "How much of the Resolution the scene is drawn at, with an upscaler on."
-msgstr "开启升频时，场景占“分辨率”的比例。"
+msgstr "开启升采样时，场景占“分辨率”的比例。"
 
 #: src/ui/settings_menu.cpp
 msgid "Sharpness"
@@ -3438,12 +3442,12 @@ msgstr "锐度"
 
 #: src/ui/settings_menu.cpp
 msgid "Sharpens an upscaled picture. 0% is off, 100% the most."
-msgstr "锐化升频后的画面。0% 关闭，100% 最强。"
+msgstr "锐化升采样后的画面。0% 关闭，100% 最强。"
 
 #: src/ui/settings_menu.cpp
 msgctxt "in-game"
 msgid "Sharpens an upscaled picture. 0% is off, 100% the most."
-msgstr "锐化升频后的画面。0% 关闭，100% 最强。"
+msgstr "锐化升采样后的画面。0% 关闭，100% 最强。"
 
 #: src/ui/settings_menu.cpp
 msgid "Dynamic Resolution"
@@ -3456,12 +3460,12 @@ msgstr "动态分辨率"
 
 #: src/ui/settings_menu.cpp
 msgid "Lowers the scene's size to hold the Frame Rate. No upscaler runs with it."
-msgstr "降低场景分辨率以维持帧率。启用时不进行升频。"
+msgstr "降低场景分辨率以维持帧率。启用时不进行升采样。"
 
 #: src/ui/settings_menu.cpp
 msgctxt "in-game"
 msgid "Lowers the scene's size to hold the Frame Rate. No upscaler runs with it."
-msgstr "降低场景分辨率以维持帧率。启用时不进行升频。"
+msgstr "降低场景分辨率以维持帧率。启用时不进行升采样。"
 
 #: src/ui/settings_menu.cpp
 msgid "Display Mode"

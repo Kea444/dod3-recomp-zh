@@ -36,6 +36,7 @@
 
 #ifdef DOD3_RL_ACHIEVEMENTS
 
+#include "lang.h"
 #include "rl_achievements.h"
 #include "trophy_host.h"   /* ps3recomp: the trophies the game earned before */
 #include "ppu_recomp.h"
@@ -126,7 +127,10 @@ void define_names()
         if (trophy_pack_find(dirs[i], "NPWR04682_00", path, sizeof path) != 0 &&
             trophy_pack_find(dirs[i], nullptr, path, sizeof path) != 0)
             continue;
-        TrophyPack* pk = trophy_pack_load(path, (int)ps3_sysutil_language());
+        int tlang = (int)ps3_sysutil_language();
+        /* official Chinese is traditional (TROP_10.SFM / TROP_11.SFM, same text) */
+        if (dod3::language().rfind("zh", 0) == 0) tlang = 10;
+        TrophyPack* pk = trophy_pack_load(path, tlang);
         if (!pk) continue;
         int k = 0;
         for (int id = 1; id < TROPHY_PACK_MAX; id++) {   /* the platinum (0) is not in the list */

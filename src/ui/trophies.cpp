@@ -98,7 +98,13 @@ struct TrophiesState {
     {
         char trp[1024];
         if (trophy_pack_find(dod3::utf8(base / "game" / "disc").c_str(), nullptr, trp, sizeof trp) != 0) return;
-        TrophyPack* pk = trophy_pack_load(trp, TROPHY_LANG_ENGLISH_US);
+        /* the Asian disc carries the pack's own Chinese (TROP_11.SFM simplified,
+         * TROP_10.SFM traditional): read that when the player's language is Chinese */
+        int lang = TROPHY_LANG_ENGLISH_US;
+        /* the pack's official Chinese is traditional (TROP_10.SFM; TROP_11.SFM has
+         * the same text byte for byte): use it whenever the player's language is Chinese */
+        if (dod3::language().rfind("zh", 0) == 0) lang = 10;
+        TrophyPack* pk = trophy_pack_load(trp, lang);
         if (!pk) return;
         fs::path dir = base / "gamedata" / "trophies";
         if (const fs::path g = dod3::env_path("PS3_GAMEDATA_ROOT"); !g.empty()) dir = g / "trophies";

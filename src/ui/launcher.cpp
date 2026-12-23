@@ -76,7 +76,8 @@
 
 /* The launcher's own updates from GitHub (install/update.h): Windows' and
  * Linux's files in the program's folder, the Mac's app bundle, Android's APK. */
-#if defined(_WIN32) || defined(__APPLE__) || (defined(__linux__) && !defined(PS3RECOMP_HOST_CONSOLE))
+/* 102 (Asia): the GitHub releases are the US build, so no update offer here */
+#if (defined(_WIN32) || defined(__APPLE__) || (defined(__linux__) && !defined(PS3RECOMP_HOST_CONSOLE))) && DOD3_EBOOT != 102
 #define DOD3_SELF_UPDATE 1
 #include "install/update.h"    /* the newest release, installed in place */
 #endif
@@ -784,6 +785,9 @@ struct Launcher : Kit {
     std::string mods_summary() const
     {
         std::vector<std::string> parts;
+#if DOD3_EBOOT != 102
+        /* the fan translations are for the US 1.01 release (their packages
+         * replace its files): the Asian 1.02 build has none of them */
         const std::vector<std::string> es = installed_parts(kSpanish, have);
         if (!es.empty()) parts.push_back(all_on(es) ? tr("Spanish translation") : tr("Spanish translation (off)"));
         const std::vector<std::string> ru = installed_parts(kRussian, have);
@@ -791,6 +795,7 @@ struct Launcher : Kit {
         const auto turkish = installed_parts(kTurkish, have);
         if (!turkish.empty())
             parts.push_back(all_on(turkish) ? tr("Turkish translation") : tr("Turkish translation (off)"));
+#endif
         if (has_mod(have, "UNDUB")) parts.push_back(tr("DLC Undub"));
         size_t other = 0;
         for (const auto& m : have.mods) other += !known_mod(m.first);
@@ -1311,9 +1316,11 @@ struct Launcher : Kit {
         ImGui::BeginChild("##mods", ImVec2(size.x, size.y - px(64)), ImGuiChildFlags_NavFlattened,
                           ImGuiWindowFlags_NoBackground);
         drag_scroll();
+#if DOD3_EBOOT != 102
         mod_card(kSpanish);
         mod_card(kRussian);
         mod_card(kTurkish);
+#endif
         mod_card(kUndub);
         for (const auto& m : have.mods)
             if (!known_mod(m.first)) other_mod_card(m.first, m.second);
@@ -1322,7 +1329,10 @@ struct Launcher : Kit {
 
     void dlc_panel(ImVec2 body, ImVec2 size)
     {
-        panel_foot(body, size, tr("The PSN packages you own (UP0082-NPUB31251_00-...). No licence files are needed."),
+        panel_foot(body, size,
+                   DOD3_EBOOT == 102
+                       ? tr("The PSN packages you own (HP0082-NPHB00633_00-...). No licence files are needed.")
+                       : tr("The PSN packages you own (UP0082-NPUB31251_00-...). No licence files are needed."),
                    Panel::Dlc);
         ImGui::SetCursorScreenPos(body);
         ImGui::BeginChild("##dlc", ImVec2(size.x, size.y - px(64)), ImGuiChildFlags_NavFlattened,
