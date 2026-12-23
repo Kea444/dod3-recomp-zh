@@ -317,7 +317,11 @@ void begin(uint32_t canvas)
  * extent moved to the view's edges, seen through the batch's own transform
  * (m[0] over the base's, and m[12]'s move: the fit's, or a menu tile's push
  * of it). y and the texture's place stay. */
+#if DOD3_EBOOT == 102
+constexpr uint32_t kTrianglesVt = 0x016C4930, kTilesVt = 0x016C4968;
+#else
 constexpr uint32_t kTrianglesVt = 0x016C70B0, kTilesVt = 0x016C70E8;
+#endif
 
 bool guest_ok(uint32_t p) { return p >= 0x10000u && p < 0xF0000000u && !(p & 3u); }
 
