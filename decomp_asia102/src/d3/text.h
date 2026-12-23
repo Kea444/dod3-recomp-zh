@@ -418,7 +418,7 @@ template <class M> __attribute__((noinline)) int32_t draw_string(ppu_context* ct
         if (blend == 2) blend = 8 + (M::r32(in.info) >> 30 & 1);
         else if (blend == 1) blend = 6 + (M::r32(in.info) >> 30 & 1);
     }
-    const uint32_t proxy = M::r32(el + 0x18), hit = (proxy ? M::r32(proxy + 0x10) : 0xFFFFFFFFu) & 0x00FFDE8F;
+    const uint32_t proxy = M::r32(el + 0x18), hit = (proxy ? M::r32(proxy + 0x10) : 0xFFFFFFFFu) & 0x00FFFFFF;
     const float kern = (float)(int32_t)M::r32(font + 0xA4) + in.space;
     const bool glow = blend == 7 || blend == 9;
     const float wider = glow ? in.wider : zero, higher = glow ? in.higher : zero;
@@ -534,7 +534,7 @@ template <class M> int32_t measure(ppu_context* ctx, uint32_t s, uint32_t canvas
     M::w32(s + 0x64, format);
     M::w64(s + 0x68, text);
     const uint32_t m = M::r32(0x0197FFA0);
-    if (str && format && M::r32(format) == 0x00250173 && !M::r16(format + 4) && m && length<M>(str) < 4000) {
+    if (str && format && M::r32(format) == 0x00250073 && !M::r16(format + 4) && m && length<M>(str) < 4000) {
         // what the original does to make "%ls" of the format, its blocks of memory too; the text needs no copy
         uint32_t in = 0, tmp, out;
         realloc_<M>(ctx, f2, in, 6);

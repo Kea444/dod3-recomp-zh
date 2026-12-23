@@ -300,7 +300,7 @@ template <class M> void d3_PawnBodiesPointCheck(ppu_context* ctx)
             bool ok = true;
             const uint32_t mine = property(body, ok);
             if (!ok) return original();
-            if (mine && M::r32(mine + 0x54) & 0x00100148u && (int32_t)M::r32(mine + 0xE0) > 0) {
+            if (mine && M::r32(mine + 0x54) & 0x00100000u && (int32_t)M::r32(mine + 0xE0) > 0) {
                 ctx->gpr[1] = c.frame;
                 ctx->gpr[3] = pawn;
                 ctx->gpr[4] = M::r8(mine + 0x49);
@@ -315,7 +315,7 @@ template <class M> void d3_PawnBodiesPointCheck(ppu_context* ctx)
                 const int32_t other = (int32_t)M::r32(res + 0x24);
                 const uint32_t theirs = property(M::r32(data + (uint32_t)other * 4), ok);
                 if (!ok) return original();
-                const uint32_t asks = stop ? 0x00200100u : 0x02000000u, bit = stop ? 0x40000000u : 0x80000000u;
+                const uint32_t asks = stop ? 0x00200000u : 0x02000000u, bit = stop ? 0x40000000u : 0x80000000u;
                 if (state<M>(pawn, theirs, other, asks, bit) == kOff) {
                     const int now = state<M>(pawn, mine, index, asks, bit);
                     if (now != kOff || !nearer) continue;

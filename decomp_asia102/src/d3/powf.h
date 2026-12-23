@@ -17,7 +17,7 @@ inline int32_t whole(float v)           // fctiwz
 
 template <class M> inline float log2(float x)
 {
-    enum : uint32_t { k = 0x019791F0 };
+    enum : uint32_t { k = 0x019791B8 };
     const uint32_t b = bits(x);
     const int32_t e = (int32_t)(b >> 23 & 0xFF) - 127;
     const float m = real(b - ((uint32_t)e << 23)) - d3_rf<M>(k);
@@ -32,7 +32,7 @@ template <class M> inline float log2(float x)
 
 template <class M> inline float exp2(float x)
 {
-    enum : uint32_t { k = 0x01979214 };
+    enum : uint32_t { k = 0x019791DC };
     const int32_t i = whole(x + real(0x3F7FFFFFu & ~(uint32_t)((int32_t)bits(x) >> 31)));
     const float f = ((float)i - x) * d3_rf<M>(k), c = d3_rf<M>(k + 12);
     const float lo = fma1(f, fma1(f, fma1(f, d3_rf<M>(k + 4), d3_rf<M>(k + 8)), -c), c);

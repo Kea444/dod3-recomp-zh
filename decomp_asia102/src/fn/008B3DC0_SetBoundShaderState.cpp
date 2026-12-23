@@ -22,7 +22,7 @@ template <class M> inline uint32_t program(uint32_t at, uint32_t n, uint32_t cod
     M::w32(at + 8, 0);
     at += 12;
     for (uint32_t blocks = n >> 5; blocks; blocks--) {
-        M::w32(at, 0x00800C40);
+        M::w32(at, 0x00800B80);
         M::move(at + 4, code, 128);
         at += 132;
         code += 128;
@@ -35,7 +35,7 @@ template <class M> inline uint32_t program(uint32_t at, uint32_t n, uint32_t cod
     M::w32(at, 0x00041FF0);
     M::w32(at + 4, inputs);
     M::w32(at + 8, 0x00041EF8);
-    M::w32(at + 12, registers <= 32 ? 0x002100FF : 0x003100FF);
+    M::w32(at + 12, registers <= 32 ? 0x0020FFFF : 0x0030FFFF);
     return at + 16;
 }
 }  // namespace
@@ -61,7 +61,7 @@ template <class M> void d3_SetBoundShaderState(ppu_context* ctx)
         if (count) {
             uint32_t list = M::r32(vs + 0x34);      // 20 bytes each: which constant, its value
             for (uint32_t i = 0; i < count; i++, list += 20) {
-                M::w32(at, 0x00142054);
+                M::w32(at, 0x00141EFC);
                 M::w32(at + 4, M::r32(list));
                 M::move(at + 8, list + 4, 16);
                 at += 24;

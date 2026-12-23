@@ -67,7 +67,7 @@ template <class M> inline bool picture(ppu_context* ctx, uint32_t module, uint32
     if (choose) {
         const uint32_t seed = M::r32(kSeed) * 0x0BB38435u + 0x3619636Bu;
         M::w32(kSeed, seed);
-        const uint32_t b = (seed & 0x008000BF) | 0x3F800000;
+        const uint32_t b = (seed & 0x007FFFFF) | 0x3F800000;
         float f;
         memcpy(&f, &b, 4);
         f = f - 1.0f;

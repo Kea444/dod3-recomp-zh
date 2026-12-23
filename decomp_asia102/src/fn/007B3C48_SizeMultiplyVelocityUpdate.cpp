@@ -21,7 +21,7 @@ enum : uint32_t {
 inline uint32_t step(uint32_t s) { return s * kMul + kAdd; }
 inline float fraction(uint32_t s)
 {
-    s = 0x3F800000u | (s & 0x008000BFu);
+    s = 0x3F800000u | (s & 0x007FFFFFu);
     float f;
     memcpy(&f, &s, 4);
     return f - 1.0f;

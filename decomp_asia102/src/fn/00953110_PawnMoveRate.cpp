@@ -3,7 +3,7 @@
 // pending speed (0x1268) above 0 is taken into 0x5A4 (and cleared) unless the form entry (009363F4 (pawn, form's
 // 0x11C)) 0x14 is above slot 0x5BC; the kind's handler from the table at 0160FA04 ({ function, this adjust }, an odd
 // function a virtual slot + 1); unless 0x100 of the form's 0x140, 0x5A4 moves toward slot 0x83C (scaled by 0x13B4 when
-// above it); capped at 0x2AA0 (fsel) when that is above 0; times a factor (1, or with 0x00100148 of 0x140 in mode 2 of
+// above it); capped at 0x2AA0 (fsel) when that is above 0; times a factor (1, or with 0x00100000 of 0x140 in mode 2 of
 // byte 0x840 the 0095003C entry's 0x10 + (0x14 - 0x10) * 0x13D0); 00952F80 with 0x00040000; 0x1224 = the result.
 // Steps as the lifted code's.
 // D3ALSO 009363F4 0095003C 00952F80

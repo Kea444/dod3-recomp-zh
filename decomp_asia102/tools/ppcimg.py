@@ -170,7 +170,7 @@ def scan(img, lo, hi, toc, watch=()):
             if ra in regs and ra:
                 ea = (regs[ra] + si) & 0xFFFFFFFF
                 if 0x10000 <= ea < BSS_HI:
-                    if 0x01979040 <= ea < 0x0197FC64:     # the TOC / GOT: a constant
+                    if 0x01979040 <= ea < 0x0197FC2C:     # the TOC / GOT: a constant
                         v = img.u32(ea)
                         if v and 0x10000 <= v < BSS_HI:
                             yield pc, "const", v

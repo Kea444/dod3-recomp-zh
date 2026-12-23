@@ -15,18 +15,18 @@ template <class M> bool no_mark(ppu_context* ctx, uint32_t p)
 {
     if (const uint32_t cfg = M::r32(p + 0x5EC)) {
         const uint32_t f = M::r32(cfg + 0x14C);
-        if (f & 0x00400100) return false;
-        if ((f & 0x00200100) && cfg != M::r32(p + 0x5F0)) return false;
+        if (f & 0x00400000) return false;
+        if ((f & 0x00200000) && cfg != M::r32(p + 0x5F0)) return false;
     }
     const uint32_t counter = M::r32(p + 0x5D4), vt = M::r32(p);
-    if (slot<M>(counter, 0x12C) != 0x01963BE0 || M::r32(vt + 0x888) != 0x019608C8 || M::r32(vt + 0x57C) != 0x019602B0) return false;
+    if (slot<M>(counter, 0x12C) != 0x01963BC0 || M::r32(vt + 0x888) != 0x019608B0 || M::r32(vt + 0x57C) != 0x01960298) return false;
     if (!(d3_rf<M>(M::r32(counter + 0x3C) + 33 * 4) <= d3_rf<M>(0x00193250))) return false;
     if (M::r32(p + 0x520) & 0x10000) return false;
     const uint32_t table = M::r32(M::r32(M::r32(p + 0x460) + 0x3A8) + 0xF8), w = table + weight_class<M>(ctx, p) * 104;
     if (w && M::r8(w + 0x66)) return false;
     const uint32_t boss = M::r32(0x019A7298);               // ASqex03GamePawnNpc_Bs09_0_Galgaliel's class
     if (!boss || is_a<M>(p, boss)) return false;
-    return M::r8(p + 0x453) != 143 || M::r32(vt + 0x748) == 0x01960648;
+    return M::r8(p + 0x453) != 143 || M::r32(vt + 0x748) == 0x01960630;
 }
 }  // namespace
 

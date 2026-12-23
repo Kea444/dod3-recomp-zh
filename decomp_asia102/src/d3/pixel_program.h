@@ -5,7 +5,7 @@
 //   1  a SPURS job ("ShaderPatching", binary 01784C80). The command buffer gets a jump to itself, which holds the RSX
 //      until the job has written the program and put 0 (a no-op) over the jump. In this port the job runs on the render
 //      thread itself, inside cellSpursRunJobChain.
-//   0  the same work on the PPU, at once (0140D8C8 on): no job, no jump to itself.
+//   0  the same work on the PPU, at once (0140FA38 on): no job, no jump to itself.
 // Here it is always the second way. Both put the same bytes in the same place of the ring (a test program
 // compared the job, the game's PPU code and this), and what only serves the job is left alone: the
 // job list and its counters (01A2AA00, 01A4BA80 to 01A4BB08) and the ring of constants (01A4BD80, 01A53D90). Nothing

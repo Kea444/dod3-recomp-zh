@@ -60,7 +60,7 @@ template <class M> void d3_SkipFunctionCall(ppu_context* ctx)
     ctx->gpr[3] = func;
     D3_CALL(M, ctx, 000D2D1C);
     if (const uint32_t ret = (uint32_t)ctx->gpr[3]) {
-        if (M::r64(ret + pFlags) & 0x00400100) {
+        if (M::r64(ret + pFlags) & 0x00400000) {
             ctx->gpr[1] = sp;
             ctx->gpr[3] = ret;
             ctx->gpr[4] = result;

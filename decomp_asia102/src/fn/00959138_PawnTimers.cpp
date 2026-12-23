@@ -12,7 +12,7 @@ using namespace d3pawn;
 template <class M> double scaled(ppu_context* ctx, uint32_t p, double v)
 {
     const uint32_t d = slot<M>(p, 0xC98);
-    if (d == 0x019610E8) return (float)(v * (double)d3_rf<M>(p + 0x51C));
+    if (d == 0x019610D0) return (float)(v * (double)d3_rf<M>(p + 0x51C));
     ctx->gpr[3] = p;
     ctx->fpr[1] = v;
     vcall<M>(ctx, d);
@@ -31,7 +31,7 @@ template <class M, class Q> void maybe(ppu_context* ctx, uint32_t p, uint32_t s,
 template <class M> void effects(ppu_context* ctx, uint32_t p, uint32_t on)
 {
     const uint32_t d = slot<M>(p, 0xC4C);
-    if (d == 0x01961050) {
+    if (d == 0x01961038) {
         switch_effects<M>(ctx, p, on, 1);
         return;
     }
@@ -57,21 +57,21 @@ template <class M> void d3_PawnTimers(ppu_context* ctx)
         return;
     }
     effects<M>(ctx, p, 1);
-    maybe<M>(ctx, p, 0x9E8, 0x01960B88, [&] { return !(M::r32(p + 0x15E0) & 0x80000000); });        // 0096C778
+    maybe<M>(ctx, p, 0x9E8, 0x01960B70, [&] { return !(M::r32(p + 0x15E0) & 0x80000000); });        // 0096C778
     {
         const uint32_t d = slot<M>(p, 0x8C8);
-        if (d == 0x01960948) gauges_tick<M>(ctx, p);                                                  // 00959B60
+        if (d == 0x01960930) gauges_tick<M>(ctx, p);                                                  // 00959B60
         else {
             ctx->gpr[3] = p;
             vcall<M>(ctx, d);
         }
     }
-    maybe<M>(ctx, p, 0x8B4, 0x01960920, [&] { return !(M::r32(p + 0x1130) & 0x80000000); });        // 00959670
+    maybe<M>(ctx, p, 0x8B4, 0x01960908, [&] { return !(M::r32(p + 0x1130) & 0x80000000); });        // 00959670
     d3ctr::tick_virtual<M>(ctx, M::r32(p + 0x5D4), dt);
     d3ctr::tick_virtual<M>(ctx, M::r32(p + 0x5D8), dt - frame >= 0.0 ? dt : frame);
     const uint32_t c = M::r32(p + 0x5D4), d = slot<M>(c, 0x12C);
     double left;
-    if (d == 0x01963BE0) left = d3_rf<M>(M::r32(c + 0x3C));                                           // 00A61D54
+    if (d == 0x01963BC0) left = d3_rf<M>(M::r32(c + 0x3C));                                           // 00A61D54
     else {
         ctx->gpr[3] = c;
         ctx->gpr[4] = 0;
@@ -88,15 +88,15 @@ template <class M> void d3_PawnTimers(ppu_context* ctx)
         d3_wf<M>(p + 0x10EC, v);
         if (!(v > frame)) M::w32(p + 0x10EC, 0x3F800000);
     }
-    maybe<M>(ctx, p, 0x9E4, 0x01960B80, [&] {                                                         // 0096C3B0
+    maybe<M>(ctx, p, 0x9E4, 0x01960B68, [&] {                                                         // 0096C3B0
         const uint32_t t = M::r32(p + 0x5D4);
-        if (slot<M>(t, 0x128) != 0x01963BD8) return false;
+        if (slot<M>(t, 0x128) != 0x01963BB8) return false;
         if (!(d3_rf<M>(M::r32(t + 0x3C) + 28 * 4) < d3_rf<M>(kZeroF))) return true;
         const uint32_t ctl = M::r32(p + 0x460);
-        return slot<M>(ctl, 0x3BC) == 0x0195FC00 && (int32_t)M::r32(ctl + 0x4D8) <= 0;                // 00920B74
+        return slot<M>(ctl, 0x3BC) == 0x0195FBF0 && (int32_t)M::r32(ctl + 0x4D8) <= 0;                // 00920B74
     });
-    maybe<M>(ctx, p, 0xDAC, 0x01961310, [&] { return !M::r8(p + 0x2BC8) && !M::r32(p + 0x2C40); });  // 00998AE8
-    maybe<M>(ctx, p, 0xDB0, 0x01961318, [&] {                                                         // 00999710
+    maybe<M>(ctx, p, 0xDAC, 0x019612F8, [&] { return !M::r8(p + 0x2BC8) && !M::r32(p + 0x2C40); });  // 00998AE8
+    maybe<M>(ctx, p, 0xDB0, 0x01961300, [&] {                                                         // 00999710
         const uint32_t extra = M::r32(p + 0x2CB8);
         return !extra || !(M::r32(extra + 0x78) & 0x20000) || !M::r32(M::r32(p + 0x460) + 0x414);
     });

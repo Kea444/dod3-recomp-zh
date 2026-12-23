@@ -8,7 +8,7 @@
 
 template <class M> inline uint32_t world_info(uint32_t world) { return M::r32(M::r32(M::r32(world + 0x50) + 0x3C)); }
 
-// 00645348 (world): whether play has begun, the world info's flag 0x008000C0 of 0x330; 0 without a persistent level
+// 00645348 (world): whether play has begun, the world info's flag 0x00800000 of 0x330; 0 without a persistent level
 // holding actors (0x50 -> 0x40) or without a world info.
 template <class M> inline uint32_t world_begun_play(uint32_t world)
 {

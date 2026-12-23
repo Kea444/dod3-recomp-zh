@@ -21,14 +21,14 @@ template <class M> inline bool timer(uint32_t p, uint32_t i) { return !(d3_rf<M>
 template <class M> bool first_part_quiet(uint32_t p, bool* clear)
 {
     const uint32_t vt = M::r32(p);
-    if (M::r32(vt + 0xC44) != 0x01961040 || M::r32(vt + 0xB50) != 0x01960E58) return false;
+    if (M::r32(vt + 0xC44) != 0x01961028 || M::r32(vt + 0xB50) != 0x01960E40) return false;
     if (!(d3_rf<M>(p + 0x1058) < d3_rf<M>(0x0098B948)) && M::r8(p + 0x102D) != 1) return false;      // asks the manager too
     if (there<M>(p, 23) || there<M>(p, 22) || there<M>(p, 21)) return false;
-    if (M::r32(vt + 0xB8C) != 0x01960ED0) return false;
-    if (M::r32(M::r32(M::r32(p + 0x5D0)) + 0x128) != 0x01963BD8) return false;
+    if (M::r32(vt + 0xB8C) != 0x01960EB8) return false;
+    if (M::r32(M::r32(M::r32(p + 0x5D0)) + 0x128) != 0x01963BB8) return false;
     bool want = timer<M>(p, 8);
     if (!want) {
-        if (M::r32(vt + 0xBB4) != 0x01960F20) return false;
+        if (M::r32(vt + 0xBB4) != 0x01960F08) return false;
         want = timer<M>(p, 9) && M::r8(p + 0x1032) != 2;
     }
     if (there<M>(p, 27) != want) return false;
@@ -37,7 +37,7 @@ template <class M> bool first_part_quiet(uint32_t p, bool* clear)
     if (cfg && (M::r32(cfg + 0x14C) & 0x40000)) {
         const uint32_t f = M::r32(cfg + 0x148);
         bool over = false;
-        if (!(f & 0x00100148) && !(d3_rf<M>(p + 0x494) < d3_rf<M>(cfg + 0x1BC))) over = true;
+        if (!(f & 0x00100000) && !(d3_rf<M>(p + 0x494) < d3_rf<M>(cfg + 0x1BC))) over = true;
         if (!(f & 0x80000) && !(d3_rf<M>(p + 0x498) < d3_rf<M>(cfg + 0x1BC))) over = true;
         if (!(f & 0x40000) && !(d3_rf<M>(p + 0x49C) < d3_rf<M>(cfg + 0x1BC))) over = true;
         if (!(f & 0x20000) && d3_rf<M>(p + 0x4A0) >= d3_rf<M>(cfg + 0x1BC)) over = true;
@@ -53,7 +53,7 @@ template <class M> bool loops_quiet(uint32_t p)
         const uint32_t e = p + 0x2288 + i * 20;
         if (!(M::r32(e) >> 31)) continue;
         const uint32_t c = M::r32(e + 4);
-        if (c && !(M::r32(c + 0x224) & 0x00FFDE90)) return false;
+        if (c && !(M::r32(c + 0x224) & 0x01000000)) return false;
     }
     if (M::r32(p + 0xAC) & 0x20000000) return true;
     const uint32_t mesh = M::r32(p + 0x384);
@@ -103,16 +103,16 @@ template <class M> void d3_PawnEffects(ppu_context* ctx)
         }
     }
     if (player_mode(M::r8(p + 0x5E0))) virt<M>(ctx, p, 0xC7C);
-    else if (slot<M>(p, 0xDE0) == 0x01961378) shadow_value<M>(ctx, p);
+    else if (slot<M>(p, 0xDE0) == 0x01961360) shadow_value<M>(ctx, p);
     else virt<M>(ctx, p, 0xDE0);
     virt<M>(ctx, p, 0xC70);
-    if (!(slot<M>(p, 0xC5C) == 0x01961070 && loops_quiet<M>(p))) virt<M>(ctx, p, 0xC5C);
+    if (!(slot<M>(p, 0xC5C) == 0x01961058 && loops_quiet<M>(p))) virt<M>(ctx, p, 0xC5C);
     virt<M>(ctx, p, 0xC64);
     const uint32_t fx = M::r32(p + 0x2CC0), k = M::r32(p + 0x112C);
     if ((int32_t)M::r32(fx + 0x70) > (int32_t)k && (M::r32(M::r32(fx + 0x6C) + k * 48) & 0x80000000)) virt<M>(ctx, p, 0xC6C);
     const uint32_t b50 = slot<M>(p, 0xB50);
     bool second;
-    if (b50 == 0x01960E58) second = M::r8(p + 0x102D) == 1;
+    if (b50 == 0x01960E40) second = M::r8(p + 0x102D) == 1;
     else {
         ctx->gpr[3] = p;
         ctx->gpr[4] = 1;
@@ -121,7 +121,7 @@ template <class M> void d3_PawnEffects(ppu_context* ctx)
     }
     if (second) virt<M>(ctx, p, 0x9D0);
     const uint32_t last = slot<M>(p, 0xC1C);
-    if (last != 0x01960FF0) {                               // 00018EF0: nothing
+    if (last != 0x01960FD8) {                               // 00018EF0: nothing
         ctx->gpr[3] = p;
         vcall<M>(ctx, last);
     }

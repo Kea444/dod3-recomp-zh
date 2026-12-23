@@ -39,7 +39,7 @@ template <class M> void d3_SoundSourceSync(ppu_context* ctx)
     const uint32_t w2 = M::r32(s + 8);
     for (uint32_t k = 0; k < 12; k += 4) {
         uint32_t f = M::r32(w2 + 0x74 + k);
-        if ((f & 0x7F800000u) == 0x7F800000u && (f & 0x008000BFu)) f |= 0x00400100u;   // through the FPU
+        if ((f & 0x7F800000u) == 0x7F800000u && (f & 0x007FFFFFu)) f |= 0x00400000u;   // through the FPU
         M::w32(fr + 0x70 + k, f);
     }
     M::w32(fr + 0x7C, 0x3F800000u);

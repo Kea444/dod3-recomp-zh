@@ -55,7 +55,7 @@ template <class M> inline uint32_t vp_block(uint32_t cur, uint32_t base, uint32_
 {
     uint32_t rest = n & 31, blocks = n >> 5;
     for (; blocks; blocks--) {
-        M::w32(cur, 0x00841FBC);
+        M::w32(cur, 0x00841EFC);
         M::w32(cur + 4, base);
         M::move(cur + 8, data, 128);
         cur += 136;

@@ -1,6 +1,6 @@
 // D3FN 009DE24C SyncSettingsFlag10 ret=r3 depth=2
 // (slot 0x3E8 of vtable 01739828) (object): with its 0x730 -> 0x410 set and a settings object (005E55A8 of 0199B880's
-// word, 0; asked twice as the original asks), bit 0x10 of the settings' 0x330 = not bit 0x00400100 of that 0x410's 0x5C8.
+// word, 0; asked twice as the original asks), bit 0x10 of the settings' 0x330 = not bit 0x00400000 of that 0x410's 0x5C8.
 #include "cpu/decomp.h"
 #include "d3/world_info.h"
 

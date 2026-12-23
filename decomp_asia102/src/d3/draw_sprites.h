@@ -169,7 +169,7 @@ template <class M> inline uint32_t draw_sprites(ppu_context* ctx, uint32_t e, ui
     M::w8(f + 0x17C, 0xFF);
     M::w32(batch + 0xC0, 1);
     M::w32(batch + 0xC4, 1);
-    uint32_t flags = (M::r32(f + 0x158) & 0x001C10FF) | 0x10020000 | 0x80000000;
+    uint32_t flags = (M::r32(f + 0x158) & 0x001C0FFF) | 0x10020000 | 0x80000000;
     M::w32(batch + 0x80, 0);
     M::w32(batch + 0x8C, 0);
     M::w32(batch + 0x98, 0);
@@ -178,16 +178,16 @@ template <class M> inline uint32_t draw_sprites(ppu_context* ctx, uint32_t e, ui
     if (const uint32_t given = M::r32(src + 0x28)) {
         M::w32(f + 0x164, given);
         M::w32(batch + 0x9C, M::r32(src + 0x2C));
-        flags = (flags & ~0x00DFDE88u) | 5u << 21;
+        flags = (flags & ~0x00E00000u) | 5u << 21;
         M::w16(batch + 0xA0, 2);
         M::w32(batch + 0x88, (uint32_t)d3p_fctiwz((float)(double)(int32_t)(n << 1)));
     } else {
         M::w32(f + 0x164, e);
         M::w32(batch + 0x9C, order);
-        flags = (flags & ~0x00DFDE88u) | (kind<M>(ctx, e) & 7) << 21;
+        flags = (flags & ~0x00E00000u) | (kind<M>(ctx, e) & 7) << 21;
         M::w16(batch + 0xA0, 0);
         M::w32(batch + 0x88, n);
-        if (bit(M::r32(vf + 0x1F8), 30)) flags = (flags & ~0x00DFDE88u) | 4u << 21;
+        if (bit(M::r32(vf + 0x1F8), 30)) flags = (flags & ~0x00E00000u) | 4u << 21;
     }
     M::w32(f + 0x158, flags);
     M::w16(f + 0x168, (uint16_t)vertex_size<M>(ctx, e));

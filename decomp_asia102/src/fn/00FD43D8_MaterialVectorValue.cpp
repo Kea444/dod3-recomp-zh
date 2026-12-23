@@ -31,7 +31,7 @@ template <class M> void d3_MaterialVectorValue(ppu_context* ctx)
         uint32_t last = 0;
         for (uint32_t k = 0; k < 16; k += 4) {
             uint32_t f = last = M::r32(g + 0x5DC + k);
-            if ((f & 0x7F800000u) == 0x7F800000u && (f & 0x008000BFu)) f |= 0x00400100u;
+            if ((f & 0x7F800000u) == 0x7F800000u && (f & 0x007FFFFFu)) f |= 0x00400000u;
             M::w32(out + k, f);
         }
         ctx->gpr[3] = 1;

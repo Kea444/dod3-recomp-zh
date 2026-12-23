@@ -301,12 +301,12 @@ template <class M> inline void actor_tick(ppu_context* ctx, uint64_t sp, uint32_
     }
     if (M::r32(a + 0xAC) & 0x08000000u) return;
     const uint32_t special = slot_code<M>(a, 0x1DC);
-    if (special != kFnTickSpecial || ((M::r32(a + 0xB4) & 0x00100148u) && M::r32(a + 0x188))) {
+    if (special != kFnTickSpecial || ((M::r32(a + 0xB4) & 0x00100000u) && M::r32(a + 0x188))) {
         ctx->gpr[3] = a;
         ctx->fpr[1] = dt;
         vcall<M>(ctx, fr, special);
     }
-    if (__builtin_expect(!(M::r32(a + 0xB4) & 0x00FFDE90u), 1)) return;
+    if (__builtin_expect(!(M::r32(a + 0xB4) & 0x01000000u), 1)) return;
     process_event<M>(ctx, fr, a, 0x01A1688C, 0);
     ctx->gpr[6] = M::r32(a + 0xAC) >> 20 & 1u;
     ctx->gpr[1] = fr;
@@ -324,7 +324,7 @@ template <class M> inline void actor_tick(ppu_context* ctx, uint64_t sp, uint32_
     ctx->gpr[6] = M::r64(k);
     ctx->gpr[7] = M::r64(k + 8);
     vcall<M>(ctx, fr, slot_code<M>(a, 0x200));
-    M::w32(a + 0xB4, M::r32(a + 0xB4) & ~0x00FFDE90u);
+    M::w32(a + 0xB4, M::r32(a + 0xB4) & ~0x01000000u);
 }
 
 // A call of slot 0x194 (Tick), AActor's and APawn's directly. The result's low 32 bits.
@@ -338,7 +338,7 @@ template <class M> inline uint32_t call_tick(ppu_context* ctx, uint64_t r1, uint
             const uint32_t base = M::r32(a + 0x9C);
             if (base && (M::r32(a + 0x200) & 0x10u)) {
                 const uint32_t f = M::r32(base + 0xAC);
-                if ((f >> 26 & 1u) != M::r32(M::r32(kWorld) + 0x14C) && (f & 0xC0000000u) != 0xC0000000u && !(f & 0x00FFDE90u) &&
+                if ((f >> 26 & 1u) != M::r32(M::r32(kWorld) + 0x14C) && (f & 0xC0000000u) != 0xC0000000u && !(f & 0x01000000u) &&
                     M::r8(a + 0x95) == M::r8(base + 0x95)) {
                     ctx->gpr[3] = base;
                     ctx->gpr[5] = type_reg;

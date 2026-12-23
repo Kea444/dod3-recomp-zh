@@ -26,7 +26,7 @@ template <class M> void d3_StartVectorBlend(ppu_context* ctx)
     d3_wf<M>(s + 0xAF8, (float)vz);
     const double hz = adds(cz, vz);
     const double yy = muls(cy, f(v + 4));
-    const double k = f(0x0197F0FC), c = f(0x0197F120), d = f(0x0197F0F8), len = f(s + 4);
+    const double k = f(0x0197F0C4), c = f(0x0197F0E8), d = f(0x0197F0C0), len = f(s + 4);
     const double lk = muls(len, k);
     const double start = f(s + 0xABC);
     d3_wf<M>(s + 0xB08, (float)start);

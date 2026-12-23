@@ -43,7 +43,7 @@ if "asm" in words:
     img = Image()
     opd, rev = opd_table(img)
     note = {}
-    for pc, k, v in scan(img, f, end, 0x01981078):
+    for pc, k, v in scan(img, f, end, 0x01981040):
         if k in ("const", "load", "store"):
             s = img.cstr(v) if k == "const" else None
             note[pc] = "%s %08X%s%s" % ("" if k == "const" else k, v, " %r" % s[:50] if s else "",

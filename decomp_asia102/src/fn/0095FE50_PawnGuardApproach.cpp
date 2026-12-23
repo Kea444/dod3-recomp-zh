@@ -1,5 +1,5 @@
 // D3FN 0095FE50 PawnGuardApproach ret=none unused=f1,r3 depth=2
-// (pawn, out) (1 caller): out's 0x94 takes the pawn's attack entry's (as 0095D3B8) 0x38; with flag 0x00400100 of 0x844
+// (pawn, out) (1 caller): out's 0x94 takes the pawn's attack entry's (as 0095D3B8) 0x38; with flag 0x00400000 of 0x844
 // the pawn's slot 0xCA4 (pawn, -, entry, f1 = the entry's 0xC8) gives a rate, and 0x8A4 (and out's 0x94) move to 0x8A4
 // + (out's 0x94 - 0x8A4) / rate. Steps as the lifted code computes them.
 #include "cpu/decomp.h"

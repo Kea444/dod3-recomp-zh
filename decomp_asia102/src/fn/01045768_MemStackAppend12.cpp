@@ -26,7 +26,7 @@ template <class M> void d3_MemStackAppend12(ppu_context* ctx)
         M::w32(to, M::r32(from));
         M::w32(to + 4, M::r32(from + 4));
         uint32_t f = M::r32(from + 8);
-        if ((f & 0x7F800000u) == 0x7F800000u && (f & 0x008000BFu)) f |= 0x00400100u;
+        if ((f & 0x7F800000u) == 0x7F800000u && (f & 0x007FFFFFu)) f |= 0x00400000u;
         M::w32(to + 8, f);
     }
     M::w32(d + 4, M::r32(d + 4) + k);

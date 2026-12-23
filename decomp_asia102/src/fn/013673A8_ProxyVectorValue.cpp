@@ -17,7 +17,7 @@ template <class M> void d3_ProxyVectorValue(ppu_context* ctx)
         for (uint32_t j = 0; j < 16; j += 4) {
             uint32_t f = M::r32(from + j);
             memcpy(&last, &f, 4);
-            if ((f & 0x7F800000u) == 0x7F800000u && (f & 0x008000BFu)) f |= 0x00400100u;
+            if ((f & 0x7F800000u) == 0x7F800000u && (f & 0x007FFFFFu)) f |= 0x00400000u;
             M::w32(out + j, f);
         }
         ctx->fpr[1] = (double)last;

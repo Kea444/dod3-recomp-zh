@@ -86,7 +86,7 @@ template <class M> void d3_WantedByDistance(ppu_context* ctx)
         for (uint32_t k = 0; k < count; k++) {
             const uint32_t inst = insts + k * 12, tex = M::r32(inst);
             const int32_t at = tex ? (int32_t)M::r32(tex + 0x180) : -1;      // (the original reads through a null pointer first)
-            valid = at >= 0 && at < n && M::r32(tex + 0x138) >> 31 && !(M::r32(tex + 0x3C) & 0x008000C0u) &&
+            valid = at >= 0 && at < n && M::r32(tex + 0x138) >> 31 && !(M::r32(tex + 0x3C) & 0x00800000u) &&
                     (int32_t)M::r32(tex + 0xCC) > (int32_t)M::r32(0x01991248);
             if (!valid) break;
             if (!ready) {
@@ -100,7 +100,7 @@ template <class M> void d3_WantedByDistance(ppu_context* ctx)
                 if (nviews) views = M::r32(self + kViews);
             }
             const uint32_t e = list + (uint32_t)at * kElement, state = M::r32(e + 0x98);
-            valid = !(state & 0x00400100u);
+            valid = !(state & 0x00400000u);
             if (!valid) break;
             M::w32(e + 0x98, state | 0x04000000u);
             const int32_t group = (int32_t)M::r32(e + 0x60);

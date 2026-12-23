@@ -27,7 +27,7 @@ template <class M> void d3_box_shape_bounds(ppu_context* ctx)
         const float bx = d3_rf<M>(t), by = d3_rf<M>(t + 4), bz = d3_rf<M>(t + 8), bw = d3_rf<M>(t + 12);       // f4 f3 f5 f13
         const float lx = d3_rf<M>(l), ly = d3_rf<M>(l + 4), lz = d3_rf<M>(l + 8), lw = d3_rf<M>(l + 12);       // f10 f11 f0 f12
         const float px = d3_rf<M>(d), py = d3_rf<M>(d + 4), pz = d3_rf<M>(d + 8);                              // f28 f25 f29
-        const float minus2 = d3_rf<M>(0x0197C788), one = d3_rf<M>(0x0197C78C), half = d3_rf<M>(0x0197C784);
+        const float minus2 = d3_rf<M>(0x0197C750), one = d3_rf<M>(0x0197C754), half = d3_rf<M>(0x0197C74C);
         // the turns one after the other
         const float w = nms1(lz, bz, nms1(by, ly, fma1(bw, lw, -(lx * bx))));
         const float x = nms1(ly, bz, fma1(by, lz, fma1(bw, lx, lw * bx)));

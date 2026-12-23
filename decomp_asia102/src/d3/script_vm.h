@@ -63,7 +63,7 @@ enum : uint32_t {
     // UProperty
     pDim = 0x40, pElementSize = 0x44, pFlags = 0x4C /* the low word */, pOffset = 0x54, pNextLink = 0x5C, pMask = 0x64, pStruct = 0x64,
     // property flags
-    CPF_Const = 2, CPF_Optional = 0x10, CPF_Net = 0x20, CPF_Parm = 0x80, CPF_Out = 0x100, CPF_Return = 0x400, CPF_NeedCtor = 0x00400100,
+    CPF_Const = 2, CPF_Optional = 0x10, CPF_Net = 0x20, CPF_Parm = 0x80, CPF_Out = 0x100, CPF_Return = 0x400, CPF_NeedCtor = 0x00400000,
     // vtable slots
     vIsPendingKill = 0x30, vNotify = 0xC4, vRemote = 0x10C, vCopyOne = 0x158, vCopy = 0x15C, vHasValue = 0x160, vDestroy = 0x168,
     // vtables of properties
@@ -99,7 +99,7 @@ struct ToWord {                    // the first four bytes, in a register; the b
     uint32_t v, ea;
     bool wanted() const { return true; }
     template <class M> void w32(uint32_t x) { v = x; }
-    template <class M> void w8(uint8_t x) { v = (v & 0x00FFDE8Fu) | (uint32_t)x << 24; }
+    template <class M> void w8(uint8_t x) { v = (v & 0x00FFFFFFu) | (uint32_t)x << 24; }
     template <class M> void stvewx(uint32_t x) { v = x; }
     template <class M> void spill() { M::w32(ea, v); }
     template <class M> void reload() { v = M::r32(ea); }
@@ -318,7 +318,7 @@ template <class M> __attribute__((noinline)) void struct_defaults(ppu_context* c
         call_code<M>(ctx, sp, slot_code<M>(prop, vCopyOne));
     }
 }
-template <class M> inline bool is_struct_property(uint32_t prop) { return M::r32(M::r32(prop + oClass) + cCastFlags) & 0x00100148; }
+template <class M> inline bool is_struct_property(uint32_t prop) { return M::r32(M::r32(prop + oClass) + cCastFlags) & 0x00100000; }
 
 template <class M> inline void struct_defaults_list(ppu_context* ctx, uint32_t sp, uint32_t prop, uint32_t locals)
 {
@@ -849,7 +849,7 @@ template <class M> void process_event(ppu_context* ctx, uint32_t sp, uint32_t ob
     M::w32(nf + fOutParms, 0);
     M::move(locals, parms, parm_size);
     M::fill(locals + parm_size, 0, size - parm_size);
-    if (M::r32(func + uFlags) & 0x00404100) {
+    if (M::r32(func + uFlags) & 0x00404000) {
         uint32_t last = nf + fOutParms;
         for (uint32_t prop = M::r32(func + sChildren); prop; prop = M::r32(prop + sNext)) {
             const uint32_t fl = M::r32(prop + pFlags);
@@ -1331,7 +1331,7 @@ inline uint32_t as_bits(float f) { uint32_t v; memcpy(&v, &f, 4); return v; }
 inline uint32_t nan_rule(float a, float b, float r)
 {
     if (__builtin_expect(r == r, 1)) return as_bits(r);
-    return a != a ? as_bits(a) | 0x00400100u : b != b ? as_bits(b) | 0x00400100u : 0x7FC00000u;
+    return a != a ? as_bits(a) | 0x00400000u : b != b ? as_bits(b) | 0x00400000u : 0x7FC00000u;
 }
 template <class M, class S, class F> inline uint32_t op_binary_f(ppu_context* ctx, uint32_t sp, uint32_t fr, uint32_t code, S& out, F f)
 {
@@ -1660,7 +1660,7 @@ template <class M, class S> inline uint32_t op_cast(ppu_context* ctx, uint32_t s
         return code;
     }
     }
-    if (!S::word && M::r64(entry) == 0x0192D730ull << 32 && out.wanted() && M::r32(0x0159B254) == 0x00250169 && !M::r16(0x0159B258)) {
+    if (!S::word && M::r64(entry) == 0x0192D730ull << 32 && out.wanted() && M::r32(0x0159B254) == 0x00250069 && !M::r16(0x0159B258)) {
         const uint32_t f = sp - 0x70 - 0xA0;
         M::w32(f + 0x70, 0);
         ToWord v{ 0, f + 0x70 };
@@ -1942,7 +1942,7 @@ template <class M, class S> uint32_t step(ppu_context* ctx, uint32_t sp, uint32_
     OP(0xA9, 0x0192DBA0) {
         ToWord v{ 0, sp - 0x90 + 0x70 };
         code = step<M>(ctx, sp - 0x90, M::r32(fr + fObject), fr, code, v);
-        out.template w32<M>((v.v ^ 0x80000000u) | ((v.v & 0x7FFFFFFFu) > 0x7F800000u ? 0x00400100u : 0));
+        out.template w32<M>((v.v ^ 0x80000000u) | ((v.v & 0x7FFFFFFFu) > 0x7F800000u ? 0x00400000u : 0));
         return code + 1;
     }
     OP(0xB6, 0x0192DC10) return op_assign<M>(ctx, sp, fr, code, out, [](uint32_t a, uint32_t b) { return nan_rule(as_float(a), as_float(b), as_float(a) * as_float(b)); });

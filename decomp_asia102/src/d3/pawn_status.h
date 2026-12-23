@@ -14,7 +14,7 @@ template <class M> inline uint32_t status_entry(ppu_context* ctx, uint32_t p)
     const uint64_t sp = ctx->gpr[1];
     uint32_t own;
     const uint32_t d78 = slot<M>(p, 0xD78);
-    if (d78 == 0x019612A8) {                                // 00997520
+    if (d78 == 0x01961290) {                                // 00997520
         if (M::r32(p + 0x520) & 0x100) own = 0;
         else if (!(own = M::r32(p + 0x748)) && (own = M::r32(p + 0x5E8))) own = M::r32(own + 0xEC);
     } else {
@@ -29,7 +29,7 @@ template <class M> inline uint32_t status_entry(ppu_context* ctx, uint32_t p)
         if (player_mode(mode) || (mode - 7u < 3u && M::r8(p + 0x5E1) == 1)) {
             const uint32_t d890 = slot<M>(p, 0x890);
             uint32_t i;
-            if (d890 == 0x019608D8) i = M::r32(p + 0x2A30);  // 00958FD4
+            if (d890 == 0x019608C0) i = M::r32(p + 0x2A30);  // 00958FD4
             else {
                 ctx->gpr[1] = sp - 0x80;
                 ctx->gpr[3] = p;
@@ -81,7 +81,7 @@ template <class M> inline void switch_effects(ppu_context* ctx, uint32_t p, uint
 template <class M> inline bool running(ppu_context* ctx, uint32_t counter, uint32_t i)
 {
     const uint32_t d = slot<M>(counter, 0x128);
-    if (d == 0x01963BD8) return !(d3_rf<M>(M::r32(counter + 0x3C) + i * 4) < d3_rf<M>(kZeroF));      // 00A61D20
+    if (d == 0x01963BB8) return !(d3_rf<M>(M::r32(counter + 0x3C) + i * 4) < d3_rf<M>(kZeroF));      // 00A61D20
     ctx->gpr[3] = counter;
     ctx->gpr[4] = i;
     vcall<M>(ctx, d);
@@ -92,7 +92,7 @@ template <class M> inline bool running(ppu_context* ctx, uint32_t counter, uint3
 template <class M> inline void set_timer(ppu_context* ctx, uint32_t counter, uint32_t i, double v)
 {
     const uint32_t d = slot<M>(counter, 0x130);
-    if (d == 0x01963BE8) {                                  // 00A61D6C
+    if (d == 0x01963BC8) {                                  // 00A61D6C
         d3_wf<M>(M::r32(counter + 0x3C) + i * 4, (float)v);
         return;
     }
@@ -122,7 +122,7 @@ template <class M> inline void change_gauge(ppu_context* ctx, uint32_t p, uint32
 template <class M> inline int32_t gauge1(ppu_context* ctx, uint32_t p)
 {
     const uint32_t d = slot<M>(p, 0x8D4);
-    if (d == 0x01960960) return (int32_t)M::r32(p + 0x7F4);
+    if (d == 0x01960948) return (int32_t)M::r32(p + 0x7F4);
     ctx->gpr[3] = p;
     ctx->gpr[4] = 1;
     vcall<M>(ctx, d);
@@ -183,16 +183,16 @@ template <class M> void gauges_tick(ppu_context* ctx, uint32_t p)
     }
     const uint32_t mode = M::r8(p + 0x5E0);
     if (player_mode(mode)) {
-        if (gauge1<M>(ctx, p) <= 0 && !(M::r32(p + 0x1070) & 0x00100148)) {
+        if (gauge1<M>(ctx, p) <= 0 && !(M::r32(p + 0x1070) & 0x00100000)) {
             const uint32_t c = M::r32(p + 0x5D4);
-            gauge_bits<M>(p, 0, 0x00100148);
+            gauge_bits<M>(p, 0, 0x00100000);
             set_timer<M>(ctx, c, 17, d3_rf<M>(M::r32(p + 0x2CB8) + 0x2EC));
         }
-        if (M::r32(M::r32(p + 0x5EC) + 0x14C) & 0x00FFDE90)
+        if (M::r32(M::r32(p + 0x5EC) + 0x14C) & 0x01000000)
             set_timer<M>(ctx, M::r32(p + 0x5D4), 31, d3_rf<M>(M::r32(p + 0x2CB8) + 0x2E8));
         if (!running<M>(ctx, M::r32(p + 0x5D4), 17)) {
             uint32_t cfg = M::r32(p + 0x5EC);
-            if (M::r32(p + 0x1070) & 0x00100148) {
+            if (M::r32(p + 0x1070) & 0x00100000) {
                 v = (int32_t)M::r32(status_entry<M>(ctx, p) + 0x3C);
                 if (!(whole(away(v)) <= zero)) {
                     const double k = rate<M>(ctx, p);
@@ -202,7 +202,7 @@ template <class M> void gauges_tick(ppu_context* ctx, uint32_t p)
                     change_gauge<M>(ctx, p, 1, f * d3_rf<M>(p + 0x51C), zero, 0);
                 }
                 const int32_t g = gauge1<M>(ctx, p);
-                if (g == gauge1_max<M>(ctx, p)) gauge_bits<M>(p, 0x00100148, 0);
+                if (g == gauge1_max<M>(ctx, p)) gauge_bits<M>(p, 0x00100000, 0);
             } else {
                 uint32_t extra;
                 float drain;
@@ -243,18 +243,18 @@ template <class M> void gauges_tick(ppu_context* ctx, uint32_t p)
             }
         }
     } else if (mode - 7u < 3u && M::r8(p + 0x5E1) == 2) {
-        if (!(M::r32(p + 0x1070) & 0x00100148)) {
+        if (!(M::r32(p + 0x1070) & 0x00100000)) {
             if (gauge1<M>(ctx, p) <= 0) {
-                gauge_bits<M>(p, 0, 0x00100148);
+                gauge_bits<M>(p, 0, 0x00100000);
                 const uint32_t kind = M::r32(M::r32(M::r32(p + 0x460) + 0x398) + 0xC8) + M::r8(p + 0x455) * 196;
                 set_timer<M>(ctx, M::r32(p + 0x5D4), 17, whole((int32_t)M::r32(kind + 0x28)));
             }
         } else if (!running<M>(ctx, M::r32(p + 0x5D4), 17)) {
-            gauge_bits<M>(p, 0x00100148, 0);
+            gauge_bits<M>(p, 0x00100000, 0);
             change_gauge<M>(ctx, p, 1, whole(gauge1_max<M>(ctx, p)), zero, 0);
         }
     }
-    if ((M::r32(p + 0x528) & 0x10000000) && gauge1<M>(ctx, p) <= 1 && !(M::r32(p + 0x1070) & 0x00100148)) {
+    if ((M::r32(p + 0x528) & 0x10000000) && gauge1<M>(ctx, p) <= 1 && !(M::r32(p + 0x1070) & 0x00100000)) {
         const uint32_t f = (uint32_t)ctx->gpr[1];
         effect_event<M>(ctx, p, f + 0x94, M::r32(M::r32(M::r32(p + 0x2B98) + 0x2CC0) + 0x268), p);
         const uint32_t o = M::r32(p + 0x2B98);

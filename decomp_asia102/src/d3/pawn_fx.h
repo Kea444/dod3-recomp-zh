@@ -10,7 +10,7 @@ template <class M> inline void set_all_scalars(ppu_context* ctx, uint32_t p, uin
     const uint64_t sp = ctx->gpr[1], raw = __builtin_bswap64(name);
     for (int32_t i = 0; i < (int32_t)M::r32(p + 0x21A4); i++) {
         const uint32_t m = M::r32(M::r32(p + 0x21A0) + (uint32_t)i * 4), d = slot<M>(m, 0x1F4);
-        if (d == 0x01932490) {                              // 0020A888: nothing to do when the first of that name has it
+        if (d == 0x01932488) {                              // 0020A888: nothing to do when the first of that name has it
             uint32_t at = M::r32(m + 0x22C);
             bool has = false;
             for (int32_t n = (int32_t)M::r32(m + 0x230); n > 0; n--, at += 28) {
@@ -35,7 +35,7 @@ template <class M> inline void set_all_scalars(ppu_context* ctx, uint32_t p, uin
 template <class M> inline void set_scalars(ppu_context* ctx, uint32_t p, uint64_t name, double value)
 {
     const uint32_t d = slot<M>(p, 0xD30);
-    if (d == 0x01961218) {
+    if (d == 0x01961200) {
         set_all_scalars<M>(ctx, p, name, value);
         return;
     }

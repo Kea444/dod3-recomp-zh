@@ -40,7 +40,7 @@ template <class M> void d3_PawnSpeed(ppu_context* ctx)
     const float one = d3_rf<M>(0x00950188);
     const uint32_t counter = M::r32(p + 0x5D4), d12c = slot<M>(counter, 0x12C);
     double left;
-    if (d12c == 0x01963BE0) left = d3_rf<M>(M::r32(counter + 0x3C));                                  // 00A61D54
+    if (d12c == 0x01963BC0) left = d3_rf<M>(M::r32(counter + 0x3C));                                  // 00A61D54
     else {
         ctx->gpr[4] = 0;
         ask<M>(ctx, counter, d12c);
@@ -67,16 +67,16 @@ template <class M> void d3_PawnSpeed(ppu_context* ctx)
         chase = fma1(d3_rf<M>(e + 0xC) - from, d3_rf<M>(p + 0x13D0), from);
     }
     const uint32_t d748 = slot<M>(p, 0x748);
-    const bool held = d748 == 0x01960648 ? M::r8(p + 0x10DC) != 0 : ask<M>(ctx, p, d748) != 0;        // 00949140
+    const bool held = d748 == 0x01960630 ? M::r8(p + 0x10DC) != 0 : ask<M>(ctx, p, d748) != 0;        // 00949140
     const float stop = held && (M::r32(M::r32(p + 0x5EC) + 0x144) & 0x4000) ? zero : one;
     const float frozen = M::r32(p + 0x1330) & 0x40000000 ? zero : one;
 
     const uint32_t d888 = slot<M>(p, 0x888), table = M::r32(M::r32(p + 0x460) + 0x3A8);
-    const uint32_t cls = d888 == 0x019608C8 ? weight_class<M>(ctx, p) : ask<M>(ctx, p, d888);
+    const uint32_t cls = d888 == 0x019608B0 ? weight_class<M>(ctx, p) : ask<M>(ctx, p, d888);
     const uint32_t d854 = slot<M>(p, 0x854);
     const float weight = d3_rf<M>(M::r32(table + 0xF8) + cls * 104);
     double f854;
-    if (d854 == 0x01960860 && !player_mode(M::r8(p + 0x5E0))) f854 = d3_rf<M>(0x0008C3F0);            // 00958890
+    if (d854 == 0x01960848 && !player_mode(M::r8(p + 0x5E0))) f854 = d3_rf<M>(0x0008C3F0);            // 00958890
     else {
         ask<M>(ctx, p, d854);
         f854 = ctx->fpr[1];
@@ -93,7 +93,7 @@ template <class M> void d3_PawnSpeed(ppu_context* ctx)
     }
     if ((flags & 0x800) && move >= 1 && move <= 7) gone = zero;
     double f5b4;
-    if (d5b4 == 0x01960320 && (M::r8(p + 0x453) != 0 || move != 119)) f5b4 = d3_rf<M>(0x00936B90);    // 00936B98
+    if (d5b4 == 0x01960308 && (M::r8(p + 0x453) != 0 || move != 119)) f5b4 = d3_rf<M>(0x00936B90);    // 00936B98
     else {
         ask<M>(ctx, p, d5b4);
         f5b4 = ctx->fpr[1];
@@ -113,7 +113,7 @@ template <class M> void d3_PawnSpeed(ppu_context* ctx)
     v = v * gone;
     v = mul(v, f5b4);
     const uint32_t d5d0 = slot<M>(p, 0x5D0);
-    if (d5d0 == 0x01960358) {                               // 00936EAC
+    if (d5d0 == 0x01960340) {                               // 00936EAC
         ctx->gpr[1] = sp - 0xF0 - 0x70;
         const uint32_t s = M::r32(p + 0x604 + M::r32(p + 0x60C) * 4);
         ctx->gpr[3] = s;
@@ -143,7 +143,7 @@ template <class M> void d3_PawnSpeed(ppu_context* ctx)
     }
     const uint32_t d790 = slot<M>(p, 0x790);
     bool quiet = false;
-    if (d790 == 0x019606D8) {                               // 00951E54: nothing without a list
+    if (d790 == 0x019606C0) {                               // 00951E54: nothing without a list
         cfg = M::r32(p + 0x5EC);
         quiet = !cfg || (int32_t)M::r32(cfg + 0x158) <= 0;
     }

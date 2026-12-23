@@ -319,7 +319,7 @@ template <class M> inline void factory_mesh(ppu_context* ctx, uint64_t frame, ui
     else d3_icall<M>(ctx, code);
 }
 
-/* One element of a mesh, once (0129F570 to 0129F820). mesh_at: where the mesh is; element: what the light takes; info: the
+/* One element of a mesh, once (012A16E0 to 012A1990). mesh_at: where the mesh is; element: what the light takes; info: the
  * mesh's scene info; pass: 1 for the front faces after the back ones; last: what 00604E08 gets as its last argument. */
 template <class M, class P>
 inline void draw_pass(ppu_context* ctx, uint64_t frame, uint32_t policy, uint32_t mesh, uint32_t mesh_at, uint32_t info, uint32_t element,

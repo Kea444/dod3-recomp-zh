@@ -31,7 +31,7 @@ template <class M> void d3_ChooseLod(ppu_context* ctx)
     d3_wf<M>(sp + 0x98, fp::Ppc::add(ox, ex));
     d3_wf<M>(sp + 0x9C, fp::Ppc::add(oy, ey));
     d3_wf<M>(sp + 0xA0, fp::Ppc::add(oz, ez));
-    M::w32(sp + 0xA4, ((uint32_t)ctx->gpr[6] & 0x00FFDE8Fu) | 0x00FFDE90u);
+    M::w32(sp + 0xA4, ((uint32_t)ctx->gpr[6] & 0x00FFFFFFu) | 0x01000000u);
     ctx->gpr[1] = sp;
     ctx->gpr[3] = (uint64_t)sp + 0x70;
     ctx->gpr[4] = (uint64_t)sp + 0x8C;

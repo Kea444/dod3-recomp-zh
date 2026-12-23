@@ -255,6 +255,6 @@ template <class M> inline void store_box(uint32_t ea, const Box& b, uint32_t fra
 {
     for (int i = 0; i < 3; i++) d3_wf<M>(ea + (uint32_t)i * 4, b.lo[i]);
     for (int i = 0; i < 3; i++) d3_wf<M>(ea + 12 + (uint32_t)i * 4, b.hi[i]);
-    M::w32(ea + 24, (M::r32(frame_word) & 0x00FFDE8Fu) | (b.valid ? 0x00FFDE90u : 0u));
+    M::w32(ea + 24, (M::r32(frame_word) & 0x00FFFFFFu) | (b.valid ? 0x01000000u : 0u));
 }
 }  // namespace d3b

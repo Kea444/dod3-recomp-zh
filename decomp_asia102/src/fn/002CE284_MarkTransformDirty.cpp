@@ -1,6 +1,6 @@
 // D3FN 002CE284 MarkTransformDirty ret=r3 depth=2
 // (component) (24 callers: SetTranslation, SetRotation, SetScale ...): flag 0x10000000 of 0x50 set; with an owner
-// (0x4C) whose 0xAC has 0x80000000 and 0x40000000, or 0x00FFDE90, and not 0x08000000, and whose object flags (8, 64
+// (0x4C) whose 0xAC has 0x80000000 and 0x40000000, or 0x01000000, and not 0x08000000, and whose object flags (8, 64
 // bits) have neither bit 61 nor 0x600: the owner's slot 0x330 (owner, 0); without an owner, with flag 0x80000000 of
 // 0x50: the component's slot 0x130.
 // r3 is left as the original leaves it: the slot's r3 when one is called, else the owner, or 0 with no owner.

@@ -24,7 +24,7 @@ template <class M> inline bool should_check(uint32_t c, uint32_t other)
     if (d3_rf<M>(c + kSightCounter) >= d3_rf<M>(0x0008B6F0)) return false;
     // does its state want to know?
     if (const uint32_t state = M::r32(c + 0x14))
-        if (!(M::r32(state + 0x2C) & (player ? 0x00040000u : 0x00400100u))) return false;
+        if (!(M::r32(state + 0x2C) & (player ? 0x00040000u : 0x00400000u))) return false;
     if (bits & 0x4000u) return true;
     if (const uint32_t game = M::r32(M::r32(c + kLevelInfoOwner) + 0x434))
         if (!(M::r32(game + 0x1C8) & 0x20000000u)) return true;
@@ -71,7 +71,7 @@ template <class M> void d3_ShowSelf(ppu_context* ctx)
         if (!(uint32_t)ctx->gpr[3]) continue;
         const bool player = M::r32(self + kControllerBits) >> 31;
         if (const uint32_t state = M::r32(c + 0x14))
-            if (!(M::r32(state + 0x2C) & (player ? 0x00040000u : 0x00400100u))) {
+            if (!(M::r32(state + 0x2C) & (player ? 0x00040000u : 0x00400000u))) {
                 ctx->gpr[3] = 0;    // the state's bit it tested, as the original leaves it in r3
                 continue;
             }

@@ -153,7 +153,7 @@ template <class M> void d3_UpdateStreamingTextures(ppu_context* ctx)
             }
             M::w32(e + 0x64, M::r32(tex + 0xA0));
             const uint32_t flags = M::r32(tex + kTexFlags);
-            const bool streams = (bits & 0x80000000u) && !(flags & 0x008000C0u) && (int32_t)M::r32(tex + 0xCC) > (int32_t)M::r32(0x01991248) &&
+            const bool streams = (bits & 0x80000000u) && !(flags & 0x00800000u) && (int32_t)M::r32(tex + 0xCC) > (int32_t)M::r32(0x01991248) &&
                                  M::r32(tex + kTexStatus) != 0xFFFFFFFFu;
             uint32_t state = (M::r32(e + 0x98) & 0x1FFFFFFFu) | whole << 31 | (streams ? 0x40000000u : 0u);
             M::w32(e + 0x6C, flags & 0x4000u ? M::r32(tex + 0xA4) : 0u);

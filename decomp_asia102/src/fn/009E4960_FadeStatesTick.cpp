@@ -66,7 +66,7 @@ template <class M> void d3_FadeStatesTick(ppu_context* ctx)
                 d3_wf<M>(e + 8, (float)v);
             } else {
                 uint32_t f = M::r32(base + 8);   // through the FPU: a signalling NaN comes out quiet
-                if ((f & 0x7F800000u) == 0x7F800000u && (f & 0x008000BFu)) f |= 0x00400100u;
+                if ((f & 0x7F800000u) == 0x7F800000u && (f & 0x007FFFFFu)) f |= 0x00400000u;
                 M::w32(e + 8, f);
                 v = (double)d3_rf<M>(e + 8);
             }

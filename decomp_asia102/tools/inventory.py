@@ -111,7 +111,7 @@ def func_at(a):
 calls, refs, icalls, syscalls, vstores = [], [], collections.Counter(), collections.Counter(), {}
 consts = collections.defaultdict(set)
 for a in funcs:
-    for pc, kind, v in scan(img, a, end_of[a], toc_of.get(a) or 0x01981078):
+    for pc, kind, v in scan(img, a, end_of[a], toc_of.get(a) or 0x01981040):
         if kind in ("call", "tail", "bc"):
             calls.append((a, v, kind))
         elif kind == "const":
@@ -208,7 +208,7 @@ OPCODES = dict(enumerate(
     "op5B op5C op5D op5E op5F".split()))
 numbered = []
 for f in {f for f, t, k in calls if t == GREGISTER_NATIVE}:
-    for pc, k, v in scan(img, f, end_of[f], toc_of.get(f) or 0x01981078, (GREGISTER_NATIVE,)):
+    for pc, k, v in scan(img, f, end_of[f], toc_of.get(f) or 0x01981040, (GREGISTER_NATIVE,)):
         if k == "args" and 3 in v[1] and 4 in v[1]:
             q = img.u32(v[1][4])
             if q in opd:
@@ -264,7 +264,7 @@ classes, class_size = {}, {}
 UCLASS_CTOR = 0x234dc        # the engine's UClass constructor: r5 = the object's size, r8 = the class's name
 for f in {f for f, t, k in calls if t == UCLASS_CTOR}:
     n = size = None
-    for pc, k, v in scan(img, f, end_of[f], toc_of.get(f) or 0x01981078, (UCLASS_CTOR,)):
+    for pc, k, v in scan(img, f, end_of[f], toc_of.get(f) or 0x01981040, (UCLASS_CTOR,)):
         if k == "args":
             n, size = img.cstr(v[1].get(8, 0)), v[1].get(5)
     if not n:

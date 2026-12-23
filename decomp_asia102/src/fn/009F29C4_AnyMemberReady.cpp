@@ -1,6 +1,6 @@
 // D3FN 009F29C4 AnyMemberReady ret=r3
 // (slot 0x184 of vtable 0173E840) (group): 1 when a member of its list (0xB4, count 0xB8) has the byte 0xB4 clear, the
-// byte 0xB0 set and neither 0x10000000 nor 0x00400100 of 0x124, else 0.
+// byte 0xB0 set and neither 0x10000000 nor 0x00400000 of 0x124, else 0.
 #include "cpu/decomp.h"
 
 template <class M> void d3_AnyMemberReady(ppu_context* ctx)

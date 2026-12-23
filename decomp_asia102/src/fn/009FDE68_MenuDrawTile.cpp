@@ -87,7 +87,7 @@ template <class M> void d3_menu_draw_tile(ppu_context* ctx)
     }
     if (h && place_code == kPlace) {
         const float zoom = d3_rf<M>(h + 0x760);
-        float k = d3_rf<M>(0x0099B238), x = as_float(w[0]), y = as_float(w[1]);
+        float k = d3_rf<M>(0x0092D928), x = as_float(w[0]), y = as_float(w[1]);
         if (keep_place) k = zoom;
         if (how & 0x800) {
             x = canvas::nmsub1(as_float(w[6]), k, x);

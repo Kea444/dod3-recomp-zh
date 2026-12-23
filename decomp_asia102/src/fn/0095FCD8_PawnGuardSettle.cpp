@@ -1,5 +1,5 @@
 // D3FN 0095FCD8 PawnGuardSettle ret=none unused=f1
-// (pawn, out) (1 caller): with flag 0x00400100 of 0x844: when the byte at 0x840 is set, out's 0x88..0x90 take the pawn's
+// (pawn, out) (1 caller): with flag 0x00400000 of 0x844: when the byte at 0x840 is set, out's 0x88..0x90 take the pawn's
 // 0x870..0x878, 0x8A4 its attack entry's (as 0095D3B8) 0x38, out's 0x98 the pawn's 0x8A0, and the timer (0x8B8) is
 // cleared, the constant at 0095FCC8 standing in for it; then the flag is cleared once the timer is below the constant
 // at 0095FCCC, |entry 0x38 - 0x8A4| below the one at 0095FCD0 and |out 0x98 - 0x8A0| below 0095FCCC. Steps as the
@@ -35,7 +35,7 @@ template <class M> void d3_PawnGuardSettle(ppu_context* ctx)
     const double d3 = subs(f(entry() + 0x38), f(s + 0x8A4));
     const auto at_least = [](double x, double k) { return x > k || x == k; };
     if (at_least(timer, c1) || at_least(fabs(d3), c2) || at_least(fabs(d2), c1)) return;
-    M::w32(s + 0x844, w & ~0x00400100u);
+    M::w32(s + 0x844, w & ~0x00400000u);
 }
 template void d3_PawnGuardSettle<MemDirect>(ppu_context*);
 template void d3_PawnGuardSettle<MemOverlay>(ppu_context*);

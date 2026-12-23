@@ -25,6 +25,17 @@ TOKEN = re.compile(r"(?<![0-9A-Fa-fxX_])[0-9A-F]{8}(?![0-9A-Fa-f])")
 SKIP_DIRS = {os.path.join("src", "gen"), ".git", "work", "db"}
 
 
+VOTES = os.path.join(ROOT, "tools", "asia102_votes.txt")
+OPDMAP = os.path.join(ROOT, "tools", "asia102_opdmap.txt")
+# The .toc data blob (constants and pointers addressed off r2) after the OPD
+# table: the 1.02 build moved it 0x38 down (r2 = 0x1981078 -> 0x1981040).
+TOC1 = (0x1979078, 0x1990000)
+TOC_DELTA = -0x38
+# The functions the unmodified 1.01 lift has: an address in that list is a
+# function start, not a constant that happens to lie in the code range.
+LIFT101 = os.path.join(ROOT, "recompiled_101", "ppu_recomp.h")
+
+
 def load_maps():
     fmap = {int(k, 16): int(v, 16) for k, v in json.load(open(MAP)).items()}
     dmap = {}
@@ -37,11 +48,40 @@ def load_maps():
     return fmap, dmap
 
 
+def load_votes():
+    v = {}
+    if os.path.exists(VOTES):
+        for line in open(VOTES, encoding="utf-8", errors="ignore"):
+            m = re.match(r"\s*([0-9A-Fa-f]{8})\s*->\s*([0-9A-Fa-f]{8})", line)
+            if m:
+                v[int(m.group(1), 16)] = int(m.group(2), 16)
+    return v
+
+
+def load_opdmap():
+    v = {}
+    if os.path.exists(OPDMAP):
+        for line in open(OPDMAP, encoding="utf-8", errors="ignore"):
+            m = re.match(r"\s*([0-9A-Fa-f]{8})\s*->\s*([0-9A-Fa-f]{8})", line)
+            if m:
+                v[int(m.group(1), 16)] = int(m.group(2), 16)
+    return v
+
+
+def lift_functions(path):
+    if not os.path.exists(path):
+        return set()
+    return set(int(x, 16) for x in re.findall(r"\bfunc_([0-9A-F]{8})\(", open(path, encoding="utf-8", errors="ignore").read()))
+
+
 def main():
     fmap, dmap = load_maps()
+    votes = load_votes()
+    opdmap = load_opdmap()
+    func101 = lift_functions(LIFT101)
     res = R.Resolver()
     cache = {}
-    stats = {"fn": 0, "data": 0, "resolve": 0, "same": 0, "unres": 0}
+    stats = {"fn": 0, "opd": 0, "data": 0, "vote": 0, "toc": 0, "resolve": 0, "same": 0, "unres": 0}
     unresolved = {}
 
     def conv(m):
@@ -53,10 +93,15 @@ def main():
         if a in fmap:
             out = "%08X" % fmap[a]
             stats["fn"] += 1
+        elif a in opdmap:
+            out = "%08X" % opdmap[a]
+            stats["opd"] += 1
         elif a in dmap:
             out = "%08X" % dmap[a]
             stats["data"] += 1
-        elif 0x10000 <= a < 0x157FC00:
+        elif a in func101 and 0x10000 <= a < 0x157FC00:
+            # a function start of the 1.01 lift: the function map (offset in
+            # its OPD function) is what finds it in the 102 lift
             t, st, _, _ = res.resolve(a)
             if t is not None and st in ("same", "same-around-changed-func", "code-differs"):
                 out = "%08X" % t
@@ -68,6 +113,15 @@ def main():
             else:
                 stats["unres"] += 1
                 unresolved["%08X" % a] = st
+        elif a in votes:
+            # a code-range constant or in-function address: the paired
+            # instructions decide whether the 102 build kept or moved it
+            out = "%08X" % votes[a]
+            stats["vote"] += 1
+        elif TOC1[0] <= a < TOC1[1]:
+            # the .toc data blob moved as a whole by TOC_DELTA
+            out = "%08X" % (a + TOC_DELTA)
+            stats["toc"] += 1
         else:
             stats["same"] += 1
         cache[a] = out

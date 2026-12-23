@@ -29,7 +29,7 @@ inline float ppc_nan(float a, float b)
     uint32_t u = 0x7FC00000;
     if (a != a) memcpy(&u, &a, 4);
     else if (b != b) memcpy(&u, &b, 4);
-    u |= 0x00400100;
+    u |= 0x00400000;
     float r;
     memcpy(&r, &u, 4);
     return r;

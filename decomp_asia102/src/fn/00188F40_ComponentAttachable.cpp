@@ -1,6 +1,6 @@
 // D3FN 00188F40 ComponentAttachable ret=r3
 // (component) (3 callers): 1 when its owner (0x4C), if any, has both top bits of 0xAC, and it has no 0x108, no flag
-// 0x00400100 of 0x10C and no 0x110; else 0.
+// 0x00400000 of 0x10C and no 0x110; else 0.
 #include "cpu/decomp.h"
 
 template <class M> void d3_ComponentAttachable(ppu_context* ctx)

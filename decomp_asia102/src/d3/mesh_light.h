@@ -40,7 +40,7 @@ inline void vertex(ppu_context* ctx, uint32_t sp, uint32_t stack, uint32_t shade
     if (n == 16) {
         const uint32_t c = M::r32(gcm::kContext), at = M::r32(c + gcm::kCurrent);
         if (gcm::room<M>(c, at, 24)) {
-            M::w32(at, 0x00142054);
+            M::w32(at, 0x00141EFC);
             M::w32(at + 4, where >> 4);
             for (uint32_t i = 0; i < 4; i++) d3_wf<M>(at + 8 + i * 4, v[i]);
             M::w32(c + gcm::kCurrent, at + 24);

@@ -220,7 +220,7 @@ template <class M> inline void shared(ppu_context* ctx, uint32_t policy, uint32_
     ctx->gpr[1] = sp;
 }
 
-/* 006059B8 and the rest for one element of a mesh, and its draw (00767420 to 007674B0). */
+/* 006059B8 and the rest for one element of a mesh, and its draw (00767360 to 007673F0). */
 template <class M> inline void element(ppu_context* ctx, uint64_t frame, uint32_t policy, uint32_t mesh, uint32_t mesh_at, uint64_t index, uint64_t info, uint32_t view, uint64_t back)
 {
     const uint32_t vs = M::r32(policy + 0x18), inner = (uint32_t)frame - 0xB0;

@@ -618,7 +618,7 @@ template <class M> inline float srand_fraction()
 {
     const uint32_t s = M::r32(0x019BD8A0) * 0x0BB38435u + 0x3619636Bu;
     M::w32(0x019BD8A0, s);
-    const uint32_t u = (s & 0x008000BF) | 0x3F800000;
+    const uint32_t u = (s & 0x007FFFFF) | 0x3F800000;
     float f;
     memcpy(&f, &u, 4);
     return f - (float)(int64_t)f;
@@ -814,7 +814,7 @@ template <class M> inline void tick(ppu_context* ctx, uint32_t state, float dt)
     };
     uint32_t light;
     float factor;
-    if (whole || M::r32(comp + 0xC0) & 0x00400100) {                                 /* everything, with no change over time */
+    if (whole || M::r32(comp + 0xC0) & 0x00400000) {                                 /* everything, with no change over time */
         owner();
         find_dominant(0x80, &light, &factor);
         renew(light);

@@ -14,7 +14,7 @@ template <class M> void d3_DrawAxesFromPairs(ppu_context* ctx)
     const uint32_t m = (uint32_t)(sp - 0xB0) + 0x70;
     for (uint32_t k = 0; k < 48; k += 4) M::w32(m + k, (k & 0xC) == 0xC ? 0x3F800000u : 0);
     const auto qf = [](uint32_t f) {
-        return ((f & 0x7F800000u) == 0x7F800000u && (f & 0x008000BFu)) ? f | 0x00400100u : f;
+        return ((f & 0x7F800000u) == 0x7F800000u && (f & 0x007FFFFFu)) ? f | 0x00400000u : f;
     };
     for (uint32_t r = 0; r < 3; r++) {
         const uint32_t from = src + r * 16u, row = m + r * 16u;

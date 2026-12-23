@@ -20,7 +20,7 @@ template <class M> void d3_ParticleUnitDirection(ppu_context* ctx)
     double r[3];
     for (int i = 0; i < 3; i++) {
         seed = seed * 0x0BB38435u + 0x3619636Bu;
-        const uint32_t bits = (seed & 0x008000BFu) | 0x3F800000u;
+        const uint32_t bits = (seed & 0x007FFFFFu) | 0x3F800000u;
         float u;
         memcpy(&u, &bits, 4);
         r[i] = subs((double)u, single((double)f2i64((double)u)));

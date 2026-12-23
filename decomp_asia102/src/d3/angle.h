@@ -42,7 +42,7 @@ template <class M> inline float atan2(float y, float x)
         part ^= 6;
     }
     if (x < y) return arc<M>(x / y, part ^ 2);
-    return arc<M>(x == 0.0f ? d3_rf<M>(0x019791D4) : y / x, part);
+    return arc<M>(x == 0.0f ? d3_rf<M>(0x0197919C) : y / x, part);
 }
 
 // roundf of an ordinary number: half added away from zero, then cut. False: the check changed the library's table of masks.

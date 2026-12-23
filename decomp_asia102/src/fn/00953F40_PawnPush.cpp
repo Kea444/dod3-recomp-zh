@@ -40,7 +40,7 @@ template <class M> bool pushes(ppu_context* ctx, uint32_t p, float* now, bool* h
     }
     if (until < *now) return false;
     const uint32_t f = M::r32(p + 0xAC);
-    if ((f & 0xC0000000) == 0xC0000000 || (f & 0x00FFDE90)) return false;
+    if ((f & 0xC0000000) == 0xC0000000 || (f & 0x01000000)) return false;
     const uint32_t s = M::r8(p + 0x10DC);
     return s == 0 || s == 6;
 }
@@ -61,7 +61,7 @@ template <class M> void update_transform(ppu_context* ctx, uint32_t comp)
     }
     M::w32(comp + 0x50, M::r32(comp + 0x50) | 0x20000000);
     const uint32_t f = M::r32(owner + 0xAC);
-    if (((f & 0xC0000000) != 0xC0000000) && !(f & 0x00FFDE90)) return;
+    if (((f & 0xC0000000) != 0xC0000000) && !(f & 0x01000000)) return;
     if (f & 0x08000000) return;
     const uint64_t o = M::r64(owner + 8);
     if ((o & 0x2000000000000000ull) || (o & 0x600)) return;
@@ -171,7 +171,7 @@ template <class M> bool controller_3E0(ppu_context* ctx, uint32_t p)
 // the virtual at + 0xCB0: is the pawn on the ground?
 template <class M> bool grounded(ppu_context* ctx, uint32_t p)
 {
-    if (slot<M>(p, 0xCB0) == 0x01961118 && slot<M>(p, 0xCAC) == 0x01961110) {
+    if (slot<M>(p, 0xCB0) == 0x01961100 && slot<M>(p, 0xCAC) == 0x019610F8) {
         uint32_t v = M::r8(p + 0x1037);
         if (v == 3) v = M::r8(p + 0x451);
         return v == 0 || v == 2;

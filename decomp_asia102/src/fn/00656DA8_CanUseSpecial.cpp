@@ -1,6 +1,6 @@
 // D3FN 00656DA8 CanUseSpecial ret=r3 depth=2
 // (object) (3 callers): 1 when it has a record (0x50) with 0x40 set, 005E55A8 (object, 0) finds something, that
-// thing (asked again) has flag 0x008000C0 of 0x330, and the word at 019BD8EC is 0; else 0.
+// thing (asked again) has flag 0x00800000 of 0x330, and the word at 019BD8EC is 0; else 0.
 #include "cpu/decomp.h"
 #include "d3/world_info.h"
 

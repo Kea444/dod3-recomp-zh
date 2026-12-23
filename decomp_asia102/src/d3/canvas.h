@@ -538,7 +538,7 @@ template <class M> inline void add_quad(ppu_context* ctx, uint32_t sp, uint32_t 
     const DepthField none = { 0 };
     const uint32_t b = triangle_batch<M>(ctx, f, el, 1, 0, tex, blend, none), va = b + 0xA0;
     const int32_t first = (int32_t)M::r32(b + 0x170);
-    const uint32_t proxy = M::r32(el + 0x18), hit = (proxy ? M::r32(proxy + 0x10) : 0xFFFFFFFFu) & 0x00FFDE8F;
+    const uint32_t proxy = M::r32(el + 0x18), hit = (proxy ? M::r32(proxy + 0x10) : 0xFFFFFFFFu) & 0x00FFFFFF;
     const float x0 = q.x * q.w, y0 = q.y * q.w, x1 = (q.sx + q.x) * q.w, y1 = (q.sy + q.y) * q.w;
     int32_t i[4] = { first, first + 1, first + 2, first + 3 };
     uint32_t at[4];
