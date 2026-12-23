@@ -308,24 +308,12 @@ msgid "this build plays version 1.00, made from the disc's executable; the PSN p
 msgstr "bu derleme, disk 1.00 sürümü içindir. PSN paketi 1.01 sürümü derlemesi gerektiriyor"
 
 #: src/install/install.cpp
-msgid "Drakengard 3 PSN package (NPUB31251)"
-msgstr "Drakengard 3 PSN Paketi (NPUB31251)"
-
-#: src/install/install.cpp
 msgid "this package is from the European PSN release (NPEB01407), a build of its own; only the US release is supported, as the disc (BLUS31197) or the PSN package (NPUB31251)"
 msgstr "bu EU PSN (NPEB01407) paketi. Sadece US disk (BLUS31197) veya US PSN paketi (NPUB31251) destekleniyor"
 
 #: src/install/install.cpp
-msgid "this update package is not version 1.01, or it is damaged"
-msgstr "paket bozuk veya güncelleme paketi 1.01 sürümüne ait değil"
-
-#: src/install/install.cpp
 msgid "this build plays version 1.00, which takes no update"
 msgstr "bu derleme, güncelleme gerektirmeyen 1.00 sürümünü çalıştırıyor"
-
-#: src/install/install.cpp src/ui/device_setup.cpp src/ui/launcher.cpp src/ui/wizard.cpp
-msgid "Update 1.01"
-msgstr "1.01 Güncellemesi"
 
 #: src/install/install.cpp
 msgid "this is a licence fix package, not the DLC itself. It is not needed: add the {1} package"
@@ -344,16 +332,20 @@ msgid "a .zip that is not a mod: unpack it and add what is inside"
 msgstr "mod arşivi olarak tanınmadı: arşivi çıkarıp içindekileri ekleyin"
 
 #: src/install/install.cpp
-msgid "this is the disc's executable (1.00); this build plays 1.01, and makes its executable from the update"
-msgstr "bu disk sürümünün yürütme dosyası (1.00). Bu derleme 1.01 sürümünü çalıştırıyor ve yürütme dosyasını güncellemeden oluşturuyor"
+msgid "this is the disc's executable (1.00); this build plays {1}, and makes its executable from the update"
+msgstr ""
 
 #: src/install/install.cpp
-msgid "this is the update's executable (1.01); this build plays 1.00"
-msgstr "bu, güncellemenin yürütme dosyası (1.01). Bu derleme 1.00 sürümünü çalıştırıyor"
+msgid "this is the US update's executable (1.01); this build plays {1}"
+msgstr ""
 
 #: src/install/install.cpp
-msgid "this EBOOT.ELF is not Drakengard 3's (BLUS31197) {1}"
-msgstr "bu EBOOT.ELF dosyası Drakengard 3'ün (BLUS31197) {1} sürümüne ait değil"
+msgid "this is the Asia update's executable (1.02); this build plays {1}"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "this EBOOT.ELF is not Drakengard 3's {1}"
+msgstr ""
 
 #: src/install/install.cpp
 msgid "not a file or a folder"
@@ -442,10 +434,6 @@ msgstr "EBOOT.ELF kopyalanıyor"
 #: src/install/install.cpp
 msgid "could not copy EBOOT.ELF: {1}"
 msgstr "EBOOT.ELF kopyalanamadı: {1}"
-
-#: src/install/install.cpp
-msgid "Installing update 1.01"
-msgstr "1.01 güncellemesi kuruluyor"
 
 #: src/install/install.cpp
 msgid "Writing the game's executable"
@@ -1774,6 +1762,10 @@ msgid "Copy the disc (a decrypted .iso, or the folder holding PS3_GAME) to the i
 msgstr "Oyun diskini (şifresi çözülmüş .iso veya PS3_GAME klasörünü içeren klasör) kurulum klasörüne kopyalayın:"
 
 #: src/ui/device_setup.cpp
+msgid "Put the disc (a decrypted .iso, or the folder holding PS3_GAME) or the Asian package (NPHB00633, .pkg) on this device, then point at it with the buttons below."
+msgstr ""
+
+#: src/ui/device_setup.cpp
 msgid "Put the disc (a decrypted .iso, or the folder holding PS3_GAME) or the US PSN package (.pkg) on this device, then point at it with the buttons below."
 msgstr "Oyun diskini (şifresi çözülmüş .iso veya PS3_GAME klasörünü içeren klasör) ya da US PSN paketini (.pkg) bu cihaza kopyalayın, sonra aşağıdan konumunu belirtin."
 
@@ -1782,8 +1774,16 @@ msgid "Put the disc (a decrypted .iso, or the folder holding PS3_GAME) on this d
 msgstr "Oyun diskini (şifresi çözülmüş .iso veya PS3_GAME klasörünü içeren klasör) bu cihaza kopyalayın, sonra aşağıdan konumunu belirtin."
 
 #: src/ui/device_setup.cpp
+msgid "Copy the update package, HP0082-BCAS20311_00-DOD3PATCH0000000 (.pkg), to the install folder:"
+msgstr ""
+
+#: src/ui/device_setup.cpp
 msgid "Copy the update package, UP0082-BLUS31197_00-DOD3PATCH0000000-A0101-V0101-PE.pkg, to the install folder:"
 msgstr "UP0082-BLUS31197_00-DOD3PATCH0000000-A0101-V0101-PE.pkg adlı güncelleme paketini kurulum klasörüne kopyalayın:"
+
+#: src/ui/device_setup.cpp
+msgid "Put the update package, HP0082-BCAS20311_00-DOD3PATCH0000000 (.pkg), on this device, then point at it with the buttons below."
+msgstr ""
 
 #: src/ui/device_setup.cpp
 msgid "Put the update package, UP0082-BLUS31197_00-DOD3PATCH0000000-A0101-V0101-PE.pkg, on this device, then point at it with the buttons below."
@@ -1940,6 +1940,10 @@ msgstr "Daha Fazla Ekle"
 #: src/ui/device_setup.cpp src/ui/wizard.cpp
 msgid "Drakengard 3 is ready to play."
 msgstr "Drakengard 3 oynanmaya hazır."
+
+#: src/ui/device_setup.cpp
+msgid "The game and update 1.02"
+msgstr ""
 
 #: src/ui/device_setup.cpp
 msgid "The game and update 1.01"
@@ -4656,12 +4660,20 @@ msgid "Required"
 msgstr "Gerekli"
 
 #: src/ui/wizard.cpp
+msgid "The disc, as a decrypted .iso or the folder holding PS3_GAME; or the Asian package (NPHB00633, .pkg)."
+msgstr ""
+
+#: src/ui/wizard.cpp
 msgid "The disc, as a decrypted .iso or the folder holding PS3_GAME; or the US PSN package (.pkg)."
 msgstr "Oyun diski (şifresi çözülmüş .iso veya PS3_GAME klasörünü içeren klasör) ya da US PSN paketi (.pkg)."
 
 #: src/ui/wizard.cpp
 msgid "The disc, as a decrypted .iso or the folder holding PS3_GAME."
 msgstr "Oyun diski (şifresi çözülmüş .iso veya PS3_GAME klasörünü içeren klasör)."
+
+#: src/ui/wizard.cpp
+msgid "The update package, HP0082-BCAS20311_00-DOD3PATCH0000000 (.pkg)."
+msgstr ""
 
 #: src/ui/wizard.cpp
 msgid "The update package, UP0082-BLUS31197_00-DOD3PATCH0000000 (.pkg)."
@@ -4734,6 +4746,10 @@ msgstr "Şifresi çözülmüş .iso dosyasını veya PSN paketini (UP0082-NPUB31
 #: src/ui/wizard.cpp
 msgid "Add a decrypted .iso with Add Files, or the folder holding PS3_GAME with Add Folder."
 msgstr "Şifresi çözülmüş .iso dosyasını Dosyaları Ekle seçeneğiyle veya PS3_GAME klasörünü içeren klasörü Klasör Ekle seçeneğiyle ekleyin."
+
+#: src/ui/wizard.cpp
+msgid "Add the update package (.pkg) with Add Files: the 1.02 update, HP0082-BCAS20311_00-DOD3PATCH0000000."
+msgstr ""
 
 #: src/ui/wizard.cpp
 msgid "Add the update package (.pkg) with Add Files: the disc release's, which the PSN release takes too."
@@ -5111,3 +5127,17 @@ msgstr "Uyarlama ve kurulu oyununuz, PlayStation 5 için tek bir klasörde."
 #~ msgstr "Konsol seçeneği, analog çubukla kamera dönüş hızını FPS'ten bağımsız tutar."
 #~ msgid "Auto (80 ms)"
 #~ msgstr "Otomatik (80 ms)"
+#~ msgid "Drakengard 3 PSN package (NPUB31251)"
+#~ msgstr "Drakengard 3 PSN Paketi (NPUB31251)"
+#~ msgid "this update package is not version 1.01, or it is damaged"
+#~ msgstr "paket bozuk veya güncelleme paketi 1.01 sürümüne ait değil"
+#~ msgid "Update 1.01"
+#~ msgstr "1.01 Güncellemesi"
+#~ msgid "this is the disc's executable (1.00); this build plays 1.01, and makes its executable from the update"
+#~ msgstr "bu disk sürümünün yürütme dosyası (1.00). Bu derleme 1.01 sürümünü çalıştırıyor ve yürütme dosyasını güncellemeden oluşturuyor"
+#~ msgid "this is the update's executable (1.01); this build plays 1.00"
+#~ msgstr "bu, güncellemenin yürütme dosyası (1.01). Bu derleme 1.00 sürümünü çalıştırıyor"
+#~ msgid "this EBOOT.ELF is not Drakengard 3's (BLUS31197) {1}"
+#~ msgstr "bu EBOOT.ELF dosyası Drakengard 3'ün (BLUS31197) {1} sürümüne ait değil"
+#~ msgid "Installing update 1.01"
+#~ msgstr "1.01 güncellemesi kuruluyor"
