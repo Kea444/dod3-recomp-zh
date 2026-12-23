@@ -2415,8 +2415,15 @@ bool identify_pkg(const fs::path& p, Source* s, std::string* err)
         return true;
     }
 #endif
-    if (cid.starts_with(kDlcPrefix)) {
-        const std::string id = cid.substr(sizeof kDlcPrefix - 1);
+    const char* dlc_prefixes[2] = { kDlcPrefix, nullptr };
+#if DOD3_EBOOT == 102
+    /* the US PSN packs (NPUB31251) hold the same chapters; the NoPayStation
+     * databases only carry those, so let them in too */
+    dlc_prefixes[1] = "UP0082-NPUB31251_00-";
+#endif
+    for (const char* pref : dlc_prefixes) {
+        if (!pref || !cid.starts_with(pref)) continue;
+        const std::string id = cid.substr(strlen(pref));
         for (const DlcInfo& d : known_dlc()) {
             if (id != d.id) continue;
             Pkg pkg;
@@ -2656,6 +2663,11 @@ SourceKind meant_as(const fs::path& p)
 #if DOD3_EBOOT == 102
         if (cid == "UP0082-NPUB31251_00-ASIAONESPROLOG00" || cid == "UP0082-NPUB31251_00-ASIASISTERSPROL0")
             return SourceKind::Dlc;
+        if (cid.starts_with("UP0082-NPUB31251_00-")) {
+            const std::string id = cid.substr(strlen("UP0082-NPUB31251_00-"));
+            for (const DlcInfo& d : known_dlc())
+                if (id == d.id) return SourceKind::Dlc;
+        }
 #endif
         const std::string title = cid_title(cid);
         return known_title(title) ? SourceKind::Mod : SourceKind::Unknown;
