@@ -188,10 +188,6 @@ msgid "Russian translation: the DLC"
 msgstr "Rusça çeviri: DLC"
 
 #: src/install/install.cpp
-msgid "Costume Color Change"
-msgstr ""
-
-#: src/install/install.cpp
 msgid "Japanese Voice Pack"
 msgstr "Japonca Seslendirme"
 
@@ -230,6 +226,10 @@ msgstr "NieR Remix Müzik Paketi"
 #: src/install/install.cpp
 msgid "BGM Remix Pack"
 msgstr "Remix Müzik Paketi"
+
+#: src/install/install.cpp
+msgid "Costume Color Change"
+msgstr ""
 
 #: src/install/install.cpp
 msgid "Zero's Garb (Variety Pack)"
@@ -318,6 +318,10 @@ msgstr "bu EU PSN (NPEB01407) paketi. Sadece US disk (BLUS31197) veya US PSN pak
 #: src/install/install.cpp
 msgid "this build plays version 1.00, which takes no update"
 msgstr "bu derleme, güncelleme gerektirmeyen 1.00 sürümünü çalıştırıyor"
+
+#: src/install/install.cpp
+msgid "Sisters Prologue Bundle"
+msgstr ""
 
 #: src/install/install.cpp
 msgid "this is a licence fix package, not the DLC itself. It is not needed: add the {1} package"
@@ -2762,7 +2766,7 @@ msgid "Outfits and Weapons"
 msgstr "Kıyafetler ve Silahlar"
 
 #: src/ui/launcher.cpp
-msgid "The five prologue chapters (Zero, Two, Three, Four and Five) come with update 1.02 itself; the Asian release has no other DLC."
+msgid "The five prologue chapters (Zero, Two, Three, Four and Five) come with update 1.02 itself."
 msgstr ""
 
 #: src/ui/launcher.cpp

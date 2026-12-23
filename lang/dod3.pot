@@ -188,10 +188,6 @@ msgid "Russian translation: the DLC"
 msgstr ""
 
 #: src/install/install.cpp
-msgid "Costume Color Change"
-msgstr ""
-
-#: src/install/install.cpp
 msgid "Japanese Voice Pack"
 msgstr ""
 
@@ -229,6 +225,10 @@ msgstr ""
 
 #: src/install/install.cpp
 msgid "BGM Remix Pack"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Costume Color Change"
 msgstr ""
 
 #: src/install/install.cpp
@@ -317,6 +317,10 @@ msgstr ""
 
 #: src/install/install.cpp
 msgid "this build plays version 1.00, which takes no update"
+msgstr ""
+
+#: src/install/install.cpp
+msgid "Sisters Prologue Bundle"
 msgstr ""
 
 #: src/install/install.cpp
@@ -2762,7 +2766,7 @@ msgid "Outfits and Weapons"
 msgstr ""
 
 #: src/ui/launcher.cpp
-msgid "The five prologue chapters (Zero, Two, Three, Four and Five) come with update 1.02 itself; the Asian release has no other DLC."
+msgid "The five prologue chapters (Zero, Two, Three, Four and Five) come with update 1.02 itself."
 msgstr ""
 
 #: src/ui/launcher.cpp

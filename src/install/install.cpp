@@ -2051,14 +2051,6 @@ const std::vector<DlcInfo>& known_mods()
 
 const std::vector<DlcInfo>& known_dlc()
 {
-#if DOD3_EBOOT == 102
-    /* The Asian release has one DLC on PSN: Costume Color Change. The five
-     * prologue chapters come with the 1.02 update itself, not as DLC. */
-    static const std::vector<DlcInfo> k = {
-        { "ADDWEAPONCLOTHE0", TR_NOOP("Costume Color Change") },
-    };
-    return k;
-#else
     static const std::vector<DlcInfo> k = {
         { "ADDJAPANESEVOICE", TR_NOOP("Japanese Voice Pack") },
         { "ADDSCENARIO00000", TR_NOOP("Zero's Prologue") },
@@ -2070,7 +2062,12 @@ const std::vector<DlcInfo>& known_dlc()
         { "ADDSONG000000001", TR_NOOP("Drakengard BGM Remix Pack") },
         { "ADDSONG000000002", TR_NOOP("NieR BGM Remix Pack") },
         { "ADDSONG000000003", TR_NOOP("BGM Remix Pack") },
+#if DOD3_EBOOT == 102
+        /* the Asia Store (HK) names it Costume Color Change */
+        { "ADDWEAPONCLOTHE0", TR_NOOP("Costume Color Change") },
+#else
         { "ADDWEAPONCLOTHE0", TR_NOOP("Zero's Garb (Variety Pack)") },
+#endif
         { "ADDWEAPONCLOTHE1", TR_NOOP("Caim's Garb") },
         { "ADDWEAPONCLOTHE2", TR_NOOP("Furiae's Garb") },
         { "ADDWEAPONCLOTHE3", TR_NOOP("Manah's Garb") },
@@ -2082,7 +2079,6 @@ const std::vector<DlcInfo>& known_dlc()
         { "ADDWEAPONCLOTHE9", TR_NOOP("Experimental Weapon 7") },
     };
     return k;
-#endif
 }
 
 bool update_required() { return DOD3_EBOOT != 100; }
@@ -2138,6 +2134,15 @@ Status installed(const fs::path& base)
     for (const DlcInfo& d : known_dlc())
         if (!fs::exists(dlc_dir(base) / fs::u8path(std::string(".installing-") + d.id), ec) && !ec &&
             fs::is_directory(dlc_dir(base) / "USRDIR/DLC" / d.id, ec)) s.dlc.insert(d.id);
+#if DOD3_EBOOT == 102
+    /* the 1.02 Asia update brings five prologue chapters itself (PATCH_DLC):
+     * PRM_SS00_SF.XXX (Zero's) .. PRM_SS05_SF.XXX (Five's) */
+    for (int i = 0; i < kChapters; i++) {
+        char name[32];
+        snprintf(name, sizeof name, "PRM_SS%02d_SF.XXX", i);
+        if (fs::exists(base / "game/disc/game/BLES00000/USRDIR/PATCH_DLC" / name, ec)) s.dlc.insert(chapter_dir(i));
+    }
+#endif
     for (const ModRow& r : mods_read(base)) {
         if (r.where == "jpv" && !fs::exists(jpv_dir(base) / "UNDUB/UNDUB.TXT", ec)) continue;
         s.mods.push_back({ r.id, r.name });
@@ -2373,6 +2378,33 @@ bool identify_pkg(const fs::path& p, Source* s, std::string* err)
         s->bytes = pkg.payload();
         return true;
     }
+#if DOD3_EBOOT == 102
+    /* The Asia (HK) PS Store DLC keep the US PSN title id with an ASIA-prefixed code. */
+    static const struct {
+        const char* cid;
+        const char* id;
+        const char* name;
+    } kAsiaStore[] = {
+        { "UP0082-NPUB31251_00-ASIAONESPROLOG00", "ADDSCENARIO00001", TR_NOOP("One's Prologue") },
+        { "UP0082-NPUB31251_00-ASIASISTERSPROL0", "ADDSCENARIO00000", TR_NOOP("Sisters Prologue Bundle") },
+    };
+    for (const auto& a : kAsiaStore) {
+        if (cid != a.cid) continue;
+        Pkg pkg;
+        if (!pkg_open(p, &pkg, err)) return false;
+        if (licence_only(pkg)) {
+            *err = dod3::trf("this is a licence fix package, not the DLC itself. It is not needed: add the {1} "
+                             "package",
+                             dod3::tr(a.name));
+            return false;
+        }
+        s->kind = SourceKind::Dlc;
+        s->id = a.id;
+        s->name = dod3::tr(a.name);
+        s->bytes = pkg.payload();
+        return true;
+    }
+#endif
     if (cid.starts_with(kDlcPrefix)) {
         const std::string id = cid.substr(sizeof kDlcPrefix - 1);
         for (const DlcInfo& d : known_dlc()) {
@@ -2611,6 +2643,10 @@ SourceKind meant_as(const fs::path& p)
             return SourceKind::Disc;
         }
         if (cid.starts_with(kDlcPrefix)) return SourceKind::Dlc;
+#if DOD3_EBOOT == 102
+        if (cid == "UP0082-NPUB31251_00-ASIAONESPROLOG00" || cid == "UP0082-NPUB31251_00-ASIASISTERSPROL0")
+            return SourceKind::Dlc;
+#endif
         const std::string title = cid_title(cid);
         return known_title(title) ? SourceKind::Mod : SourceKind::Unknown;
     }

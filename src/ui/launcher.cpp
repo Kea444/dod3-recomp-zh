@@ -1376,9 +1376,9 @@ struct Launcher : Kit {
             ImGui::Dummy(ImVec2(0, px(10)));
         }
 #if DOD3_EBOOT == 102
-        /* the Asian release: the five prologue chapters are in the 1.02 update */
+        /* the 1.02 Asia update already brings five prologue chapters */
         para(F.regular, 13, kFaint, tr("The five prologue chapters (Zero, Two, Three, Four and Five) come with update "
-                                       "1.02 itself; the Asian release has no other DLC."));
+                                       "1.02 itself."));
 #else
         para(F.regular, 13, kFaint,
              tr("The Japanese Voice Pack brings Japanese voices to the main story (Change Outfits/Music > Voice), and "

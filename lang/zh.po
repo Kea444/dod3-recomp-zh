@@ -184,10 +184,6 @@ msgid "Russian translation: the DLC"
 msgstr "俄语翻译：DLC"
 
 #: src/install/install.cpp
-msgid "Costume Color Change"
-msgstr "服装配色变更"
-
-#: src/install/install.cpp
 msgid "Japanese Voice Pack"
 msgstr "日语语音包"
 
@@ -226,6 +222,10 @@ msgstr "尼尔 BGM 混音包"
 #: src/install/install.cpp
 msgid "BGM Remix Pack"
 msgstr "BGM 混音包"
+
+#: src/install/install.cpp
+msgid "Costume Color Change"
+msgstr "服装配色变更"
 
 #: src/install/install.cpp
 msgid "Zero's Garb (Variety Pack)"
@@ -314,6 +314,10 @@ msgstr "此软件包来自欧洲 PSN 发行版（NPEB01407），是独立的版�
 #: src/install/install.cpp
 msgid "this build plays version 1.00, which takes no update"
 msgstr "此版本运行 1.00，不需要更新包"
+
+#: src/install/install.cpp
+msgid "Sisters Prologue Bundle"
+msgstr "姐妹序章合集"
 
 #: src/install/install.cpp
 msgid "this is a licence fix package, not the DLC itself. It is not needed: add the {1} package"
@@ -2747,8 +2751,8 @@ msgid "Outfits and Weapons"
 msgstr "服装与武器"
 
 #: src/ui/launcher.cpp
-msgid "The five prologue chapters (Zero, Two, Three, Four and Five) come with update 1.02 itself; the Asian release has no other DLC."
-msgstr "五个序章（零、二、三、四、五）随 1.02 更新本身提供；亚洲版没有其他 DLC。"
+msgid "The five prologue chapters (Zero, Two, Three, Four and Five) come with update 1.02 itself."
+msgstr "五个序章（零、二、三、四、五）随 1.02 更新本身提供。"
 
 #: src/ui/launcher.cpp
 msgid "The Japanese Voice Pack brings Japanese voices to the main story (Change Outfits/Music > Voice), and with the DLC Undub to the DLC chapters too."
@@ -5054,3 +5058,6 @@ msgstr "为 PS5 准备"
 #: src/ui/wizard.cpp
 msgid "The port and your installed game, as one folder for a PlayStation 5."
 msgstr "把移植版和你已安装的游戏合成一个供 PlayStation 5 使用的文件夹。"
+
+#~ msgid "The five prologue chapters (Zero, Two, Three, Four and Five) come with update 1.02 itself; the Asian release has no other DLC."
+#~ msgstr "五个序章（零、二、三、四、五）随 1.02 更新本身提供；亚洲版没有其他 DLC。"
