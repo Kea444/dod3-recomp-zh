@@ -83,6 +83,7 @@
 #endif
 
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -2528,19 +2529,31 @@ bool launcher_wanted(bool key_held)
 
 int run_launcher(const fs::path& base)
 {
+    const auto t_start = std::chrono::steady_clock::now();
+    auto lap = [&](const char* what) {
+        fprintf(stderr, "[launcher] %-22s %6.0f ms\n", what,
+                std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t_start).count());
+    };
     if (!ui_init("Drakengard 3 Recompiled", 1280, 720, "", 17.0f)) return -1;
+    lap("ui_init");
     look::style();
     Launcher L;
     look::load_fonts(L.F);
+    lap("load_fonts");
     L.base = base;
     L.ini = fs::u8path(dod3_settings_path_now());
     L.art = look::load_art(base);
+    lap("load_art");
     L.refresh();
+    lap("refresh");
     L.trophies.start(base);
+    lap("trophies.start");
     L.kv = dod3::ini_read(L.ini);
     L.ask.start(L.ini);
+    lap("ask.start");
     dod3_setting_rows(L.rows);
     extra_rows(L.rows);
+    lap("settings rows");
     /* main.cpp's load_settings_file leaves a key the environment already has:
      * show that value here too (dod3.env's, or one a test set), so the page
      * and the game it starts agree */
@@ -2603,8 +2616,13 @@ int run_launcher(const fs::path& base)
             extra_rows(L.rows);
         }
 #endif
+        const auto f0 = std::chrono::steady_clock::now();
         const int r = L.frame();
         ui_frame_end();
+        {
+            const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - f0).count();
+            if (ms > 200) fprintf(stderr, "[launcher] slow frame %.0f ms\n", ms);
+        }
         if (r != kGoOn) {
             result = r;
             break;

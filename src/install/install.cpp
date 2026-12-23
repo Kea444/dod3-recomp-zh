@@ -2051,6 +2051,20 @@ const std::vector<DlcInfo>& known_mods()
 
 const std::vector<DlcInfo>& known_dlc()
 {
+#if DOD3_EBOOT == 102
+    /* The Asian release's DLC: the six prologue chapters (five of them come
+     * with update 1.02 itself) and the Costume Color Change pack. */
+    static const std::vector<DlcInfo> k = {
+        { "ADDSCENARIO00000", TR_NOOP("Zero's Prologue") },
+        { "ADDSCENARIO00001", TR_NOOP("One's Prologue") },
+        { "ADDSCENARIO00002", TR_NOOP("Two's Prologue") },
+        { "ADDSCENARIO00003", TR_NOOP("Three's Prologue") },
+        { "ADDSCENARIO00004", TR_NOOP("Four's Prologue") },
+        { "ADDSCENARIO00005", TR_NOOP("Five's Prologue") },
+        { "ADDWEAPONCLOTHE0", TR_NOOP("Costume Color Change") },
+    };
+    return k;
+#else
     static const std::vector<DlcInfo> k = {
         { "ADDJAPANESEVOICE", TR_NOOP("Japanese Voice Pack") },
         { "ADDSCENARIO00000", TR_NOOP("Zero's Prologue") },
@@ -2062,12 +2076,7 @@ const std::vector<DlcInfo>& known_dlc()
         { "ADDSONG000000001", TR_NOOP("Drakengard BGM Remix Pack") },
         { "ADDSONG000000002", TR_NOOP("NieR BGM Remix Pack") },
         { "ADDSONG000000003", TR_NOOP("BGM Remix Pack") },
-#if DOD3_EBOOT == 102
-        /* the Asia Store (HK) names it Costume Color Change */
-        { "ADDWEAPONCLOTHE0", TR_NOOP("Costume Color Change") },
-#else
         { "ADDWEAPONCLOTHE0", TR_NOOP("Zero's Garb (Variety Pack)") },
-#endif
         { "ADDWEAPONCLOTHE1", TR_NOOP("Caim's Garb") },
         { "ADDWEAPONCLOTHE2", TR_NOOP("Furiae's Garb") },
         { "ADDWEAPONCLOTHE3", TR_NOOP("Manah's Garb") },
@@ -2079,6 +2088,7 @@ const std::vector<DlcInfo>& known_dlc()
         { "ADDWEAPONCLOTHE9", TR_NOOP("Experimental Weapon 7") },
     };
     return k;
+#endif
 }
 
 bool update_required() { return DOD3_EBOOT != 100; }
