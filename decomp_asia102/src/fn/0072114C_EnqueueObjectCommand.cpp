@@ -16,22 +16,22 @@ template <class M> void d3_EnqueueObjectCommand(ppu_context* ctx)
     const auto put = [&](uint32_t at) {
         M::w32(at + 4, o);
         M::w32(at + 8, v);
-        M::w32(at, 0x016E268C);
+        M::w32(at, 0x016DFF0C);
     };
     const auto alloc = [&](uint32_t ac) {
         ctx->gpr[3] = ac;
-        ctx->gpr[4] = 0x01A12A10;
+        ctx->gpr[4] = 0x01A12C10;
         ctx->gpr[5] = 12;
         D3_CALL(M, ctx, 000B4474);
     };
-    if (M::r32(0x01A12A2C)) {
+    if (M::r32(0x01A12C2C)) {
         const uint32_t ac = fr + 0x70;
         alloc(ac);
         const uint32_t start = M::r32(ac + 4), room = M::r32(ac + 8) - start;
         if (room < 12) {
             if (start) {
                 M::w32(start + 4, room);
-                M::w32(start, 0x01639F24);
+                M::w32(start, 0x016377A4);
             }
             ctx->gpr[3] = ac;
             D3_CALL(M, ctx, 000B44F4);

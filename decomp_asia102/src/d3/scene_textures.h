@@ -11,13 +11,13 @@
 
 namespace scene_textures {
 enum : uint32_t {
-    kState = 0x01AD8798,        // a static sampler state: its RHI object at +0x14, 1 at +0x18 when it has been made
-    kTargets = 0x01A247F0,
-    kColour = 0x01A24948,
-    kColourOther = 0x01A24A78,
-    kDepth = 0x01A24978,
-    kAlways = 0x01A12AB8,
-    kFloats = 0x00606800,       // in the code: the LOD bias, the lowest and highest LOD
+    kState = 0x01AD8918,        // a static sampler state: its RHI object at +0x14, 1 at +0x18 when it has been made
+    kTargets = 0x01A249F0,
+    kColour = 0x01A24B48,
+    kColourOther = 0x01A24C78,
+    kDepth = 0x01A24B78,
+    kAlways = 0x01A12CB8,
+    kFloats = 0x006068C0,       // in the code: the LOD bias, the lowest and highest LOD
 };
 
 template <class M> inline void sample(ppu_context* ctx, uint32_t shader, uint32_t parameter, uint32_t state, uint32_t tex)

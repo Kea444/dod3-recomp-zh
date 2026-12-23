@@ -37,21 +37,21 @@ template <class M> void d3_ControllerTick(ppu_context* ctx)
     }
     if (M::r8(c + 0x92) == 3 && type == 2) {
         double t = f(c + 0x30C);
-        const double c0 = f(0x003FDCBC);
+        const double c0 = f(0x003FDDBC);
         if (!(t > c0 || t == c0)) {
             const uint32_t o = M::r32(c + 0x14);
             if (!o || (M::r32(o + 0x2C) & 0x00080000u)) {
                 ctx->gpr[3] = c;
                 D3_CALL(M, ctx, 0031D4F4);
             }
-            const uint32_t seed = M::r32(0x019BD6A0) * 0x0BB38435u + 0x3619636Bu;
+            const uint32_t seed = M::r32(0x019BD8A0) * 0x0BB38435u + 0x3619636Bu;
             const uint32_t bits = (seed & 0x007FFFFFu) | 0x3F800000u;
             M::w32(fr + 0x70, bits);
-            M::w32(0x019BD6A0, seed);
+            M::w32(0x019BD8A0, seed);
             const double r = f(fr + 0x70);
             const double frac = subs(r, single((double)f2i64(r)));
-            const double add = muls(muls(f(c + 0x310), f(0x003FDCC4)), frac);
-            t = adds(madds(f(c + 0x310), f(0x003FDCC0), add), f(c + 0x30C));
+            const double add = muls(muls(f(c + 0x310), f(0x003FDDC4)), frac);
+            t = adds(madds(f(c + 0x310), f(0x003FDDC0), add), f(c + 0x30C));
         }
         const double nt = subs(t, dt);
         d3_wf<M>(c + 0x30C, (float)nt);

@@ -10,19 +10,19 @@ template <class M> void d3_JitterOffsets(ppu_context* ctx)
 {
     using namespace ppud;
     const uint32_t out = (uint32_t)ctx->gpr[3];
-    if (!M::r8(0x01A24238)) {
-        M::w32(0x01A24240, 0xBE800000u);
-        M::w8(0x01A24238, 1);
-        M::w32(0x01A24244, 0xBE800000u);
-        M::w32(0x01A24248, 0x3E800000u);
-        M::w32(0x01A2424C, 0x3E800000u);
+    if (!M::r8(0x01A24438)) {
+        M::w32(0x01A24440, 0xBE800000u);
+        M::w8(0x01A24438, 1);
+        M::w32(0x01A24444, 0xBE800000u);
+        M::w32(0x01A24448, 0x3E800000u);
+        M::w32(0x01A2444C, 0x3E800000u);
     }
-    const double k = (double)d3_rf<M>(0x0025ACA0);
-    const uint32_t e = 0x01A24240 + ((M::r32(0x019BD724) & 1) << 3);
+    const double k = (double)d3_rf<M>(0x0025ADA0);
+    const uint32_t e = 0x01A24440 + ((M::r32(0x019BD924) & 1) << 3);
     const double wf = single((double)(uint32_t)ctx->gpr[5]), hf = single((double)(uint32_t)ctx->gpr[6]);
     const double jx = divs((double)d3_rf<M>(e), muls(wf, k)), jy = divs((double)d3_rf<M>(e + 4), muls(hf, k));
-    const double cap = (double)d3_rf<M>(0x01A13100);
-    const double v = muls((double)d3_rf<M>(0x01A13104), ctx->fpr[1]);
+    const double cap = (double)d3_rf<M>(0x01A13300);
+    const double v = muls((double)d3_rf<M>(0x01A13304), ctx->fpr[1]);
     d3_wf<M>(out, (float)jx);
     d3_wf<M>(out + 4, (float)jy);
     const double r = subs(cap, v) >= 0.0 ? cap : v;

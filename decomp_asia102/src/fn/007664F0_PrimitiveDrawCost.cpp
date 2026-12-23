@@ -13,7 +13,7 @@ template <class M> void d3_PrimitiveDrawCost(ppu_context* ctx)
     const uint32_t s = (uint32_t)ctx->gpr[3], obj = (uint32_t)ctx->gpr[4];
     const auto c = [](uint32_t k) { return (double)d3_rf<M>(0x00766420u + 4u * k); };
     const uint32_t a = M::r32(s + 0x4BC), b = M::r32(s + 0x4C0);
-    double v = muls((double)d3_rf<M>(0x01A13148), c(0));
+    double v = muls((double)d3_rf<M>(0x01A13348), c(0));
     v = divs(v, single((double)(a < b ? b : a)));
     if (!(M::r32(s + 0x4E0) >> 26 & 1)) {
         const uint64_t sp = ctx->gpr[1];
@@ -30,7 +30,7 @@ template <class M> void d3_PrimitiveDrawCost(ppu_context* ctx)
         v = adds(v, ctx->fpr[1]);
     }
     const uint32_t kind = M::r8(M::r32(s + 8) + 0x15A);
-    const bool pass = (M::r32(0x01A13130) && M::r32(0x01A12AC4)) || (kind == 0 && M::r32(0x01A1312C)) || kind == 3 ||
+    const bool pass = (M::r32(0x01A13330) && M::r32(0x01A12CC4)) || (kind == 0 && M::r32(0x01A1332C)) || kind == 3 ||
                       kind == 4 || kind == 5;
     ctx->gpr[3] = pass ? 1 : 0;
     const uint32_t fl = M::r32(s + 0x4E0);
@@ -38,7 +38,7 @@ template <class M> void d3_PrimitiveDrawCost(ppu_context* ctx)
     if (pass) v = adds(v, c(1));
     if (fl >> 25 & 1) v = c(2);
     if (fl >> 26 & 1) v = muls(v, c(3));
-    if (n > 0 && (fl >> 27 & 1)) v = muls(muls(single((double)(int64_t)n), (double)d3_rf<M>(0x01A1315C)), v);
+    if (n > 0 && (fl >> 27 & 1)) v = muls(muls(single((double)(int64_t)n), (double)d3_rf<M>(0x01A1335C)), v);
     ctx->fpr[1] = v;
 }
 template void d3_PrimitiveDrawCost<MemDirect>(ppu_context*);

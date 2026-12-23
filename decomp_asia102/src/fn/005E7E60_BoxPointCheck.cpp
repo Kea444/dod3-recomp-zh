@@ -11,7 +11,7 @@ template <class M> void d3_BoxPointCheck(ppu_context* ctx)
 {
     const uint32_t elem = (uint32_t)ctx->gpr[3], res = (uint32_t)ctx->gpr[4], time = (uint32_t)ctx->gpr[5], mat = (uint32_t)ctx->gpr[6],
                    loc = (uint32_t)ctx->gpr[8], ext = (uint32_t)ctx->gpr[9];
-    const float f = (float)(ctx->fpr[1] * (double)d3_rf<M>(0x0025ACA0));
+    const float f = (float)(ctx->fpr[1] * (double)d3_rf<M>(0x0025ADA0));
     const auto three = [](uint32_t ea) {
         const V3 v = d3v::rd3<M>(ea);
         return (V4){ v.x, v.y, v.z, 0.0f };

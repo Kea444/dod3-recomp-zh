@@ -18,7 +18,7 @@ template <class M> void d3_AnimNodeSyncMesh(ppu_context* ctx)
         d3_icall<M>(ctx, code);
         ctx->gpr[1] = sp;
     }
-    const uint32_t tag = M::r32(0x01A185AC);
+    const uint32_t tag = M::r32(0x01A187AC);
     M::w32(s + 0xB0, tag);
     ctx->gpr[3] = tag;
 }

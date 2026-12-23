@@ -47,7 +47,7 @@ template <class M> inline void call_slot(ppu_context* ctx, uint32_t object, uint
 template <class M> inline void end_base(ppu_context* ctx, uint32_t p)
 {
     const uint32_t task = M::r32(p + 0x14);
-    M::w32(p, 0x016D0168);
+    M::w32(p, 0x016CD9E8);
     sort_task<M>(ctx, task);
     const uint32_t n = M::r32(p + 0x5C);
     M::w32(p + 0x14, 0);
@@ -61,13 +61,13 @@ template <class M> inline void end_base(ppu_context* ctx, uint32_t p)
     M::w32(p + 0x60, 0);
     M::w32(p + 0x5C, 0);
     free_at<M>(ctx, p + 0x58, d);
-    M::w32(p, 0x016D0128);
+    M::w32(p, 0x016CD9A8);
 }
 // FDynamicEmitterReplayData's end at `at`: its vtable, the order (at + 0x1C) and the particles (at + 0x10)
 template <class M> inline void end_replay(ppu_context* ctx, uint32_t at)
 {
     const uint32_t order = M::r32(at + 0x1C);
-    M::w32(at, 0x01684FC8);
+    M::w32(at, 0x01682848);
     M::w32(at + 0x24, 0);
     M::w32(at + 0x20, 0);
     free_at<M>(ctx, at + 0x1C, order);
@@ -83,9 +83,9 @@ template <class M> inline void delete_sprites(ppu_context* ctx, uint32_t p, uint
     if (!p) return;
     Frame f(ctx, 0xA0);
     const uint32_t factory = M::r32(p + factory_at);
-    M::w32(p, factory_at == 0x120 ? 0x016D01C8 : 0x016D0228);
+    M::w32(p, factory_at == 0x120 ? 0x016CDA48 : 0x016CDAA8);
     if (factory) {                      // goes back to its pool
-        const uint32_t pool = 0x01A24E8C + M::r8(factory + 0x1C7) * 12;
+        const uint32_t pool = 0x01A2508C + M::r8(factory + 0x1C7) * 12;
         M::w32(factory + 0x1F8, M::r32(factory + 0x1F8) & 0x7FFFFFFF);
         const uint32_t at = w3ad::add_one<M>(ctx, pool, 4), to = M::r32(pool) + at * 4;
         if (to) M::w32(to, factory);
@@ -104,7 +104,7 @@ template <class M> inline void delete_mesh(ppu_context* ctx, uint32_t p)
     {
         Frame g(ctx, 0xB0);
         const uint32_t x = M::r32(p + 0x16C);
-        M::w32(p, 0x016D0328);
+        M::w32(p, 0x016CDBA8);
         free_at<M>(ctx, p + 0x16C, x);
         for (uint32_t at : { p + 0x164, p + 0x160 })
             if (const uint32_t o = M::r32(at)) {
@@ -133,7 +133,7 @@ template <class M> inline void delete_mesh(ppu_context* ctx, uint32_t p)
 template <class M> inline void end_emitter(ppu_context* ctx, uint32_t d)
 {
     uint32_t code = slot_code<M>(d, 8);
-    if (code == 0x01368864) {
+    if (code == 0x013666F4) {
         Frame f(ctx, 0x80);
         sort_task<M>(ctx, M::r32(d + 0x14));
         M::w32(d + 0x14, 0);
@@ -143,9 +143,9 @@ template <class M> inline void end_emitter(ppu_context* ctx, uint32_t d)
     }
     if (!d) return;
     code = slot_code<M>(d, 4);
-    if (code == 0x01368D6C) return delete_sprites<M>(ctx, d, 0x120);
-    if (code == 0x0136929C) return delete_sprites<M>(ctx, d, 0x130);
-    if (code == 0x0070A478) return delete_mesh<M>(ctx, d);
+    if (code == 0x01366BFC) return delete_sprites<M>(ctx, d, 0x120);
+    if (code == 0x0136712C) return delete_sprites<M>(ctx, d, 0x130);
+    if (code == 0x0070A538) return delete_mesh<M>(ctx, d);
     ctx->gpr[3] = d;
     d3_icall<M>(ctx, code);
 }
@@ -155,7 +155,7 @@ template <class M> inline void delete_data(ppu_context* ctx, uint32_t p)
 {
     if (!p) return;
     Frame f(ctx, 0xA0);
-    M::w32(p, 0x016D0548);
+    M::w32(p, 0x016CDDC8);
     for (uint32_t i = 0; (int32_t)i < (int32_t)M::r32(p + 8); i++) {
         end_emitter<M>(ctx, M::r32(M::r32(p + 4) + i * 4));
         M::w32(M::r32(p + 4) + i * 4, 0);

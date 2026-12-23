@@ -83,7 +83,7 @@ template <class M> inline M44 bone_matrix(uint32_t atom, const M44& world, V4u w
     const V4 d = v4_andc(s - (V4_SHUF(sq, sq, 1, 0, 0, 0) + V4_SHUF(sq, sq, 2, 2, 1, 0)), wm);
     const V4 p = a + b, m = a - b;
     const V4 r0 = {d[0], p[0], m[2], d[3]}, r1 = {m[0], d[1], p[1], d[3]}, r2 = {p[2], m[1], d[2], d[3]};
-    const V4 r3 = v4_sel(t, v4_ld<M>(0x015FBED0), wm);
+    const V4 r3 = v4_sel(t, v4_ld<M>(0x015F99B0), wm);
     return rows(r0, r1, r2, r3, world);
 }
 
@@ -204,7 +204,7 @@ template <class M> inline Box shapes_box(uint32_t geom, const M44& m, const floa
     Box all = {{0, 0, 0, 0}, {0, 0, 0, 0}, false};
     const V4u wm = {0, 0, 0, 0xFFFFFFFFu};
     const float s1 = scale[0], s2 = scale[1], s3 = scale[2];
-    const float near_enough = d3_rf<M>(0x003C2D60);
+    const float near_enough = d3_rf<M>(0x003C2E60);
     if (!(fabsf(s1 - s2) >= near_enough) && !(fabsf(s2 - s3) >= near_enough)) {
         const V4 s = v4_splat(s1);
         const int32_t spheres = (int32_t)M::r32(geom + 4);
@@ -218,16 +218,16 @@ template <class M> inline Box shapes_box(uint32_t geom, const M44& m, const floa
             const uint32_t e = M::r32(geom + 0xC) + (uint32_t)i * 80;
             const V4 r3 = place(v4_ld<M>(e + 0x30), s, wm);
             const M44 at = rows(v4_ld<M>(e), v4_ld<M>(e + 16), v4_ld<M>(e + 32), r3, m);
-            const V4 f = s * v4_ldsplat<M>(0x005EC8D8);
+            const V4 f = s * v4_ldsplat<M>(0x005EC998);
             const V4 hi = f * (V4){d3_rf<M>(e + 0x40), d3_rf<M>(e + 0x44), d3_rf<M>(e + 0x48), 0};
-            const V4 lo = (V4)((V4u)hi ^ (V4u)v4_ldsplat<M>(0x005EC8DC));
+            const V4 lo = (V4)((V4u)hi ^ (V4u)v4_ldsplat<M>(0x005EC99C));
             join(all, turned(lo, hi, at));
         }
         const int32_t capsules = (int32_t)M::r32(geom + 0x1C);
         for (int32_t i = 0; i < capsules; i++) {                /* 005EC818 */
             const uint32_t e = M::r32(geom + 0x18) + (uint32_t)i * 80;
             const V4 c = v4_fix(row(place(v4_ld<M>(e + 0x30), s, wm), m)), axis = v4_fix(row(v4_ld<M>(e + 0x20), m));
-            const V4 half = s * v4_ldsplat<M>(0x0025ACA0) * v4_ldsplat<M>(e + 0x44), r = v4_ldsplat<M>(e + 0x40);
+            const V4 half = s * v4_ldsplat<M>(0x0025ADA0) * v4_ldsplat<M>(e + 0x44), r = v4_ldsplat<M>(e + 0x40);
             const V4 along = (V4)((V4u)axis & 0x7FFFFFFFu);
             const V4 lo = v4_neg(v4_madd2(along, half, v4_neg(c))), hi = v4_madd2(along, half, c);
             join(all, {v4_fix(v4_neg(v4_madd2(s, r, v4_neg(lo)))), v4_fix(v4_madd2(s, r, hi)), true});

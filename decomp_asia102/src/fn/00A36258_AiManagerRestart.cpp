@@ -16,7 +16,7 @@ template <class M> void d3_AiManagerRestart(ppu_context* ctx)
     M::w32(s + 0x1F0, 0xFFFFFFFFu);
     D3_CALL(M, ctx, 003D2240);
     const uint64_t r = ctx->gpr[3];
-    const double t2 = ppud::muls(t, (double)d3_rf<M>(0x00A37770));
+    const double t2 = ppud::muls(t, (double)d3_rf<M>(0x00A36250));
     const uint32_t fl = M::r32(s + 0x1D8) & ~0x60000000u;
     M::w32(s + 0x1D8, fl);
     ctx->gpr[5] = 0;

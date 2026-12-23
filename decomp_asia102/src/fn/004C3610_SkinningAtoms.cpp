@@ -146,20 +146,20 @@ template <class M> void d3_SkinningAtoms(ppu_context* ctx)
             const uint32_t d = to + (b << 5);
             if (p >= 0) natoms = (int32_t)M::r32(owner + 0x254);
             if (p < 0 || p >= natoms) {
-                v4_st<M>(d, v4_ld<M>(0x01A17820));
-                v4_st<M>(d + 16, v4_ld<M>(0x01A17830));
+                v4_st<M>(d, v4_ld<M>(0x01A17A20));
+                v4_st<M>(d + 16, v4_ld<M>(0x01A17A30));
                 continue;
             }
             if (!have) {
                 have = true;
                 atoms = M::r32(owner + 0x250);
                 base = M::r32(mesh + 0x108);
-                k.nz = v4_ld<M>(0x01A57100);
-                k.w = (V4u)v4_ld<M>(0x01A57110);
-                k.conj = v4_ld<M>(0x01A1CE00);
-                k.sx = v4_ld<M>(0x01A1CE10);
-                k.sy = v4_ld<M>(0x01A1CE20);
-                k.sz = v4_ld<M>(0x01A1CE30);
+                k.nz = v4_ld<M>(0x01A57300);
+                k.w = (V4u)v4_ld<M>(0x01A57310);
+                k.conj = v4_ld<M>(0x01A1D000);
+                k.sx = v4_ld<M>(0x01A1D010);
+                k.sy = v4_ld<M>(0x01A1D020);
+                k.sz = v4_ld<M>(0x01A1D030);
 #ifdef D3_W12_PAIRS
                 k2 = { both(k.nz), both(k.conj), both(k.sx), both(k.sy), both(k.sz), both((V4)k.w) };
 #endif

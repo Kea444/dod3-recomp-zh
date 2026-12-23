@@ -9,7 +9,7 @@ D3_LIFTED_DECL(0054BF90);
 namespace {
 using d3v::fma1;
 
-constexpr uint32_t kTrig = 0x019AD65C;      // sines, 16384 a turn
+constexpr uint32_t kTrig = 0x019AD85C;      // sines, 16384 a turn
 template <class M> inline float sine(uint32_t angle) { return d3_rf<M>(kTrig + (angle & 0xFFFC)); }
 template <class M> inline float cosine(uint32_t angle) { return d3_rf<M>(kTrig + ((angle + 16384) & 0xFFFC)); }
 // a*c + b and -(a*c - b) with one rounding, as vmaddfp and vnmsubfp
@@ -65,8 +65,8 @@ template <class M> void d3_SkelMeshSetTransform(ppu_context* ctx)
         D3_LIFTED(M, ctx, 0054BF90);
         return;
     }
-    const V4 zero = {0, 0, 0, 0}, ones = v4_splat(d3_rf<M>(0x0054BE54));
-    const float one = ones[0], half = d3_rf<M>(0x0054BE58);
+    const V4 zero = {0, 0, 0, 0}, ones = v4_splat(d3_rf<M>(0x0054BF34));
+    const float one = ones[0], half = d3_rf<M>(0x0054BF38);
 
     // 0054B200: the parent's matrix, the component's turn, scale and place
     const V4 p0 = v4_ld<M>(self + 0x160), p1 = v4_ld<M>(self + 0x170), p2 = v4_ld<M>(self + 0x180);
@@ -76,7 +76,7 @@ template <class M> void d3_SkelMeshSetTransform(ppu_context* ctx)
     const float sx = d3_rf<M>(self + 0x1BC) * scale, sy = d3_rf<M>(self + 0x1C0) * scale, sz = d3_rf<M>(self + 0x1C4) * scale;
     Turn t;
     t.get<M>(M::r32(self + 0x1AC), M::r32(self + 0x1B0), M::r32(self + 0x1B4));
-    const V4 m1 = v4_splat(d3_rf<M>(0x0054B0C8));
+    const V4 m1 = v4_splat(d3_rf<M>(0x0054B1A8));
     V4 r0 = v4_madd(v4_splat(sx * t.xz), p2, v4_madd(v4_splat(t.xy * sx), p1, v4_splat(t.xx * sx) * p0));
     V4 r1 = v4_madd(v4_splat(-(t.yz * sy)), p2, v4_madd(v4_splat(t.yy * sy), p1, v4_splat(t.yx * sy) * p0));
     V4 r2 = v4_madd(v4_splat(t.zz * sz), p2, v4_madd(v4_splat(t.zy * sz), p1, v4_splat(-(t.zx * sz)) * p0));
@@ -92,7 +92,7 @@ template <class M> void d3_SkelMeshSetTransform(ppu_context* ctx)
         Turn u;
         u.get<M>(M::r32(mesh + 0xA0), M::r32(mesh + 0xA4), M::r32(mesh + 0xA8));
         const V4 q0 = {u.xx, u.xy, u.xz, 0}, q1 = {u.yx, u.yy, -u.yz, 0}, q2 = {-u.zx, u.zy, u.zz, 0};
-        const V4 q3 = {d3_rf<M>(0x01A0C494), d3_rf<M>(0x01A0C498), d3_rf<M>(0x01A0C49C), m1[0]};
+        const V4 q3 = {d3_rf<M>(0x01A0C694), d3_rf<M>(0x01A0C698), d3_rf<M>(0x01A0C69C), m1[0]};
         const V4 o0 = v4_ldsplat<M>(mesh + 0x94), o1 = v4_ldsplat<M>(mesh + 0x98), o2 = v4_ldsplat<M>(mesh + 0x9C);
         const V4 z0 = zero * q0;
         const V4 a0 = v4_madd(zero, q3, v4_madd(zero, q2, v4_madd(zero, q1, m1 * q0)));
@@ -115,16 +115,16 @@ template <class M> void d3_SkelMeshSetTransform(ppu_context* ctx)
     const V4 lo = V4_SHUF(r0, r1, 0, 1, 4, 5), hi = V4_SHUF(r0, r1, 2, 2, 6, 6);
     const V4 c0 = V4_SHUF(lo, r2, 0, 2, 4, 4), c1 = V4_SHUF(lo, r2, 1, 3, 5, 5), c2 = V4_SHUF(hi, r2, 0, 2, 6, 6);
     const V4 len = v4_madd(c2, c2, v4_madd(c0, c0, c1 * c1));
-    const V4u big = (V4u)(len - v4_ldsplat<M>(0x0054BE50) >= zero);
+    const V4u big = (V4u)(len - v4_ldsplat<M>(0x0054BF30) >= zero);
     const V4 inv = v4_sel(ones, inv_sqrt(len, v4_splat(half), ones), big);
     const V4 n0 = c0 * inv, n1 = c1 * inv, n2 = c2 * inv;
-    const V4 least = v4_ldsplat<M>(0x0054BE90);
+    const V4 least = v4_ldsplat<M>(0x0054BF70);
     const V4u absmask = {0x80000000u, 0x80000000u, 0x80000000u, 0x80000000u};
     const V4u there = (V4u)(v4_andc(n0, absmask) >= least) | (V4u)(v4_andc(n1, absmask) >= least) | (V4u)(v4_andc(n2, absmask) >= least);
     V4 quat;
     if (__builtin_expect(v4_bits(there) & 7, 7)) {
         // FQuat(FMatrix)
-        const float two = d3_rf<M>(0x0054BE94);
+        const float two = d3_rf<M>(0x0054BF74);
         const float n00 = n0[0], n11 = n1[1], n22 = n2[2];
         const float trace = n00 + n11 + n22;
         if (trace > 0.0f) {
@@ -140,7 +140,7 @@ template <class M> void d3_SkelMeshSetTransform(ppu_context* ctx)
             const float n[3][3] = {{n0[0], n1[0], n2[0]}, {n0[1], n1[1], n2[1]}, {n0[2], n1[2], n2[2]}};
             uint32_t i = n11 > n00 ? 1 : 0;
             if (n22 > n[i][i]) i = 2;
-            const uint32_t j = M::r32(0x01634A30 + i * 4), k = M::r32(0x01634A30 + j * 4);
+            const uint32_t j = M::r32(0x016322B0 + i * 4), k = M::r32(0x016322B0 + j * 4);
             const float y = inv_sqrt(n[i][i] - n[j][j] - n[k][k] + one, half, one), by = y * half;
             float r = 1.0f / y;
             r = r * nmsub(r, y, two);
@@ -155,12 +155,12 @@ template <class M> void d3_SkelMeshSetTransform(ppu_context* ctx)
         }
         quat = v4_fix(quat);
     } else {
-        quat = (V4){d3_rf<M>(0x01A0C4B0), d3_rf<M>(0x01A0C4B4), d3_rf<M>(0x01A0C4B8), d3_rf<M>(0x01A0C4BC)};
+        quat = (V4){d3_rf<M>(0x01A0C6B0), d3_rf<M>(0x01A0C6B4), d3_rf<M>(0x01A0C6B8), d3_rf<M>(0x01A0C6BC)};
     }
     v4_st<M>(self + 0x5C0, quat);
     const float most12 = len[1] - len[2] >= 0.0f ? len[1] : len[2];
     const float most = len[0] - most12 >= 0.0f ? len[0] : most12;
-    v4_st<M>(self + 0x5D0, v4_sel(r3, v4_splat(__builtin_sqrtf(most)), (V4u)v4_ld<M>(0x01A57110)));
+    v4_st<M>(self + 0x5D0, v4_sel(r3, v4_splat(__builtin_sqrtf(most)), (V4u)v4_ld<M>(0x01A57310)));
     const float det = determinant(r0, r1, r2, r3);
     M::w32(self + 0x80, det == det ? __builtin_bit_cast(uint32_t, det) : 0x7FC00000u);
     // as the original leaves them (the determinant's call keeps both): r3 the matrix (self + 0x90), v2 the block at 0x5D0

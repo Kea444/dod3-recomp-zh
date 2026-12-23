@@ -1,6 +1,6 @@
 // D3FN 003A70F4 ApplyToAttachedAndEmpty ret=none unused=r3,f1 depth=2
 // (owner, -, arg, f1 = scale) (6 callers): for each entry of the owner's list (0x13C, count 0x140) that is set, whose
-// bit 0x4000000 of 0xAC differs from the owner's 0x14C, without bit 0x8000000 of 0xAC or bit 0x20000000 of 8: its slot
+// bit 0x04000000 of 0xAC differs from the owner's 0x14C, without bit 0x08000000 of 0xAC or bit 0x20000000 of 8: its slot
 // 0x194 (entry, -, arg, f1 = scale * its 0x8C); when that answers 1, 003A6A90 (entry, -, arg, 0, the same f1). Then the
 // list is emptied: count 0, and with a capacity (0x144) the capacity 0 and the block resized to nothing (APP_REALLOC).
 // D3ALSO 003A6A90 0001028C

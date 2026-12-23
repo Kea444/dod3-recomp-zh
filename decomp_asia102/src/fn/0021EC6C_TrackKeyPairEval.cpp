@@ -11,8 +11,8 @@ template <class M> void d3_TrackKeyPairEval(ppu_context* ctx)
     const uint32_t out = (uint32_t)ctx->gpr[4], tr = (uint32_t)ctx->gpr[5], key = (uint32_t)ctx->gpr[6];
     const uint64_t e = ctx->gpr[8];
     const double t = ctx->fpr[1];
-    M::move(out & ~15u, 0x01A11EC0, 16);
-    M::move((out + 16) & ~15u, 0x01A11EC0, 16);
+    M::move(out & ~15u, 0x01A120C0, 16);
+    M::move((out + 16) & ~15u, 0x01A120C0, 16);
     const double u = ppud::divs(t, (double)d3_rf<M>(tr + 0x68));
     const uint32_t pr = M::r32(tr + 0xB8) + key * 8u;
     const uint32_t a = M::r32(pr), b = M::r32(pr + 4);

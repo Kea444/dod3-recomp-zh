@@ -9,8 +9,8 @@
 namespace d3mem {
 
 enum : uint32_t {
-    kGMalloc = 0x0197FFA0, kMallocCode = 0x0141ADA0, kReallocCode = 0x0141AE28, kFreeCode = 0x0141AEC0,
-    kPlainMalloc = 0x008CD6A0, kPlainRealloc = 0x008CDC20, kPlainFree = 0x008CDA38
+    kGMalloc = 0x0197FFA0, kMallocCode = 0x01418C30, kReallocCode = 0x01418CB8, kFreeCode = 0x01418D50,
+    kPlainMalloc = 0x008CD760, kPlainRealloc = 0x008CDCE0, kPlainFree = 0x008CDAF8
 };
 
 template <class M> inline uint32_t slot(uint32_t object, uint32_t at) { return M::r32(M::r32(M::r32(object) + at)); }

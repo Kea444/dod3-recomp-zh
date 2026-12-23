@@ -7,11 +7,11 @@
 
 namespace {
 enum : uint32_t {
-    kFrozen = 0x01A21C40,       // occlusion is not to be looked at
-    kGiven = 0x01A21C38,        // queries in pools; +4 those in use
+    kFrozen = 0x01A21E40,       // occlusion is not to be looked at
+    kGiven = 0x01A21E38,        // queries in pools; +4 those in use
     kEngine = 0x01999164,
-    kRandomAt = 0x01A1E44C,     // where in the table of random numbers that follows
-    kNumbers = 0x0118E010,      // 0; +8 (double) 1; +10 1
+    kRandomAt = 0x01A1E64C,     // where in the table of random numbers that follows
+    kNumbers = 0x0118BEA0,      // 0; +8 (double) 1; +10 1
 };
 inline float fma2(float a, float c, float b) { return (float)__builtin_fma((double)a, (double)c, (double)b); }
 

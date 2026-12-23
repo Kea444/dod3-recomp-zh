@@ -15,9 +15,9 @@ using w3ad::Frame;
 using w3ad::slot_code;
 
 enum : uint32_t {
-    kOrders = 0x01A24E80,       // TArray of the sprites' order, shared by all
-    kIdentity = 0x01A0C4C0,     // four rows
-    kZero = 0x00706F30, kSmall = 0x00706FA4,
+    kOrders = 0x01A25080,       // TArray of the sprites' order, shared by all
+    kIdentity = 0x01A0C6C0,     // four rows
+    kZero = 0x00706FF0, kSmall = 0x00707064,
 };
 
 template <class M> inline uint32_t call1(ppu_context* ctx, uint32_t object, uint32_t code)
@@ -30,25 +30,25 @@ template <class M> inline uint32_t call1(ppu_context* ctx, uint32_t object, uint
 template <class M> inline uint32_t source(ppu_context* ctx, uint32_t e)
 {
     const uint32_t code = slot_code<M>(e, 0x34);
-    return code == 0x01368FC0 ? e + 0x80 : call1<M>(ctx, e, code);
+    return code == 0x01366E50 ? e + 0x80 : call1<M>(ctx, e, code);
 }
 template <class M> inline uint32_t factory(ppu_context* ctx, uint32_t e)
 {
     const uint32_t code = slot_code<M>(e, 0x30);
-    if (code == 0x01368FB8) return M::r32(e + 0x120);
-    if (code == 0x013694E8) return M::r32(e + 0x130);
+    if (code == 0x01366E48) return M::r32(e + 0x120);
+    if (code == 0x01367378) return M::r32(e + 0x130);
     return call1<M>(ctx, e, code);
 }
 template <class M> inline uint32_t kind(ppu_context* ctx, uint32_t e)
 {
     const uint32_t code = slot_code<M>(e, 0x40);
-    return code == 0x00049D20 ? 1 : code == 0x002FD720 ? 2 : call1<M>(ctx, e, code);
+    return code == 0x00049D20 ? 1 : code == 0x002FD820 ? 2 : call1<M>(ctx, e, code);
 }
 template <class M> inline uint32_t vertex_size(ppu_context* ctx, uint32_t e)
 {
     const uint32_t code = slot_code<M>(e, 0x2C);
-    if (code == 0x01368F98) return bit(M::r32(e + 0x6C), 31) ? 84 : 68;
-    if (code == 0x013694C8) return bit(M::r32(e + 0x6C), 31) ? 108 : 92;
+    if (code == 0x01366E28) return bit(M::r32(e + 0x6C), 31) ? 84 : 68;
+    if (code == 0x01367358) return bit(M::r32(e + 0x6C), 31) ? 108 : 92;
     return call1<M>(ctx, e, code);
 }
 
@@ -56,14 +56,14 @@ template <class M> inline uint32_t vertex_size(ppu_context* ctx, uint32_t e)
 template <class M> inline uint32_t blend_mode(ppu_context* ctx, uint32_t mat)
 {
     const uint32_t code = slot_code<M>(mat, 0xEC);
-    if (code != 0x00187298) return call1<M>(ctx, mat, code);
+    if (code != 0x00187398) return call1<M>(ctx, mat, code);
     return M::r32(mat + 0xA0) ? M::r32(mat + 0x9C) : M::r8(M::r32(mat + 0xA8) + 0x3CC);
 }
 // the drawing interface's slot 0x18: is this not for it?
 template <class M> inline bool not_for(ppu_context* ctx, uint32_t pdi, uint32_t material_proxy)
 {
     const uint32_t code = slot_code<M>(pdi, 0x18);
-    if (code == 0x012CA770) {
+    if (code == 0x012C8600) {
         Frame f(ctx, 0x70);
         const uint32_t mat = material_lookup::material<M>(ctx, material_proxy, ctx->gpr[1]);
         const uint32_t mode = blend_mode<M>(ctx, mat);
@@ -169,7 +169,7 @@ template <class M> inline uint32_t draw_sprites(ppu_context* ctx, uint32_t e, ui
     M::w8(f + 0x17C, 0xFF);
     M::w32(batch + 0xC0, 1);
     M::w32(batch + 0xC4, 1);
-    uint32_t flags = (M::r32(f + 0x158) & 0x001C0FFF) | 0x10020000 | 0x80000000;
+    uint32_t flags = (M::r32(f + 0x158) & 0x001C10FF) | 0x10020000 | 0x80000000;
     M::w32(batch + 0x80, 0);
     M::w32(batch + 0x8C, 0);
     M::w32(batch + 0x98, 0);
@@ -195,7 +195,7 @@ template <class M> inline uint32_t draw_sprites(ppu_context* ctx, uint32_t e, ui
         M::move(batch, proxy + 0x10, 64);
         V4 m[4], inv[4];
         for (uint32_t k = 0; k < 4; k++) m[k] = v4_ld<M>(proxy + 0x10 + 16 * k);
-        d3_matrix_inverse(m, v4_splat(M::overlay ? d3_rf<M>(0x00706FA0) : 1.0f), inv);
+        d3_matrix_inverse(m, v4_splat(M::overlay ? d3_rf<M>(0x00707060) : 1.0f), inv);
         for (uint32_t k = 0; k < 4; k++) v4_st<M>(batch + 0x40 + 16 * k, inv[k]);
     } else {
         M::move(batch, kIdentity, 64);
@@ -282,7 +282,7 @@ template <class M> inline void draw_system(ppu_context* ctx, uint32_t proxy, uin
                 M::w32(d + 0x18, i);
                 const uint32_t code = slot_code<M>(e, 0x18);
                 M::w32(e + 0xC, proxy);
-                if (code == 0x00706FA8) draw_sprites<M>(ctx, e, proxy, pdi, view64, group);
+                if (code == 0x00707068) draw_sprites<M>(ctx, e, proxy, pdi, view64, group);
                 else {
                     ctx->gpr[3] = e;
                     ctx->gpr[4] = proxy;

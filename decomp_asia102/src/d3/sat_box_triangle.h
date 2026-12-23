@@ -191,7 +191,7 @@ inline bool finite3(const V3& v) { return fabsf(v.x) < 1e30f && fabsf(v.y) < 1e3
 // The box and its path. x, y, z: its axes; ext: half its size along them.
 template <class M> __attribute__((noinline)) void prepare(Query& q, const V3& x, const V3& y, const V3& z, const V3& ext, const V3& start, const V3& end)
 {
-    constexpr uint32_t k = 0x272E30;
+    constexpr uint32_t k = 0x00272F30;
     q.lowest = d3_rf<M>(k), q.highest = d3_rf<M>(k + 4), q.one = d3_rf<M>(k + 8), q.tiny = d3_rf<M>(k + 12);
     q.zero = d3_rf<M>(k + 16), q.half = d3_rf<M>(k + 20);
     const uint64_t t2 = M::r64(k + 24);

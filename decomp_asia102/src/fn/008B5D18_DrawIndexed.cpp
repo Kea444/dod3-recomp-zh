@@ -12,12 +12,12 @@ enum : uint32_t {
     kInstances = 0x0199E75C,
     kDevice = 0x0199E594,
     kFlushEvery = 0x0199E780,
-    kDraws = 0x01A2A7FC,
-    kLabelA = 0x01A2A7F4,           // both set: a label after each draw
-    kLabelB = 0x01A2A7F8,
-    kInvalidate = 0x01A2A7F0,
-    kFence = 0x01A2A7EC,
-    kToFlush = 0x01A2A7E8,          // draws until the next flush
+    kDraws = 0x01A2A9FC,
+    kLabelA = 0x01A2A9F4,           // both set: a label after each draw
+    kLabelB = 0x01A2A9F8,
+    kInvalidate = 0x01A2A9F0,
+    kFence = 0x01A2A9EC,
+    kToFlush = 0x01A2A9E8,          // draws until the next flush
 };
 }  // namespace
 

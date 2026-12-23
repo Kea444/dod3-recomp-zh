@@ -26,8 +26,8 @@ template <class M> void d3_PrimitiveSnapshot(ppu_context* ctx)
         return ctx->fpr[1];
     };
     const double first = fade();
-    float f = d3_rf<M>(0x0016D1FC);
-    if (!(first <= (double)d3_rf<M>(0x0016D1F8))) f = (float)fade();
+    float f = d3_rf<M>(0x0016D2FC);
+    if (!(first <= (double)d3_rf<M>(0x0016D2F8))) f = (float)fade();
     M::w32(out + 0x10, a);
     M::w32(out + 0x14, b);
     M::w32(out + 0x18, c);

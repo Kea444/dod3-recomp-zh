@@ -11,13 +11,13 @@ template <class M> void d3_AnimNodeHasTwoParents(ppu_context* ctx)
     const uint32_t node = (uint32_t)ctx->gpr[3];
     ctx->gpr[3] = 0;
     if ((int32_t)M::r32(node + 0x60) <= 1) return;
-    M::w32(0x01A185AC, M::r32(0x01A185AC) + 1);
-    const float k0 = d3_rf<M>(0x0034A550);
+    M::w32(0x01A187AC, M::r32(0x01A187AC) + 1);
+    const float k0 = d3_rf<M>(0x0034A650);
     ctx->fpr[1] = (double)k0;
     int32_t count = 0;
     for (int32_t i = 0; i < (int32_t)M::r32(node + 0x60) && count < 2; i++) {
         const uint32_t p = M::r32(M::r32(node + 0x5C) + (uint32_t)i * 4u);
-        const uint32_t tag = M::r32(0x01A185AC);
+        const uint32_t tag = M::r32(0x01A187AC);
         if (M::r32(p + 0xB0) == tag) continue;
         M::w32(p + 0xB0, tag);
         if (!(M::r32(p + 0x40) >> 31)) continue;

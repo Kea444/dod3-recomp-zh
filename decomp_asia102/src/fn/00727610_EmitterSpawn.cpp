@@ -10,8 +10,8 @@ D3_LIFTED_DECL(00727610);
 
 namespace {
 enum : uint32_t {
-    kDetail = 0x01A12D8C,         // the detail mode; 2: all of it
-    kZero = 0x00727544,           // 0.0f, beside the code
+    kDetail = 0x01A12F8C,         // the detail mode; 2: all of it
+    kZero = 0x00727604,           // 0.0f, beside the code
     kSpawnFraction = 0xDC, kTime = 0xE4, kMax = 0xD8, kFired = 0x110,
     lIndex = 0x3C, lSpawn = 0x58, lEvents = 0x5C, lSpawning = 0x60,
     sRate = 72, sRateScale = 100, sBursts = 0x84,
@@ -38,7 +38,7 @@ template <class M> inline bool nothing_due(uint32_t self, float dt, float& left)
     }
     const uint32_t spawn = M::r32(lod + lSpawn);
     if (!plain_table<M>(spawn + sRateScale) || !plain_table<M>(spawn + sRate)) return false;
-    if (M::r32(M::r32(M::r32(self) + 0x60)) != 0x00726300) return false;
+    if (M::r32(M::r32(M::r32(self) + 0x60)) != 0x007263C0) return false;
     const float time = d3_rf<M>(self + kTime);
     const int32_t bursts = (int32_t)M::r32(spawn + sBursts + 4);
     if (bursts > 0) {

@@ -5,7 +5,7 @@
 
 namespace {
 using d3v::fma1;
-enum : uint32_t { kSinTable = 0x019AD65C, kOrigin = 0x01A0C494 };
+enum : uint32_t { kSinTable = 0x019AD85C, kOrigin = 0x01A0C694 };
 template <class M> inline float table(uint32_t a) { return d3_rf<M>(kSinTable + ((a >> 2 & 0x3FFF) << 2)); }
 }  // namespace
 

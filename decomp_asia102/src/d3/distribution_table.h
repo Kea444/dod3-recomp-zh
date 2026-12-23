@@ -11,7 +11,7 @@ inline float no_number(float a, float b, float c)
     if (a != a) memcpy(&u, &a, 4);
     else if (b != b) memcpy(&u, &b, 4);
     else if (c != c) memcpy(&u, &c, 4);
-    u |= 0x00400000;
+    u |= 0x00400100;
     float r;
     memcpy(&r, &u, 4);
     return r;

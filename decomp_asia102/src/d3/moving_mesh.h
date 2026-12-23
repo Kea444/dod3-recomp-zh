@@ -18,10 +18,10 @@ struct Sky {
         kVertex = 112, kFog = 212, kScreen = 168,
         kPixel = 164, kColour = 0x16C, kTwoSided = 0x164,
         kMode = 0x28, kBits = 0x2C, kColours = 0x2C, kFrame = 0x100, kStreams = 0,
-        kOff = 0x001B3914, kOn = 0x001B3910,
+        kOff = 0x001B3A14, kOn = 0x001B3A10,
         kDraw = 0x1B0, kPolicy = 0xC8, kBound = 0x84, kLast = 312,          /* the draw's frame: the policy, the shaders, for 00604E08 */
         kLink = 100, kElement = 20, kMesh = 0xC, kState = 72,               /* in a static draw list (0129F34C) */
-        kVertexType = 0x01AE54A0, kPixelTypeColour = 0x01AE5890, kPixelType = 0x01AE57E8,
+        kVertexType = 0x01AE5620, kPixelTypeColour = 0x01AE5A10, kPixelType = 0x01AE5968,
     };
     template <class M> static void light(ppu_context* ctx, uint64_t frame, uint32_t policy, uint32_t view, uint32_t info, uint32_t, uint32_t pp, uint32_t, uint32_t ps, uint32_t element)
     {
@@ -39,7 +39,7 @@ struct Sides {
         kMode = 0x24, kBits = 0x28, kColours = 0x28, kFrame = 0x100, kStreams = 1,
         kOff = 0x00089B90, kOn = 0x00089B94,
         kDraw = 0x250, kPolicy = 0x16C, kBound = 0x134, kLast = 472,
-        kVertexType = 0x01AE5DD0, kPixelTypeColour = 0x01AE61C0, kPixelType = 0x01AE6118,
+        kVertexType = 0x01AE5F50, kPixelTypeColour = 0x01AE6340, kPixelType = 0x01AE6298,
     };
     /* 00339D9C: 002219D8, then 002684E0 */
     template <class M> static void light(ppu_context* ctx, uint64_t frame, uint32_t, uint32_t view, uint32_t info, uint32_t vp, uint32_t pp, uint32_t vs, uint32_t ps, uint32_t element)
@@ -266,7 +266,7 @@ template <class M> inline bool lit(ppu_context* ctx, uint32_t x, uint32_t d)
         sides = type == 3 || type == 5 || type == 7 || !(flags >> 12 & 1) ? M::r32(info + 0xBC) : 1;
         if (type == 3 || type == 5 || type == 7) how = sides ? kSkySides : kSky;
         else {
-            if (!(flags >> 12 & 1) && (!sides || M::r32(0x01A13138) || wanted<M>(M::r32(info + 4), M::r32(d)) != 2)) return false;
+            if (!(flags >> 12 & 1) && (!sides || M::r32(0x01A13338) || wanted<M>(M::r32(info + 4), M::r32(d)) != 2)) return false;
             how = kSides;
         }
     }

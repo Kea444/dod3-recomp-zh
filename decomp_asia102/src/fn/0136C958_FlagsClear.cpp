@@ -5,7 +5,7 @@
 
 template <class M> void d3_FlagsClear(ppu_context* ctx)
 {
-    ctx->gpr[3] = (M::r64((uint32_t)ctx->gpr[3] - 0x34) & M::r64(0x0108B340)) == 0 ? 1 : 0;
+    ctx->gpr[3] = (M::r64((uint32_t)ctx->gpr[3] - 0x34) & M::r64(0x010891D0)) == 0 ? 1 : 0;
 }
 template void d3_FlagsClear<MemDirect>(ppu_context*);
 template void d3_FlagsClear<MemOverlay>(ppu_context*);

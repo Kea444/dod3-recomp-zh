@@ -6,7 +6,7 @@
 
 namespace d3ctr {
 
-enum : uint32_t { kVtable = 0x0175CB18, kIsRunning = 0x00A63E20, kTick = 0x00A63C70, kZero = 0x0008B6F0, kNameNone = 0x01A82A00 };
+enum : uint32_t { kVtable = 0x0175A378, kIsRunning = 0x00A61D20, kTick = 0x00A61B70, kZero = 0x0008B6F0, kNameNone = 0x01A82C00 };
 
 // The first timer from i on that is not below zero (a NaN counts as running), or n.
 template <class M> inline int32_t next_running(uint32_t list, int32_t i, int32_t n, float zero)

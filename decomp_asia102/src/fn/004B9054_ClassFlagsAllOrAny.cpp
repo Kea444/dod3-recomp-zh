@@ -7,20 +7,20 @@
 template <class M> void d3_ClassFlagsAllOrAny(ppu_context* ctx)
 {
     const uint32_t s = (uint32_t)ctx->gpr[3];
-    if (!M::r8(0x01A1D050)) {
-        M::w32(0x01A1D060, 3);
-        M::w8(0x01A1D050, 1);
+    if (!M::r8(0x01A1D250)) {
+        M::w32(0x01A1D260, 3);
+        M::w8(0x01A1D250, 1);
     }
-    const uint32_t m = M::r32(0x01A1D060);
+    const uint32_t m = M::r32(0x01A1D260);
     if (m - ((M::r32(M::r32(s) + 0x18) | 1) & m)) {
         ctx->gpr[3] = 1;
         return;
     }
-    if (!M::r8(0x01A1D058)) {
-        M::w32(0x01A1D070, 0);
-        M::w8(0x01A1D058, 1);
+    if (!M::r8(0x01A1D258)) {
+        M::w32(0x01A1D270, 0);
+        M::w8(0x01A1D258, 1);
     }
-    ctx->gpr[3] = (M::r32(M::r32(s) + 0x18) | 1) & M::r32(0x01A1D070) ? 1 : 0;
+    ctx->gpr[3] = (M::r32(M::r32(s) + 0x18) | 1) & M::r32(0x01A1D270) ? 1 : 0;
 }
 template void d3_ClassFlagsAllOrAny<MemDirect>(ppu_context*);
 template void d3_ClassFlagsAllOrAny<MemOverlay>(ppu_context*);

@@ -35,7 +35,7 @@ template <class M, void (*F)(ppu_context*)> inline void d3_lifted(ppu_context* c
 
 namespace gcm {
 enum : uint32_t {
-    kContext = 0x01AC3E38,      /* where the game keeps the context's address */
+    kContext = 0x01AC3FB8,      /* where the game keeps the context's address */
     kEnd = 0x4,                 /* the context: begin 0, end 4, current 8, callback 0xC */
     kCurrent = 0x8,
 };
@@ -55,7 +55,7 @@ template <class M> inline uint32_t vp_block(uint32_t cur, uint32_t base, uint32_
 {
     uint32_t rest = n & 31, blocks = n >> 5;
     for (; blocks; blocks--) {
-        M::w32(cur, 0x00841EFC);
+        M::w32(cur, 0x00841FBC);
         M::w32(cur + 4, base);
         M::move(cur + 8, data, 128);
         cur += 136;

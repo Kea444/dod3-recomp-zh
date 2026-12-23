@@ -22,8 +22,8 @@ enum : uint32_t {
 /* Depth read by the graphics itself (and no colour written)? */
 template <class M> inline bool by_hardware(bool no)
 {
-    if (!no && ((M::r32(0x01A13130) && M::r32(0x01A12AC4)) || M::r32(0x01A12ABC))) return true;
-    return M::r32(0x01A12AB8) != 0;
+    if (!no && ((M::r32(0x01A13330) && M::r32(0x01A12CC4)) || M::r32(0x01A12CBC))) return true;
+    return M::r32(0x01A12CB8) != 0;
 }
 
 /* What a material says of its shadow: does it cut holes (0xCC), is it lit through or fading in a way that needs its own
@@ -55,12 +55,12 @@ inline bool make(ppu_context* ctx, uint64_t frame, uint32_t policy, uint32_t fac
         return base_pass::shader<M>(ctx, frame, m, type, base_pass::virt<M>(ctx, frame, factory, 0x28));
     };
     M::w32(policy + 0x18, shader(own || depth_pass::moves<M>(material, owner) ? material : standard,
-                                 bits >> 25 & 1 ? 0x01AEA3C8 : whole ? 0x01AEA1D0 : hw ? 0x01AEA278 : 0x01AEA320));
+                                 bits >> 25 & 1 ? 0x01AEA548 : whole ? 0x01AEA350 : hw ? 0x01AEA3F8 : 0x01AEA4A0));
     uint32_t type, from = standard;
-    if (own) from = material, type = whole ? 0x01AEA668 : bits >> 25 & 1 ? 0x01AEA7B8 : 0x01AEA518;
-    else if (whole) type = fades ? 0x01AEA5C0 : 0x01AEA668;
-    else if (fades) type = 0x01AEA470;
-    else type = by_hardware<M>(option != 0) || (bits >> 25 & 1) ? 0 : 0x01AEA518;
+    if (own) from = material, type = whole ? 0x01AEA7E8 : bits >> 25 & 1 ? 0x01AEA938 : 0x01AEA698;
+    else if (whole) type = fades ? 0x01AEA740 : 0x01AEA7E8;
+    else if (fades) type = 0x01AEA5F0;
+    else type = by_hardware<M>(option != 0) || (bits >> 25 & 1) ? 0 : 0x01AEA698;
     M::w32(policy + 0x20, type ? shader(from, type) : 0);
     return true;
 }
@@ -88,16 +88,16 @@ template <class M> struct Bound {
 /* 0016AE80: is a light of this kind's shadow read by the graphics itself? */
 template <class M> inline bool light_by_hardware(uint32_t quality)
 {
-    if (M::r32(0x01A13130) && M::r32(0x01A12AC4)) return true;
-    if (!quality && M::r32(0x01A1312C)) return true;
+    if (M::r32(0x01A13330) && M::r32(0x01A12CC4)) return true;
+    if (!quality && M::r32(0x01A1332C)) return true;
     return quality >= 3 && quality <= 5;
 }
 
 /* 007664F0: the depth bias of a shadow. material_of(): the material the proxy draws with. */
 template <class M, class Of> inline float bias(ppu_context* ctx, uint64_t frame, uint32_t shadow, Of&& material_of)
 {
-    enum : uint32_t { kConst = 0x00766420 };
-    float b = d3_rf<M>(0x01A13148) * d3_rf<M>(kConst);
+    enum : uint32_t { kConst = 0x007664E0 };
+    float b = d3_rf<M>(0x01A13348) * d3_rf<M>(kConst);
     const uint32_t w = M::r32(shadow + 0x4BC), h = M::r32(shadow + 0x4C0);
     const uint32_t first = M::r32(shadow + 0x4E0);
     b = b / (float)(double)(w < h ? h : w);
@@ -117,7 +117,7 @@ template <class M, class Of> inline float bias(ppu_context* ctx, uint64_t frame,
     if (hw) b = b + d3_rf<M>(kConst + 4);
     if (flags >> 25 & 1) b = d3_rf<M>(kConst + 8);
     if (flags >> 26 & 1) b = b * d3_rf<M>(kConst + 12);
-    if (cascade > 0 && (flags >> 27 & 1)) b = (float)(double)cascade * d3_rf<M>(0x01A1315C) * b;
+    if (cascade > 0 && (flags >> 27 & 1)) b = (float)(double)cascade * d3_rf<M>(0x01A1335C) * b;
     return b;
 }
 
@@ -150,7 +150,7 @@ template <class M> inline void shared(ppu_context* ctx, uint32_t policy, uint32_
     }
     const uint32_t vertex = M::r32(vs + 0x2C);
 
-    const V4 k = v4_ld<M>(0x01A57100), r0 = v4_ld<M>(shadow + 112), r1 = v4_ld<M>(shadow + 128), r2 = v4_ld<M>(shadow + 144), r3 = v4_ld<M>(shadow + 160);
+    const V4 k = v4_ld<M>(0x01A57300), r0 = v4_ld<M>(shadow + 112), r1 = v4_ld<M>(shadow + 128), r2 = v4_ld<M>(shadow + 144), r3 = v4_ld<M>(shadow + 160);
     const V4 one = v4_splat(d3_rf<M>(kZero + 4)), none = {};
     const V4 dx = v4_splat(d3_rf<M>(shadow + 96)) - v4_splat(d3_rf<M>(view + 592));
     const V4 dy = v4_splat(d3_rf<M>(shadow + 100)) - v4_splat(d3_rf<M>(view + 596));
@@ -278,7 +278,7 @@ template <class M> inline int draw(ppu_context* ctx, uint32_t view, uint32_t sha
     M::w32(policy + 0x10, 0);       /* (bits are set in what was there) */
     M::w32(policy + 0x24, 0);
     uint32_t at_once = 0;
-    if (M::r32(0x0199BE8C) && M::r32(0x01A12C50) == 4 && (flags >> 26 & 1)) {
+    if (M::r32(0x0199BE8C) && M::r32(0x01A12E50) == 4 && (flags >> 26 & 1)) {
         const uint32_t type = M::r8(M::r32(shadow + 8) + 0x158);
         at_once = type == 4 || type == 5;
     }

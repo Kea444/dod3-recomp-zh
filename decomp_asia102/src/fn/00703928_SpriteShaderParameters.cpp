@@ -48,7 +48,7 @@ template <class M> void d3_SpriteShaderParameters(ppu_context* ctx)
     const uint64_t entry = ctx->gpr[1], sp = entry - 0x1A0;
     const uint32_t f = (uint32_t)sp;
     ctx->gpr[1] = sp;
-    const float zero = d3_rf<M>(0x003A9A80), one = d3_rf<M>(0x003A9A84);
+    const float zero = d3_rf<M>(0x003A9B80), one = d3_rf<M>(0x003A9B84);
     const uint32_t k1 = 0x3F800000u;
     const auto send = [&](uint32_t offset, uint32_t bytes, uint32_t data) {
         ctx->gpr[3] = M::r32(shader + 0x2C);
@@ -73,7 +73,7 @@ template <class M> void d3_SpriteShaderParameters(ppu_context* ctx)
 
     const uint32_t lock = M::r8(factory + 0x1C5);
     if (!lock) {
-        const float tiny = d3_rf<M>(0x003A9A88), half = d3_rf<M>(0x003A9A8C);
+        const float tiny = d3_rf<M>(0x003A9B88), half = d3_rf<M>(0x003A9B8C);
         for (int row = 0; row < 2; row++) {
             const V3 v = d3v::rd3<M>(view + 0x330 + 0x10 * row);
             const float m = fma1(v.z, v.z, fma1(v.x, v.x, v.y * v.y));
@@ -118,7 +118,7 @@ template <class M> void d3_SpriteShaderParameters(ppu_context* ctx)
             V3 v = d3v::rd3<M>(factory + 0x1EC);
             const float m = fma1(v.z, v.z, fma1(v.x, v.x, v.y * v.y));
             if (m != one) {
-                const float tiny = d3_rf<M>(0x003A9A88), half = d3_rf<M>(0x003A9A8C);
+                const float tiny = d3_rf<M>(0x003A9B88), half = d3_rf<M>(0x003A9B8C);
                 const float g = inverse_root(m, half, one);
                 const bool some = (double)m - (double)tiny >= 0.0;
                 v.x = some ? v.x * g : zero;
@@ -129,7 +129,7 @@ template <class M> void d3_SpriteShaderParameters(ppu_context* ctx)
             parameter(0x2C, f + 0xB0, 16);
         }
     }
-    const uint32_t platform = M::r32(0x01A12C50);
+    const uint32_t platform = M::r32(0x01A12E50);
     if (platform == 1 || platform == 6) {
         for (uint32_t k = 0; k < 16; k++) M::w32(f + 0xE0 + 4 * k, k == 5 || k == 8 || k == 9 || k == 12 ? k1 : 0);
         parameter(0x30, f + 0xE0, 64);

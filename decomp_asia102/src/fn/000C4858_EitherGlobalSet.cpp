@@ -4,7 +4,7 @@
 
 template <class M> void d3_EitherGlobalSet(ppu_context* ctx)
 {
-    ctx->gpr[3] = M::r32(0x01A0C2AC) || M::r32(0x01A0C2B4) ? 1 : 0;
+    ctx->gpr[3] = M::r32(0x01A0C4AC) || M::r32(0x01A0C4B4) ? 1 : 0;
 }
 template void d3_EitherGlobalSet<MemDirect>(ppu_context*);
 template void d3_EitherGlobalSet<MemOverlay>(ppu_context*);

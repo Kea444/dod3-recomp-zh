@@ -3,7 +3,7 @@
 #include "d3/gcm.h"
 
 namespace vertex_constants {
-enum : uint32_t { kBufferLast = 0x01A12D40 };     /* the last word of the small buffer for odd sizes */
+enum : uint32_t { kBufferLast = 0x01A12F40 };     /* the last word of the small buffer for odd sizes */
 
 /* cellGcmSetVertexProgramParameterBlock(context, first constant, count, data). False where the lifted body has to do
  * it: nothing is written then. */

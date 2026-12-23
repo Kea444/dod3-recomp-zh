@@ -8,7 +8,7 @@ template <class M> void d3_AccumulateStats(ppu_context* ctx)
     const uint32_t t = (uint32_t)ctx->gpr[3], s = (uint32_t)ctx->gpr[4];
     for (uint32_t k = 0; k < 0x40; k += 4) {
         if (k == 0x10) {
-            M::w32(t + 0x1E8, M::r32(0x01A15D04) + M::r32(0x01A15D0C));
+            M::w32(t + 0x1E8, M::r32(0x01A15F04) + M::r32(0x01A15F0C));
             continue;
         }
         M::w32(t + 0x1D8 + k, M::r32(t + 0x1D8 + k) + M::r32(s + 0x24 + k));

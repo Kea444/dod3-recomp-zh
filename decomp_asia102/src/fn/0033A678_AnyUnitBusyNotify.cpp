@@ -12,10 +12,10 @@ template <class M> void d3_AnyUnitBusyNotify(ppu_context* ctx)
     bool any = false;
     for (int32_t i = 0; i < n; i++)
         if (M::r32(d + (uint32_t)i * 4256u + 0x508)) any = true;
-    if (!any || !M::r32(0x01A130FC)) return;
+    if (!any || !M::r32(0x01A132FC)) return;
     const uint64_t sp = ctx->gpr[1];
     ctx->gpr[1] = sp - 0x70;
-    ctx->gpr[3] = 0x01A247F0;
+    ctx->gpr[3] = 0x01A249F0;
     D3_CALL(M, ctx, 00762B88);
     ctx->gpr[1] = sp;
 }

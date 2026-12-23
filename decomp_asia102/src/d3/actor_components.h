@@ -156,7 +156,7 @@ struct Place {
     {
         if (made) return;
         made = true;
-        const uint32_t table = 0x019AD65C;
+        const uint32_t table = 0x019AD85C;
         const uint32_t pitch = word(3), yaw = word(4), roll = word(5);
         const float SP = d3_rf<M>(table + (pitch & 0xFFFC)), SY = d3_rf<M>(table + (yaw & 0xFFFC)), SR = d3_rf<M>(table + (roll & 0xFFFC));
         const float CP = d3_rf<M>(table + ((pitch + 0x4000) & 0xFFFC)), CY = d3_rf<M>(table + ((yaw + 0x4000) & 0xFFFC)),
@@ -203,7 +203,7 @@ template <class M> static inline bool is_primitive(ppu_context* ctx, uint32_t ob
 {
     uint32_t cls = M::r32(kPrimitiveComponentClass);
     if (__builtin_expect(!cls, 0)) {
-        ctx->gpr[3] = 0x01634960;
+        ctx->gpr[3] = 0x016321E0;
         D3_CALL(M, ctx, 00166198);
         M::w32(kPrimitiveComponentClass, (uint32_t)ctx->gpr[3]);
         D3_CALL(M, ctx, 001660EC);
@@ -232,7 +232,7 @@ template <class M> static void attach_body(ppu_context* ctx, uint32_t comp, uint
     vcall<M>(ctx, comp, kSlotIsValid);
     if ((uint32_t)ctx->gpr[3]) vcall<M>(ctx, comp, kSlotAttach);
     if (comp && is_primitive<M>(ctx, comp)) {
-        const uint32_t streaming = M::r32(0x01A15CF0);
+        const uint32_t streaming = M::r32(0x01A15EF0);
         ctx->gpr[4] = comp;
         vcall<M>(ctx, streaming, 0x58);
     }
@@ -280,7 +280,7 @@ template <class M> static inline void update_components(ppu_context* ctx, uint32
     ctx->gpr[28] = actor;
     ctx->gpr[31] = mat;
     if (collision) {
-        ctx->gpr[24] = 0x01634960;
+        ctx->gpr[24] = 0x016321E0;
         for (uint32_t i = 0; i < M::r32(actor + kActorComponents + 4); i++) {
             const uint32_t comp = M::r32(M::r32(actor + kActorComponents) + i * 4);
             if (!comp) continue;

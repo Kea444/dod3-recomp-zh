@@ -38,7 +38,7 @@ template <class M> void d3_MatrixRotator(ppu_context* ctx)
     const double pitch = angle(xz, (double)sqrtf((float)madds(xx, xx, muls(xy, xy))));
     const double yaw = angle(xy, xx);
     const int32_t pi = f2i32(pitch), yi = f2i32(yaw);
-    const uint32_t tab = 0x019AD65C;
+    const uint32_t tab = 0x019AD85C;
     const double sr = f(tab), cr = f(tab + 0x4000);
     const auto t = [&](int32_t a) { return f(tab + ((uint32_t)((a >> 2) << 2) & 0xFFFCu)); };
     // (the original converts yaw first: its r3 holds yaw, r5 pitch)

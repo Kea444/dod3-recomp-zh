@@ -7,7 +7,7 @@
 //
 // The guest's r1 is the same at every call as in the original: the addresses of parameters are kept in globals.
 //
-// GNatives (0x019BF2F0) is filled once, when the program starts (0x000899D0). Each opcode below looks whether its place
+// GNatives (0x019BF4F0) is filled once, when the program starts (0x000899D0). Each opcode below looks whether its place
 // there still holds the function it stands for; if not, and for every other opcode, the call goes through the table.
 //
 // Class objects of UBoolProperty, UArrayProperty and UInterface are taken as made: they are when the first script runs.
@@ -28,23 +28,23 @@ extern bool dod3_keep_post_dec(uint32_t property);
 namespace d3vm {
 
 enum : uint32_t {
-    kNatives = 0x019BF2F0,       // { function descriptor, this adjust } by opcode
-    kCasts = 0x019C72F4,         // the same, for the primitive casts
+    kNatives = 0x019BF4F0,       // { function descriptor, this adjust } by opcode
+    kCasts = 0x019C74F4,         // the same, for the primitive casts
     kGProperty = 0x0197FFB4,     // the last variable evaluated: the property,
     kGPropAddr = 0x0197FFD4,     //   its address,
     kGPropObject = 0x0197FFD8,   //   the object it is in, or 0
-    kRuntimeFlags = 0x019AD608,  // GRuntimeUCFlags: 1 array length set, 2 optional parameter left out, 4 no bounds check
+    kRuntimeFlags = 0x019AD808,  // GRuntimeUCFlags: 1 array length set, 2 optional parameter left out, 4 no bounds check
     kGMalloc = 0x0197FFA0,
     kGError = 0x0197FF84,
     kGWorld = 0x0199B880,
-    kNameTable = 0x019C81E8,     // FName::Names, its data
+    kNameTable = 0x019C83E8,     // FName::Names, its data
     kBoolClass = 0x01990C34,     // UBoolProperty's class
     kArrayClass = 0x01990C54,    // UArrayProperty's class
     kInterfaceClass = 0x01990BE8,
     kDebugger = 0x01980268,
-    kEmptyString = 0x01584588,
-    kUninitialized = 0x016349A4, // "<uninitialized>"
-    kDummyVar = 0x01A0F8C8,
+    kEmptyString = 0x01582068,
+    kUninitialized = 0x01632224, // "<uninitialized>"
+    kDummyVar = 0x01A0FAC8,
     kEventDepth = 0x01990D0C,    // how deep ProcessEvent is
 
     // FFrame
@@ -63,16 +63,16 @@ enum : uint32_t {
     // UProperty
     pDim = 0x40, pElementSize = 0x44, pFlags = 0x4C /* the low word */, pOffset = 0x54, pNextLink = 0x5C, pMask = 0x64, pStruct = 0x64,
     // property flags
-    CPF_Const = 2, CPF_Optional = 0x10, CPF_Net = 0x20, CPF_Parm = 0x80, CPF_Out = 0x100, CPF_Return = 0x400, CPF_NeedCtor = 0x00400000,
+    CPF_Const = 2, CPF_Optional = 0x10, CPF_Net = 0x20, CPF_Parm = 0x80, CPF_Out = 0x100, CPF_Return = 0x400, CPF_NeedCtor = 0x00400100,
     // vtable slots
     vIsPendingKill = 0x30, vNotify = 0xC4, vRemote = 0x10C, vCopyOne = 0x158, vCopy = 0x15C, vHasValue = 0x160, vDestroy = 0x168,
     // vtables of properties
-    kVtByte = 0x01636860, kVtInt = 0x01636A00, kVtFloat = 0x01636D40, kVtObject = 0x01636EE0, kVtClass = 0x01637220, kVtName = 0x01637560,
-    kVtStruct = 0x01637BE0, kVtStr = 0x01637700,
+    kVtByte = 0x016340E0, kVtInt = 0x01634280, kVtFloat = 0x016345C0, kVtObject = 0x01634760, kVtClass = 0x01634AA0, kVtName = 0x01634DE0,
+    kVtStruct = 0x01635460, kVtStr = 0x01634F80,
     // functions reached through vtables
-    kFnNothing = 0x00018EF0, kFnFalse = 0x000C4800, kFnTrue = 0x00049D20, kFnActorRemote = 0x004DBE2C, kFnActorNotify = 0x002DF2A4,
-    kFnObjectPendingKill = 0x00EF9200, kFnActorPendingKill = 0x00F5FD34, kFnProcessInternal = 0x000D2E80,
-    kFnStrCopy = 0x001208AC, kFnStrCopyOne = 0x0012F1AC, kFnStrDestroy = 0x0012F3C4,
+    kFnNothing = 0x00018EF0, kFnFalse = 0x000C4800, kFnTrue = 0x00049D20, kFnActorRemote = 0x004DBF0C, kFnActorNotify = 0x002DF3A4,
+    kFnObjectPendingKill = 0x00EF7090, kFnActorPendingKill = 0x00F5DBC4, kFnProcessInternal = 0x000D2E80,
+    kFnStrCopy = 0x001209FC, kFnStrCopyOne = 0x0012F2C4, kFnStrDestroy = 0x0012F4DC,
 };
 
 // ---- calls to the outside ----
@@ -318,7 +318,7 @@ template <class M> __attribute__((noinline)) void struct_defaults(ppu_context* c
         call_code<M>(ctx, sp, slot_code<M>(prop, vCopyOne));
     }
 }
-template <class M> inline bool is_struct_property(uint32_t prop) { return M::r32(M::r32(prop + oClass) + cCastFlags) & 0x00100000; }
+template <class M> inline bool is_struct_property(uint32_t prop) { return M::r32(M::r32(prop + oClass) + cCastFlags) & 0x00100148; }
 
 template <class M> inline void struct_defaults_list(ppu_context* ctx, uint32_t sp, uint32_t prop, uint32_t locals)
 {
@@ -354,7 +354,7 @@ template <class M> inline uint32_t variable_size(ppu_context* ctx, uint32_t sp, 
     }
     ctx->gpr[1] = sp;
     ctx->gpr[3] = M::r32(kGError);
-    ctx->gpr[4] = 0x01637F20;
+    ctx->gpr[4] = 0x016357A0;
     ctx->gpr[5] = type;
     D3_CALL(M, ctx, 00012538);
     return 0;
@@ -403,7 +403,7 @@ template <class M> inline uint32_t find_function(uint32_t self, uint64_t name)
 //
 // Over real memory only. DOD3_FOUND_CHECK=1 compares every answer with the lookup and the memory, and says what differs,
 // and whether a second thread looked.
-enum : uint32_t { kGcVisited = 0x019C80EC, kGcDestroyed = 0x019C80F0 };
+enum : uint32_t { kGcVisited = 0x019C82EC, kGcDestroyed = 0x019C82F0 };
 struct alignas(64) Kept {
     uint64_t name;
     uint32_t state, cls, f, era, flags, fname, vtable;       // (of the object it was called with first,
@@ -655,7 +655,7 @@ __attribute__((noinline)) uint32_t call_script(ppu_context* ctx, uint32_t sp, ui
         locals = r1 + 0x90;
         M::fill(locals, 0, size);
     }
-    M::w32(nf + fVtable, 0x016347D8);
+    M::w32(nf + fVtable, 0x01632058);
     M::w32(nf + 4, 1);
     M::w32(nf + 8, 0);
     M::w32(nf + 12, 1);
@@ -836,7 +836,7 @@ template <class M> void process_event(ppu_context* ctx, uint32_t sp, uint32_t ob
         r1 -= (((size + 7) & ~7u) + 127) & ~15u;
         locals = r1 + 0x70;
     }
-    M::w32(nf + fVtable, 0x016347D8);
+    M::w32(nf + fVtable, 0x01632058);
     M::w32(nf + 4, 1);
     M::w32(nf + 8, 0);
     M::w32(nf + 12, 1);
@@ -849,7 +849,7 @@ template <class M> void process_event(ppu_context* ctx, uint32_t sp, uint32_t ob
     M::w32(nf + fOutParms, 0);
     M::move(locals, parms, parm_size);
     M::fill(locals + parm_size, 0, size - parm_size);
-    if (M::r32(func + uFlags) & 0x00404000) {
+    if (M::r32(func + uFlags) & 0x00404100) {
         uint32_t last = nf + fOutParms;
         for (uint32_t prop = M::r32(func + sChildren); prop; prop = M::r32(prop + sNext)) {
             const uint32_t fl = M::r32(prop + pFlags);
@@ -898,7 +898,7 @@ template <class M> void process_event(ppu_context* ctx, uint32_t sp, uint32_t ob
         }
     }
     M::w32(kEventDepth, M::r32(kEventDepth) - 1);
-    M::w32(nf + fVtable, 0x016342F8);
+    M::w32(nf + fVtable, 0x01631B78);
     M::w32(kRuntimeFlags, M::r32(kRuntimeFlags) & ~2u);
 }
 
@@ -958,7 +958,7 @@ template <class M, class S> inline uint32_t op_bool_variable(ppu_context* ctx, u
 }
 
 // "Accessed None": the frame's script used an object that is not there
-template <class M> __attribute__((noinline)) void accessed_none(ppu_context* ctx, uint32_t sp, uint32_t fr, uint32_t kind = 769, uint32_t with = 0x0159D6C8, uint32_t without = 0x0159D6F0)
+template <class M> __attribute__((noinline)) void accessed_none(ppu_context* ctx, uint32_t sp, uint32_t fr, uint32_t kind = 769, uint32_t with = 0x0159B1A8, uint32_t without = 0x0159B1D0)
 {
     const uint32_t s = sp + 0x74;                            // an FString: data, length, room
     const uint32_t prop = M::r32(kGProperty);
@@ -1014,7 +1014,7 @@ template <class M> __attribute__((noinline)) void accessed_none(ppu_context* ctx
 template <class M> __attribute__((noinline)) uint32_t context_none(ppu_context* ctx, uint32_t sp, uint32_t fr, uint32_t code, uint32_t out, bool cls = false)
 {
     M::w32(fr + fCode, code);
-    if (cls) accessed_none<M>(ctx, sp, fr, 789, 0x0159D990, 0x0159D9D8);
+    if (cls) accessed_none<M>(ctx, sp, fr, 789, 0x0159B470, 0x0159B4B8);
     else accessed_none<M>(ctx, sp, fr);
     if (const uint32_t d = M::r32(kDebugger)) {
         ctx->gpr[3] = d;
@@ -1133,7 +1133,7 @@ template <class M> __attribute__((noinline)) uint32_t let_special(ppu_context* c
 {
     if (!at) {                                               // "Attempt to assign variable through None"
         M::w32(fr + fCode, code);
-        warn<M>(ctx, nsp, fr, 0x0159D678, 0);
+        warn<M>(ctx, nsp, fr, 0x0159B158, 0);
         code = M::r32(fr + fCode);
         at = kDummyVar;
         M::w32(kGPropAddr, at);
@@ -1486,7 +1486,7 @@ template <class M, class S> inline uint32_t op_divide(ppu_context* ctx, uint32_t
     code = step<M>(ctx, nsp, M::r32(fr + fObject), fr, code, b) + 1;
     if (__builtin_expect(as_float(b.v) == 0.0f, 0)) {
         M::w32(fr + fCode, code);
-        warn<M>(ctx, nsp, fr, 0x0159D7BC, 0);                // "Divide by zero"
+        warn<M>(ctx, nsp, fr, 0x0159B29C, 0);                // "Divide by zero"
         code = M::r32(fr + fCode);
     }
     const float x = as_float(a.v), y = as_float(b.v);
@@ -1606,10 +1606,10 @@ template <class M, class S> inline uint32_t outside(ppu_context* ctx, uint32_t s
     out.template reload<M>();
     return M::r32(fr + fCode);
 }
-// An int written as text: FString::Printf("%i") (the format at 0x0159D774), with the blocks of memory it takes and gives back on the way.
+// An int written as text: FString::Printf("%i") (the format at 0x0159B254), with the blocks of memory it takes and gives back on the way.
 template <class M> __attribute__((noinline)) void int_to_string(ppu_context* ctx, uint32_t sp, uint32_t v, uint32_t out)
 {
-    const uint32_t f = sp - 0xA0, f2 = f - 0x1A0 - 0xB0, f3 = f2 - 0xE0, format = 0x0159D774;
+    const uint32_t f = sp - 0xA0, f2 = f - 0x1A0 - 0xB0, f3 = f2 - 0xE0, format = 0x0159B254;
     uint8_t d[24];
     uint32_t n = 0, u = (int32_t)v < 0 ? 0u - v : v;
     char t[12];
@@ -1660,7 +1660,7 @@ template <class M, class S> inline uint32_t op_cast(ppu_context* ctx, uint32_t s
         return code;
     }
     }
-    if (!S::word && M::r64(entry) == 0x0192D730ull << 32 && out.wanted() && M::r32(0x0159D774) == 0x00250069 && !M::r16(0x0159D778)) {
+    if (!S::word && M::r64(entry) == 0x0192D730ull << 32 && out.wanted() && M::r32(0x0159B254) == 0x00250169 && !M::r16(0x0159B258)) {
         const uint32_t f = sp - 0x70 - 0xA0;
         M::w32(f + 0x70, 0);
         ToWord v{ 0, f + 0x70 };

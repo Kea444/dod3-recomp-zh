@@ -33,7 +33,7 @@ template <class M> void d3_TickAnimNodes(ppu_context* ctx)
     if (const uint32_t anim = M::r32(self + kAnimTree)) {
         uint32_t cls = M::r32(0x0199958C);
         if (!cls) {
-            ctx->gpr[3] = 0x01634960;
+            ctx->gpr[3] = 0x016321E0;
             D3_CALL(M, ctx, 0026E2A8);
             M::w32(0x0199958C, (uint32_t)ctx->gpr[3]);
             D3_CALL(M, ctx, 0026E168);
@@ -59,7 +59,7 @@ template <class M> void d3_TickAnimNodes(ppu_context* ctx)
     M::fill(M::r32(self + kWeights), 0, n * 4);
     M::w32(self + kTickTag, M::r32(self + kTickTag) + 1);
     M::w32(M::r32(self + kWeights), 0x3F800000);
-    const float zero = (int32_t)n > 0 ? d3_rf<M>(0x0034A550) : 0;
+    const float zero = (int32_t)n > 0 ? d3_rf<M>(0x0034A650) : 0;
     /* A node's own function may change anything of the component: what the loop holds is read again after one. */
     uint32_t relevant = 0, weights = 0, nodes = 0;
     bool known = false;

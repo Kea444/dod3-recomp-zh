@@ -12,7 +12,7 @@
 #include <math.h>
 
 namespace frustum {
-enum : uint32_t { kFloats = 0x0016B3A8 };       // the shortest squared normal, 0.5, 1: in the code
+enum : uint32_t { kFloats = 0x0016B4A8 };       // the shortest squared normal, 0.5, 1: in the code
 
 #if D3_AVX2 && !defined(V4_PLAIN)
 inline __m128 madd2(__m128 a, __m128 c, __m128 b)

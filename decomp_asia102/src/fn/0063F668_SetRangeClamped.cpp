@@ -6,7 +6,7 @@
 template <class M> void d3_SetRangeClamped(ppu_context* ctx)
 {
     const uint32_t o = (uint32_t)ctx->gpr[3];
-    const double k0 = (double)d3_rf<M>(0x0041EE60), k1 = (double)d3_rf<M>(0x0041EE64), c = ctx->fpr[3];
+    const double k0 = (double)d3_rf<M>(0x0041EF60), k1 = (double)d3_rf<M>(0x0041EF64), c = ctx->fpr[3];
     d3_wf<M>(o + 0x50, (float)ctx->fpr[1]);
     d3_wf<M>(o + 0x54, (float)ctx->fpr[2]);
     const double sel = k0 - c >= 0.0 ? k1 : c;

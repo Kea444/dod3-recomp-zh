@@ -17,7 +17,7 @@ template <class M> void d3_ActorIteratorBegin(ppu_context* ctx)
     uint32_t level = M::r32(M::r32(M::r32(0x0199B880) + 0x44));
     int32_t n = (int32_t)M::r32(level + 0x2AC), idx = -1, lvl = 0;
     uint32_t steps = 0, cur = 0;
-    const auto skipped = [&]() { return M::r32(level + 0x388) && !M::r32(0x019BD6EC); };
+    const auto skipped = [&]() { return M::r32(level + 0x388) && !M::r32(0x019BD8EC); };
     enum { kTop, kNextLevel, kCheck } state = kTop;
     for (;;) {
         if (state == kTop) {

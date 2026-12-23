@@ -53,19 +53,19 @@ template <class M> inline void shadow_value(ppu_context* ctx, uint32_t p)
     if (M::r32(p + 0x2ADC) & 0x40000) M::w32(p + 0x2D2C, 0x3ECCCCCD);
     else {
         const uint32_t f = M::r32(p + 0x524);
-        const float step = d3_rf<M>(0x0099BC98), v = d3_rf<M>(p + 0x2D2C), dt = d3_rf<M>(p + 0x51C);
+        const float step = d3_rf<M>(0x0099AFD8), v = d3_rf<M>(p + 0x2D2C), dt = d3_rf<M>(p + 0x51C);
         if (f & 4) {
-            const float low = d3_rf<M>(0x0099BC9C), to = -d3v::fma1(dt, step, -v);
+            const float low = d3_rf<M>(0x0099AFDC), to = -d3v::fma1(dt, step, -v);
             d3_wf<M>(p + 0x2D2C, (double)low - (double)to >= 0.0 ? low : to);
         } else {
-            const float to = d3v::fma1(dt, step, v), high = d3_rf<M>(0x0099BCA0);
+            const float to = d3v::fma1(dt, step, v), high = d3_rf<M>(0x0099AFE0);
             d3_wf<M>(p + 0x2D2C, (double)to - (double)high >= 0.0 ? high : to);
         }
     }
     ctx->gpr[1] = sp - 0x80 - 0x70;
     const uint32_t out = (uint32_t)(sp - 0x80) + 0x70;
     ctx->gpr[3] = out;
-    ctx->gpr[4] = high_mode(mode) ? 0x016214D8 : 0x016214E8;        // "ShadowIntensity", "Intensity7"
+    ctx->gpr[4] = high_mode(mode) ? 0x0161ED8C : 0x0161ED9C;        // "ShadowIntensity", "Intensity7"
     ctx->gpr[5] = 0;
     ctx->gpr[6] = 1;
     D3_CALL(M, ctx, 0004F930);

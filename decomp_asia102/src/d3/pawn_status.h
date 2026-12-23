@@ -59,7 +59,7 @@ template <class M> inline void switch_effects(ppu_context* ctx, uint32_t p, uint
             M::w32(at, i);
             M::w32(at + 4, on ? 0x80000000u : 0);
             ctx->gpr[3] = p;
-            ctx->gpr[4] = (uint64_t)M::r32(0x01A83498) << 32 | M::r32(0x01A8349C);
+            ctx->gpr[4] = (uint64_t)M::r32(0x01A83698) << 32 | M::r32(0x01A8369C);
             ctx->gpr[5] = 0;
             D3_CALL(M, ctx, 000C8ED4);
             ctx->gpr[4] = ctx->gpr[3];
@@ -147,7 +147,7 @@ inline int32_t away(int32_t v) { return (int32_t)(v < 0 ? 0u - (uint32_t)v : (ui
 // the script's event with a name and a place (Sqex03 effect calls); frame: the caller's r1 - 0x110
 template <class M> inline void effect_event(ppu_context* ctx, uint32_t p, uint32_t at, uint32_t effect, uint32_t of)
 {
-    const uint32_t a = M::r32(0x01A83220);
+    const uint32_t a = M::r32(0x01A83418);
     M::w32(at + 0x20, 0);
     M::w32(at + 0x00, effect);
     d3_wf<M>(at + 0x04, d3_rf<M>(of + 0x54));
@@ -158,7 +158,7 @@ template <class M> inline void effect_event(ppu_context* ctx, uint32_t p, uint32
     M::w32(at + 0x18, M::r32(of + 0x68));
     M::w32(at + 0x1C, 0xFFFFFFFFu);
     ctx->gpr[3] = p;
-    ctx->gpr[4] = (uint64_t)a << 32 | M::r32(0x01A83224);
+    ctx->gpr[4] = (uint64_t)a << 32 | M::r32(0x01A8341C);
     ctx->gpr[5] = 0;
     D3_CALL(M, ctx, 000C8ED4);
     ctx->gpr[4] = ctx->gpr[3];
@@ -183,16 +183,16 @@ template <class M> void gauges_tick(ppu_context* ctx, uint32_t p)
     }
     const uint32_t mode = M::r8(p + 0x5E0);
     if (player_mode(mode)) {
-        if (gauge1<M>(ctx, p) <= 0 && !(M::r32(p + 0x1070) & 0x100000)) {
+        if (gauge1<M>(ctx, p) <= 0 && !(M::r32(p + 0x1070) & 0x00100148)) {
             const uint32_t c = M::r32(p + 0x5D4);
-            gauge_bits<M>(p, 0, 0x100000);
+            gauge_bits<M>(p, 0, 0x00100148);
             set_timer<M>(ctx, c, 17, d3_rf<M>(M::r32(p + 0x2CB8) + 0x2EC));
         }
-        if (M::r32(M::r32(p + 0x5EC) + 0x14C) & 0x1000000)
+        if (M::r32(M::r32(p + 0x5EC) + 0x14C) & 0x00FFDE90)
             set_timer<M>(ctx, M::r32(p + 0x5D4), 31, d3_rf<M>(M::r32(p + 0x2CB8) + 0x2E8));
         if (!running<M>(ctx, M::r32(p + 0x5D4), 17)) {
             uint32_t cfg = M::r32(p + 0x5EC);
-            if (M::r32(p + 0x1070) & 0x100000) {
+            if (M::r32(p + 0x1070) & 0x00100148) {
                 v = (int32_t)M::r32(status_entry<M>(ctx, p) + 0x3C);
                 if (!(whole(away(v)) <= zero)) {
                     const double k = rate<M>(ctx, p);
@@ -202,7 +202,7 @@ template <class M> void gauges_tick(ppu_context* ctx, uint32_t p)
                     change_gauge<M>(ctx, p, 1, f * d3_rf<M>(p + 0x51C), zero, 0);
                 }
                 const int32_t g = gauge1<M>(ctx, p);
-                if (g == gauge1_max<M>(ctx, p)) gauge_bits<M>(p, 0x100000, 0);
+                if (g == gauge1_max<M>(ctx, p)) gauge_bits<M>(p, 0x00100148, 0);
             } else {
                 uint32_t extra;
                 float drain;
@@ -232,9 +232,9 @@ template <class M> void gauges_tick(ppu_context* ctx, uint32_t p)
                             f = (float)((double)f * k);
                             sum = (float)__builtin_fma((double)f, (double)dt, sum);
                             if (sum > zero) M::w32(p + 0x10E8, M::r32(p + 0x10E8) & ~0x4000000u);
-                            else if (!(M::r32(p + 0x10E8) & 0x4000000)) {
+                            else if (!(M::r32(p + 0x10E8) & 0x04000000)) {
                                 set_timer<M>(ctx, M::r32(p + 0x5D4), 31, d3_rf<M>(M::r32(p + 0x2CB8) + 0x2E8));
-                                M::w32(p + 0x10E8, M::r32(p + 0x10E8) | 0x4000000);
+                                M::w32(p + 0x10E8, M::r32(p + 0x10E8) | 0x04000000);
                             }
                             if (!running<M>(ctx, M::r32(p + 0x5D4), 31)) change_gauge<M>(ctx, p, 1, sum, zero, 0);
                         }
@@ -243,18 +243,18 @@ template <class M> void gauges_tick(ppu_context* ctx, uint32_t p)
             }
         }
     } else if (mode - 7u < 3u && M::r8(p + 0x5E1) == 2) {
-        if (!(M::r32(p + 0x1070) & 0x100000)) {
+        if (!(M::r32(p + 0x1070) & 0x00100148)) {
             if (gauge1<M>(ctx, p) <= 0) {
-                gauge_bits<M>(p, 0, 0x100000);
+                gauge_bits<M>(p, 0, 0x00100148);
                 const uint32_t kind = M::r32(M::r32(M::r32(p + 0x460) + 0x398) + 0xC8) + M::r8(p + 0x455) * 196;
                 set_timer<M>(ctx, M::r32(p + 0x5D4), 17, whole((int32_t)M::r32(kind + 0x28)));
             }
         } else if (!running<M>(ctx, M::r32(p + 0x5D4), 17)) {
-            gauge_bits<M>(p, 0x100000, 0);
+            gauge_bits<M>(p, 0x00100148, 0);
             change_gauge<M>(ctx, p, 1, whole(gauge1_max<M>(ctx, p)), zero, 0);
         }
     }
-    if ((M::r32(p + 0x528) & 0x10000000) && gauge1<M>(ctx, p) <= 1 && !(M::r32(p + 0x1070) & 0x100000)) {
+    if ((M::r32(p + 0x528) & 0x10000000) && gauge1<M>(ctx, p) <= 1 && !(M::r32(p + 0x1070) & 0x00100148)) {
         const uint32_t f = (uint32_t)ctx->gpr[1];
         effect_event<M>(ctx, p, f + 0x94, M::r32(M::r32(M::r32(p + 0x2B98) + 0x2CC0) + 0x268), p);
         const uint32_t o = M::r32(p + 0x2B98);

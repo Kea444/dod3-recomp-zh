@@ -6,7 +6,7 @@
 
 namespace {
 using d3v::fma1;
-enum : uint32_t { kConst = 0x00FBDE78 };
+enum : uint32_t { kConst = 0x00FBBD08 };
 }
 
 template <class M> void d3_DepthRangeParams(ppu_context* ctx)

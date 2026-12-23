@@ -7,9 +7,9 @@ template <class M> void d3_RenderFlagFromScene(ppu_context* ctx)
 {
     const uint32_t s = (uint32_t)ctx->gpr[3];
     const uint32_t a = M::r32(s + 0x1EC);
-    M::w32(0x01A12DC0, 0);
+    M::w32(0x01A12FC0, 0);
     const uint32_t f = a || M::r32(s + 0x1F0) >> 31 ? 1 : 0;
-    if (f) M::w32(0x01A12DC0, 1);
+    if (f) M::w32(0x01A12FC0, 1);
     ctx->gpr[3] = f;
 }
 template void d3_RenderFlagFromScene<MemDirect>(ppu_context*);

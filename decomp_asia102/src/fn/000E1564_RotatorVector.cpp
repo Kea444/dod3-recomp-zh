@@ -9,7 +9,7 @@ template <class M> void d3_RotatorVector(ppu_context* ctx)
 {
     const uint32_t out = (uint32_t)ctx->gpr[3], r = (uint32_t)ctx->gpr[4];
     const uint32_t p = M::r32(r), y = M::r32(r + 4);
-    const auto t = [](uint32_t angle) { return d3_rf<M>(0x019AD65C + (angle & 0xFFFC)); };
+    const auto t = [](uint32_t angle) { return d3_rf<M>(0x019AD85C + (angle & 0xFFFC)); };
     const float sy = t(y), cp = t(p + 16384), cy = t(y + 16384), sp = t(p);
     d3_wf<M>(out + 8, sp);
     d3_wf<M>(out + 4, cp * sy);

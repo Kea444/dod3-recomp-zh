@@ -126,18 +126,18 @@ template <class M> void d3_AssetLineCheck(ppu_context* ctx)
         s.y *= d3_rf<M>(owner + 0x74) * f;
         s.z *= d3_rf<M>(owner + 0x78) * f;
     }
-    const float tol = d3_rf<M>(0x00675D10);
+    const float tol = d3_rf<M>(0x00675DD0);
     if (__builtin_fabsf(s.x - s.y) >= tol || __builtin_fabsf(s.y - s.z) >= tol) {
         ctx->gpr[3] = 1;
         ctx->fpr[1] = tol;
         return;
     }
-    const float zero = d3_rf<M>(0x00675D14);
+    const float zero = d3_rf<M>(0x00675DD4);
     bool point = false;
     if (d3_rf<M>(ext_ea) == zero && d3_rf<M>(ext_ea + 4) == zero && d3_rf<M>(ext_ea + 8) == zero) point = true;
     M::w32(res + 0x24, 0xFFFFFFFFu);
     M::w32(res + 0x44, 0xFFFFFFFFu);
-    const float one = d3_rf<M>(0x00675D18);
+    const float one = d3_rf<M>(0x00675DD8);
     M::w32(res + 0x38, 0);
     M::w32(res + 0x20, 0x3F800000u);
     M::w32(res + 0x3C, 0);
@@ -178,15 +178,15 @@ template <class M> void d3_AssetLineCheck(ppu_context* ctx)
             tame = len > 0.99f && len < 1.01f && t > 0.01f && t < 100.0f && t * t * t * b.det > 4e-4f && finite3(m[0]) && finite3(m[1]) && finite3(m[2]) && finite3(m[3]);
         }
         if (tame && (int32_t)M::r32(set + 0x28) <= 0 && (int32_t)M::r32(set + 4) <= 0 && (int32_t)M::r32(set + 0x10) == 1 && (int32_t)M::r32(set + 0x1C) <= 0) {
-            const float tol2 = d3_rf<M>(0x0062FCC4);
+            const float tol2 = d3_rf<M>(0x0062FD84);
             if (tol2 == 1e-4f) {
                 const uint32_t e = M::r32(set + 0xC);
-                w.f = s.x * d3_rf<M>(0x005E6F0C);
+                w.f = s.x * d3_rf<M>(0x005E6FCC);
                 sh = shape<M>(e, w.f);
                 if ((bits((V4)(sh.half < v4_splat(0.0f))) & 7) == 0 && missed(m, sh, w, b.k.nz)) continue;
             }
         }
-        if (!unit_directions<M>(m, 0x00675D18, 0x00675D20, 0x00675D28)) continue;
+        if (!unit_directions<M>(m, 0x00675DD8, 0x00675DE0, 0x00675DE8)) continue;
         if (!spilled) {
             spilled = true;
             for (uint32_t k = 0xD0; k < 0x118; k += 4) M::w32(frame + k, k == 0xF0 || k == 0x110 ? 0xFFFFFFFFu : 0u);

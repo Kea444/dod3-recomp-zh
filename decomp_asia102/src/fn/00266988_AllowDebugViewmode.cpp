@@ -8,7 +8,7 @@
 template <class M> void d3_AllowDebugViewmode(ppu_context* ctx)
 {
     const uint32_t mode = (uint32_t)ctx->gpr[3];
-    if (M::r32(0x019BD6C4) & 2946u) {
+    if (M::r32(0x019BD8C4) & 2946u) {
         ctx->gpr[3] = 0;
         return;
     }
@@ -17,8 +17,8 @@ template <class M> void d3_AllowDebugViewmode(ppu_context* ctx)
     if (!M::r32(0x01999670)) {
         M::w32(0x01999670, 1);
         ctx->gpr[3] = M::r32(0x0197FF94);
-        ctx->gpr[4] = 0x015A7DE0;
-        ctx->gpr[5] = 0x015BE73C;
+        ctx->gpr[4] = 0x015A58C0;
+        ctx->gpr[5] = 0x015BC21C;
         ctx->gpr[6] = 0x0199966C;
         ctx->gpr[7] = 0x01980A80;
         D3_CALL(M, ctx, 00099094);

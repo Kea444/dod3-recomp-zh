@@ -18,8 +18,8 @@ using namespace d3v;
 enum : uint32_t {
     kOwner = 0x4C, kDeterminant = 0x80, kLocalToWorld = 0x90, kMesh = 0x1EC,            // the component
     kLods = 0x3C, kMeshTree = 0x80, kMeshTriangles = 0x8C, kMeshCount = 0x90, kMeshBox = 0xA0, kSimpleLine = 0xFC, kSimpleBox = 0x100,  // the mesh
-    kReturnsZero = 0x000C4800, kGivesLocalToWorld = 0x00F5E33C,                         // the usual functions in slots 1FC and 204
-    kConst = 0x0069C848, kConstQuery = 0x012B1730, kConstBox = 0x0115BBD0, kConstAxes = 0x01A1B230, kConstLine = 0x0023CE30,
+    kReturnsZero = 0x000C4800, kGivesLocalToWorld = 0x00F5C1CC,                         // the usual functions in slots 1FC and 204
+    kConst = 0x0069C908, kConstQuery = 0x012AF5C0, kConstBox = 0x01159A60, kConstAxes = 0x01A1B430, kConstLine = 0x0023CF30,
 };
 
 // The vector instructions, as the lifted code has them.

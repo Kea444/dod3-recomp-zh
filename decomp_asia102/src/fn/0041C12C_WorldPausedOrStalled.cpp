@@ -1,6 +1,6 @@
 // D3FN 0041C12C WorldPausedOrStalled ret=r3,f1 depth=2
 // (world) (6 callers): 1 when the world info (005E55A8 (world, 0), done in place) has a pauser (0x3E0) with 0x3C8 at
-// least 0x3D8, or flag 0x01000000 of 0x330 in net mode 3 (byte 0x408), or when GEngine (01999164) is a UGameEngine
+// least 0x3D8, or flag 0x00FFDE90 of 0x330 in net mode 3 (byte 0x408), or when GEngine (01999164) is a UGameEngine
 // (class at 019994BC, registered on first use: 00261BA8 ('Engine'), 002619F8) with 0x08000000 of its 0x6F0, or with
 // 019BD8D8 set and 0x2000 but not 0x1000 of the info's 0x330; else 0. f1: the info's 0x3C8 when there is a pauser,
 // else as it came (then what 00261BA8 / 002619F8 leave when they run).
@@ -22,7 +22,7 @@ template <class M> void d3_WorldPausedOrStalled(ppu_context* ctx)
     if (!cls) {
         const uint64_t sp = ctx->gpr[1];
         ctx->gpr[1] = sp - 0x90;
-        ctx->gpr[3] = 0x01634960;
+        ctx->gpr[3] = 0x016321E0;
         D3_CALL(M, ctx, 00261BA8);
         M::w32(0x019994BC, (uint32_t)ctx->gpr[3]);
         D3_CALL(M, ctx, 002619F8);
@@ -38,7 +38,7 @@ template <class M> void d3_WorldPausedOrStalled(ppu_context* ctx)
                 break;
             }
     if (is_game && (M::r32(eng + 0x6F0) >> 27 & 1)) return done(1);
-    if (M::r32(0x019BD6D8)) {
+    if (M::r32(0x019BD8D8)) {
         const uint32_t f = M::r32(info + 0x330);
         if ((f >> 13 & 1) && !(f >> 12 & 1)) return done(1);
     }

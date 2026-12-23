@@ -40,7 +40,7 @@ template <class M> inline bool test(const Dots& d, const V3& ext, kconvex::Corne
     if (!corners.loaded) kconvex::load<M>(corners, body);
     const V4 v = v4_madd2(v4_splat(n.z), d.z, v4_madd2(v4_splat(n.x), d.x, v4_splat(n.y) * d.y)), w = vabs(v);
     const float r = fma1(ext.z, w[2], fma1(ext.x, w[0], ext.y * w[1])), p = v[3];
-    float hi = d3_rf<M>(0x012AB958), lo = d3_rf<M>(0x012AB95C);
+    float hi = d3_rf<M>(0x012A97E8), lo = d3_rf<M>(0x012A97EC);
     kconvex::span<M>(corners, n, lo, hi);
     lo = lo - r;
     hi = hi + r;
@@ -52,7 +52,7 @@ template <class M> inline bool test(const Dots& d, const V3& ext, kconvex::Corne
 // 0062D8B8. 0: apart, 1: overlap (time and direction), -1: too many axes
 template <class M> inline int convex(uint32_t body, const V4* iv, const V4& point, const V3& ext, Out& out)
 {
-    const uint64_t lw = M::r64(0x012AB950);
+    const uint64_t lw = M::r64(0x012A97E0);
     double least;
     memcpy(&least, &lw, 8);
     const V3 a[3] = { { iv[0][0], iv[0][1], iv[0][2] }, { iv[1][0], iv[1][1], iv[1][2] }, { iv[2][0], iv[2][1], iv[2][2] } };
@@ -90,7 +90,7 @@ template <class M> inline int convex(uint32_t body, const V4* iv, const V4& poin
     out.n = { 0.0f, 0.0f, 0.0f };
     out.time = best;
     if (!count) return 1;
-    const float half = d3_rf<M>(0x012AB960), one = d3_rf<M>(0x012AB964);
+    const float half = d3_rf<M>(0x012A97F0), one = d3_rf<M>(0x012A97F4);
     // as in d3box::overlap: lengths right to one part in a million first
     int won = -1;
     bool minus = false, alike = !(half == 0.5f && one == 1.0f);
@@ -169,7 +169,7 @@ template <class M> void d3_ShapesPointCheck(ppu_context* ctx)
     const uint32_t set = (uint32_t)ctx->gpr[3], res = (uint32_t)ctx->gpr[4], mat = (uint32_t)ctx->gpr[5], scale = (uint32_t)ctx->gpr[6],
                    loc_ea = (uint32_t)ctx->gpr[7], ext_ea = (uint32_t)ctx->gpr[8];
     const V3 s = { d3_rf<M>(scale), d3_rf<M>(scale + 4), d3_rf<M>(scale + 8) };
-    const float tol = d3_rf<M>(0x00630C40);
+    const float tol = d3_rf<M>(0x00630D00);
     const bool even = !(__builtin_fabsf(s.x - s.y) >= tol) && !(__builtin_fabsf(s.y - s.z) >= tol);
     const bool some = even && (int32_t)M::r32(set + 0x10) > 0;
     const int32_t count = (int32_t)M::r32(set + 0x28);
@@ -209,7 +209,7 @@ template <class M> void d3_ShapesPointCheck(ppu_context* ctx)
         w[2] = v4_madd(o, m[3], v4_madd(v4_splat(s.z), m[2], t1));
         w[3] = v4_madd(v4_splat(1.0f), m[3], t2);
         kconvex::inverse<One>(w, iv);
-        if (d3_rf<M>(0x00630C44) != 1.0f || !finite3(iv[0]) || !finite3(iv[1]) || !finite3(iv[2]) || !finite3(iv[3])) {
+        if (d3_rf<M>(0x00630D04) != 1.0f || !finite3(iv[0]) || !finite3(iv[1]) || !finite3(iv[2]) || !finite3(iv[3])) {
             D3_LIFTED(M, ctx, 00630D80);
             return;
         }
@@ -245,7 +245,7 @@ template <class M> void d3_ShapesPointCheck(ppu_context* ctx)
             if (0.0f > det) v = v4_neg(v);
             const float len = __builtin_fmaf(v[2], v[2], __builtin_fmaf(v[0], v[0], v[1] * v[1]));
             if (len != 1.0f) {
-                const float half = d3_rf<M>(0x00630CB8), tiny = d3_rf<M>(0x00630CB4);
+                const float half = d3_rf<M>(0x00630D78), tiny = d3_rf<M>(0x00630D74);
                 float g = 1.0f / __builtin_sqrtf(len);
                 for (int j = 0; j < 3; j++) g = __builtin_fmaf(-__builtin_fmaf(len * g, g, -1.0f), half * g, g);
                 v = v * v4_splat(g);

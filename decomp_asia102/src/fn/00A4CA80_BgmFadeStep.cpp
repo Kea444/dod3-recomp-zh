@@ -14,14 +14,14 @@ template <class M> void d3_BgmFadeStep(ppu_context* ctx)
 {
     using namespace ppud;
     const uint32_t m = (uint32_t)ctx->gpr[3];
-    if (M::r32(0x019A712C)) return;
+    if (M::r32(0x019A70F0)) return;
     const auto f = [](uint32_t at) { return (double)d3_rf<M>(at); };
-    const auto flag = [](uint32_t bit) { M::w32(0x01A15C44, M::r32(0x01A15C44) | bit); };
+    const auto flag = [](uint32_t bit) { M::w32(0x01A15E44, M::r32(0x01A15E44) | bit); };
     const uint32_t st = M::r8(m + 0xA5);
     if (st == 0)
         M::w32(m + 0xBC, 0x3F800000u);
     else if (st == 1 || st == 2) {
-        double t = madds(ctx->fpr[1], f(0x009D6B0C), f(m + 0xB8));
+        double t = madds(ctx->fpr[1], f(0x009D5E4C), f(m + 0xB8));
         const double len = f(m + 0xB4);
         d3_wf<M>(m + 0xB8, (float)t);
         if (!(t < len)) {
@@ -30,17 +30,17 @@ template <class M> void d3_BgmFadeStep(ppu_context* ctx)
             t = len;
         }
         double v = divs(t, len);
-        if (st == 2) v = subs(f(0x009D6B10), v);
+        if (st == 2) v = subs(f(0x009D5E50), v);
         flag(2);
         d3_wf<M>(m + 0xBC, (float)v);
         ctx->fpr[1] = v;
     } else if (st == 3)
         flag(2);
     if (M::r32(m + 0x70) >> 25 & 1) flag(1);
-    uint32_t w = M::r32(0x01A15C44);
+    uint32_t w = M::r32(0x01A15E44);
     if (w & 1) {
         w |= 2;
-        M::w32(0x01A15C44, w);
+        M::w32(0x01A15E44, w);
     }
     if (!(w & 2)) return;
     const uint32_t o = M::r32(m + 0x54);

@@ -33,7 +33,7 @@ struct Constants {
 };
 template <class M> Constants constants()
 {
-    const uint32_t k = 0x007678C0;
+    const uint32_t k = 0x00767980;
     return { d3_rf<M>(k), d3_rf<M>(k + 4), d3_rf<M>(k + 8), d3_rf<M>(k + 12), d3_rf<M>(k + 20), d3_rf<M>(k + 24), d3_rf<M>(k + 28),
              d3_rf<M>(k + 32), M::r32(k + 16) };
 }
@@ -139,8 +139,8 @@ template <class M> float finish(const Constants& k, const float* d, const Best& 
             a[i] = -b[i], b[i] = x;
         }
     }
-    const V4 c0 = v4_ld<M>(0x007678F0), c1 = v4_ld<M>(0x00767900), c2 = v4_ld<M>(0x00767910), c3 = v4_ld<M>(0x00767920),
-             z = v4_ld<M>(0x01A57100), zero = {0, 0, 0, 0}, at = {t.u, t.v, c3[2], c3[3]};
+    const V4 c0 = v4_ld<M>(0x007679B0), c1 = v4_ld<M>(0x007679C0), c2 = v4_ld<M>(0x007679D0), c3 = v4_ld<M>(0x007679E0),
+             z = v4_ld<M>(0x01A57300), zero = {0, 0, 0, 0}, at = {t.u, t.v, c3[2], c3[3]};
     for (int i = 0; i < 3; i++)
         m[i] = v4_madd(zero, at, v4_madd(v4_splat(d[i]), c2, v4_madd(v4_splat(b[i]), c1, v4_madd(v4_splat(a[i]), c0, z))));
     m[3] = v4_madd(v4_splat(k.one), at, v4_madd(zero, c2, v4_madd(zero, c1, v4_madd(zero, c0, z))));

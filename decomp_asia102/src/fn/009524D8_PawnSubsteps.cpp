@@ -28,7 +28,7 @@ template <class M> void d3_PawnSubsteps(ppu_context* ctx)
     M::w32(p + 0x57C, 0);
     M::w32(p + 0x578, 0);
     M::w32(p + 0x574, 0);
-    const double step = (double)d3_rf<M>(0x009531A8);
+    const double step = (double)d3_rf<M>(0x009524D0);
     ctx->fpr[1] = step;
     vcall(p, 0xCA0);
     const double first = ctx->fpr[1];
@@ -44,7 +44,7 @@ template <class M> void d3_PawnSubsteps(ppu_context* ctx)
         vcall(p, 0x7B8);
         M::w32(p + 0x12C8, M::r32(p + 0x12C8) + 1);
     }
-    const double lim = (double)d3_rf<M>(0x009531AC);
+    const double lim = (double)d3_rf<M>(0x009524D4);
     if (!(rest < lim || rest == lim)) {
         vcall(p, 0x7A0);
         ctx->fpr[1] = rest;

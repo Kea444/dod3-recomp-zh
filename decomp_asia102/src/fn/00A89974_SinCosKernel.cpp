@@ -32,7 +32,7 @@ template <class M> void d3_SinCosKernel(ppu_context* ctx)
         ctx->gpr[3] = 0x20000000;
         D3_CALL(M, ctx, 00A898C4);
         ctx->gpr[1] = entry;
-        ctx->fpr[1] = c(0x019AC938);
+        ctx->fpr[1] = c(0x019AC8F8);
         return;
     }
     if (cls == 2 || (cls == 0 && !q0)) {
@@ -40,31 +40,31 @@ template <class M> void d3_SinCosKernel(ppu_context* ctx)
         return;
     }
     if (cls == 0) {
-        ctx->fpr[1] = c(0x01979120);
+        ctx->fpr[1] = c(0x019790E8);
         return;
     }
     double x = c(home);
-    if (x < d(0x01979128) || x > d(0x01979130)) {
+    if (x < d(0x019790F0) || x > d(0x019790F8)) {
         ctx->gpr[1] = entry - 0xA0;
         ctx->fpr[1] = x;
-        ctx->fpr[2] = c(0x01979138);
+        ctx->fpr[2] = c(0x01979100);
         D3_CALL(M, ctx, 00A890DC);
         ctx->gpr[1] = entry;
         x = ctx->fpr[1];
         d3_wf<M>(home, (float)x);
     }
-    const double t = muls(x, c(0x0197913C));
-    const int32_t q = t <= c(0x01979168) ? f2i32(subs(t, c(0x01979140))) : f2i32(adds(t, c(0x01979140)));
+    const double t = muls(x, c(0x01979104));
+    const int32_t q = t <= c(0x01979130) ? f2i32(subs(t, c(0x01979108))) : f2i32(adds(t, c(0x01979108)));
     const double qf = single((double)q);
-    const double r = madds(qf, c(0x01979148), madds(qf, c(0x01979144), x));
+    const double r = madds(qf, c(0x01979110), madds(qf, c(0x0197910C), x));
     const uint32_t k = (uint32_t)(q & 3) + q0;
-    const double thr = c(0x019AC948);
+    const double thr = c(0x019AC908);
     double v;
     if (-thr >= r || r >= thr) {
         const double r2 = muls(r, r);
-        if (k & 1) v = madds(r2, msubs(r2, madds(r2, c(0x01979150), c(0x01979154)), c(0x01979158)), c(0x01979120));
-        else v = madds(muls(r, r2), msubs(r2, madds(r2, c(0x0197915C), c(0x01979160)), c(0x01979164)), r);
-    } else v = (k & 1) ? c(0x01979120) : r;
+        if (k & 1) v = madds(r2, msubs(r2, madds(r2, c(0x01979118), c(0x0197911C)), c(0x01979120)), c(0x019790E8));
+        else v = madds(muls(r, r2), msubs(r2, madds(r2, c(0x01979124), c(0x01979128)), c(0x0197912C)), r);
+    } else v = (k & 1) ? c(0x019790E8) : r;
     ctx->gpr[4] = k;
     ctx->fpr[1] = (k & 2) ? -v : v;
 }

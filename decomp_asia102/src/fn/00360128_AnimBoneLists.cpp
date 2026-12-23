@@ -7,9 +7,9 @@
 D3_LIFTED_DECL(00360128);
 
 namespace {
-constexpr uint32_t kZero = 0x01A18B90, kIdentity = 0x01A0C4B0, kOrigin = 0x01A0C494, kOnes = 0x015FBED0, kMaskW = 0x01A57110;
-constexpr uint32_t kTurns = 0x01A19B70, kMoves = 0x01A1A378;    // the two lists: 256 pairs (bone, track), then the number
-constexpr uint32_t kTurnsOnce = 0x01A19B60, kMovesOnce = 0x01A19B68;
+constexpr uint32_t kZero = 0x01A18D90, kIdentity = 0x01A0C6B0, kOrigin = 0x01A0C694, kOnes = 0x015F99B0, kMaskW = 0x01A57310;
+constexpr uint32_t kTurns = 0x01A19D70, kMoves = 0x01A1A578;    // the two lists: 256 pairs (bone, track), then the number
+constexpr uint32_t kTurnsOnce = 0x01A19D60, kMovesOnce = 0x01A19D68;
 
 // x y z of a place that need not be aligned to 16
 template <class M> inline V4 place(uint32_t ea)

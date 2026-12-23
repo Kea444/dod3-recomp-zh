@@ -14,18 +14,18 @@ inline bool ordinary(float f) { return (bits(f) & 0x7F800000u) != 0x7F800000u; }
 // result, and the low three bits choose what is added.
 template <class M> inline float arc(float t, uint32_t part)
 {
-    if (t > d3_rf<M>(0x019790FC)) {
-        const float k = d3_rf<M>(0x01979100), one = d3_rf<M>(0x01979104);
+    if (t > d3_rf<M>(0x019790C4)) {
+        const float k = d3_rf<M>(0x019790C8), one = d3_rf<M>(0x019790CC);
         part |= 1;
         t = fma1(t, k, -one) / (t + k);
     }
-    const float small = d3_rf<M>(0x019AC948);
+    const float small = d3_rf<M>(0x019AC908);
     if (-small > t || t > small) {
-        const float z = t * t, d = fma1(z, fma1(z, d3_rf<M>(0x01979110), d3_rf<M>(0x01979114)), d3_rf<M>(0x01979104));
-        t = fma1(t * z, d3_rf<M>(0x0197910C), t) / d;
+        const float z = t * t, d = fma1(z, fma1(z, d3_rf<M>(0x019790D8), d3_rf<M>(0x019790DC)), d3_rf<M>(0x019790CC));
+        t = fma1(t * z, d3_rf<M>(0x019790D4), t) / d;
     }
     if (part & 2) t = -t;
-    t = t + d3_rf<M>(0x01624384 + (part & 7) * 4);
+    t = t + d3_rf<M>(0x01621C18 + (part & 7) * 4);
     return part & 8 ? -t : t;
 }
 
@@ -49,13 +49,13 @@ template <class M> inline float atan2(float y, float x)
 template <class M> inline bool round(float& f)
 {
     if (f == 0.0f) return true;
-    const float half = d3_rf<M>(0x019790F0);
-    f = f < d3_rf<M>(0x019790F4) ? f - half : f + half;
+    const float half = d3_rf<M>(0x019790B8);
+    f = f < d3_rf<M>(0x019790BC) ? f - half : f + half;
     if constexpr (M::overlay) {
         const int32_t n = 150 - (int32_t)(bits(f) >> 23 & 255);
         if (!ordinary(f)) return false;
         if (f != 0.0f && n > 0 && n <= 23)
-            if (M::r16(0x016243A4 + (uint32_t)(n & 15) * 2) != (1u << (n & 15)) - 1u || M::r32(0x016243C4 + (uint32_t)(n >> 4) * 4) != (uint32_t)(1 - (n >> 4)))
+            if (M::r16(0x01621C38 + (uint32_t)(n & 15) * 2) != (1u << (n & 15)) - 1u || M::r32(0x01621C58 + (uint32_t)(n >> 4) * 4) != (uint32_t)(1 - (n >> 4)))
                 return false;
     }
     f = __builtin_truncf(f);

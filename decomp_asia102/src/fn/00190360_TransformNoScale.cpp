@@ -10,7 +10,7 @@
 #include <math.h>
 
 namespace {
-enum : uint32_t { kSmall = 0x00190254, kTwo = 0x00190258, kIdentity = 0x01A0C4C0 };
+enum : uint32_t { kSmall = 0x00190354, kTwo = 0x00190358, kIdentity = 0x01A0C6C0 };
 
 // vmaddfp, one lane: one rounding.
 inline float madd(float a, float c, float b) { return fmaf(a, c, b); }

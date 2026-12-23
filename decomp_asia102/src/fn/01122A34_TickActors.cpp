@@ -24,7 +24,7 @@ template <class M> void d3_TickActors(ppu_context* ctx)
         int32_t n = (int32_t)M::r32(level + 0x2AC);
         bool end = false;
         do {
-            if (M::r32(level + 0x388) == 0 || M::r32(0x019BD6EC) != 0) i++;
+            if (M::r32(level + 0x388) == 0 || M::r32(0x019BD8EC) != 0) i++;
             else i = 0x7FFFFFFF;
             if (i >= n) {
                 for (;;) {
@@ -37,7 +37,7 @@ template <class M> void d3_TickActors(ppu_context* ctx)
                     level = M::r32(at);
                     n = (int32_t)M::r32(level + 0x2AC);
                     i = 0;
-                    if ((M::r32(level + 0x388) == 0 || M::r32(0x019BD6EC) != 0) && n > 0) break;
+                    if ((M::r32(level + 0x388) == 0 || M::r32(0x019BD8EC) != 0) && n > 0) break;
                 }
                 if (end) break;
             }

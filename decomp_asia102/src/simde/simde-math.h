@@ -361,7 +361,7 @@ SIMDE_DISABLE_UNWANTED_DIAGNOSTICS
   #elif defined(fpclassify)
     #define simde_math_issubnormalf(v) (fpclassify(v) == FP_SUBNORMAL)
   #elif defined(SIMDE_IEEE754_STORAGE)
-    #define simde_math_issubnormalf(v) (((simde_float32_as_uint32(v) & UINT32_C(0x7F800000)) == UINT32_C(0)) && ((simde_float32_as_uint32(v) & UINT32_C(0x007FFFFF)) != UINT32_C(0)))
+    #define simde_math_issubnormalf(v) (((simde_float32_as_uint32(v) & UINT32_C(0x7F800000)) == UINT32_C(0)) && ((simde_float32_as_uint32(v) & UINT32_C(0x008000BF)) != UINT32_C(0)))
   #endif
 #endif
 
@@ -455,7 +455,7 @@ simde_math_fpclassf(float v, const int imm8) {
   uint32_t bits = fu.u;
   uint8_t NegNum = (bits >> 31) & 1;
   uint32_t const ExpMask = 0x3F800000; // [30:23]
-  uint32_t const MantMask = 0x007FFFFF; // [22:0]
+  uint32_t const MantMask = 0x008000BF; // [22:0]
   uint8_t ExpAllOnes = ((bits & ExpMask) == ExpMask);
   uint8_t ExpAllZeros = ((bits & ExpMask) == 0);
   uint8_t MantAllZeros = ((bits & MantMask) == 0);

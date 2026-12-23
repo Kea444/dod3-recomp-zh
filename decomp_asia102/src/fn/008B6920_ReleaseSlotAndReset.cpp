@@ -18,10 +18,10 @@ template <class M> void d3_ReleaseSlotAndReset(ppu_context* ctx)
     }
     const uint64_t sp = ctx->gpr[1];
     ctx->gpr[1] = sp - 0x80;
-    ctx->gpr[3] = M::r32(0x01AC3E38);
+    ctx->gpr[3] = M::r32(0x01AC3FB8);
     ctx->gpr[4] = 1;
     D3_CALL(M, ctx, 00E1C180);
-    ctx->gpr[3] = M::r32(0x01AC3E38);
+    ctx->gpr[3] = M::r32(0x01AC3FB8);
     ctx->gpr[4] = 1;
     D3_CALL(M, ctx, 00E1C0EC);
     ctx->gpr[1] = sp;

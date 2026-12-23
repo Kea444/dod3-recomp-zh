@@ -34,14 +34,14 @@ template <class M> void d3_PawnTickTimers(ppu_context* ctx)
         d3_icall<M>(ctx, code);
     };
     if (M::r8(p + 0x92) == 3) {
-        const double t = (double)d3_rf<M>(p + 0x2E4), lo = (double)d3_rf<M>(0x004038B0);
+        const double t = (double)d3_rf<M>(p + 0x2E4), lo = (double)d3_rf<M>(0x004039B0);
         if (!(t < lo || t == lo)) {
             const double v = subs(t, dt);
             d3_wf<M>(p + 0x2E4, (float)v);
-            const double c1 = (double)d3_rf<M>(0x004038B4);
+            const double c1 = (double)d3_rf<M>(0x004039B4);
             if (!(v > c1 || v == c1)) {
                 M::w32(p + 0x2E4, 0);
-                event(0x01A15DD4, 0);
+                event(0x01A15FD4, 0);
             }
         }
     }
@@ -54,7 +54,7 @@ template <class M> void d3_PawnTickTimers(ppu_context* ctx)
     D3_CALL(M, ctx, 0052F8D8);
     if (M::r32(p + 0x1FC) >> 31) {
         d3_wf<M>(fr + 0x70, (float)dt);
-        event(0x01A16C2C, fr + 0x70);
+        event(0x01A16E2C, fr + 0x70);
     } else {
         ctx->gpr[3] = 0;
     }

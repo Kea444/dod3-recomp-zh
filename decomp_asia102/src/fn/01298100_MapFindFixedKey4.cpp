@@ -4,7 +4,7 @@
 
 template <class M> void d3_MapFindFixedKey4(ppu_context* ctx)
 {
-    M::w32((uint32_t)ctx->gpr[3], M::r32(mapkey::value_at<M>((uint32_t)ctx->gpr[4], 0x01AE8F08)));
+    M::w32((uint32_t)ctx->gpr[3], M::r32(mapkey::value_at<M>((uint32_t)ctx->gpr[4], 0x01AE9088)));
 }
 template void d3_MapFindFixedKey4<MemDirect>(ppu_context*);
 template void d3_MapFindFixedKey4<MemOverlay>(ppu_context*);

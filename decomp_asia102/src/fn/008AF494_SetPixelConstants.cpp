@@ -8,7 +8,7 @@
 
 template <class M> void d3_SetPixelConstants(ppu_context* ctx)
 {
-    uint32_t to = 0x01A53C00 + ((uint32_t)ctx->gpr[5] & ~15u), from = (uint32_t)ctx->gpr[7];
+    uint32_t to = 0x01A53E00 + ((uint32_t)ctx->gpr[5] & ~15u), from = (uint32_t)ctx->gpr[7];
     int32_t n = (int32_t)ctx->gpr[6];
     if (n > 0) {
         const uint32_t last = M::r32(from + (((uint32_t)n + 3) & ~3u) - 4);
@@ -21,8 +21,8 @@ template <class M> void d3_SetPixelConstants(ppu_context* ctx)
         for (; n > 12; n -= 16, to += 16, from += 16) M::move(to, from, 16);
         for (; n > 0; n -= 4, to += 4, from += 4) M::w32(to, M::r32(from));
     }
-    const uint64_t flags = M::r64(0x01A2A7E0) | 8;
-    M::w64(0x01A2A7E0, flags);
+    const uint64_t flags = M::r64(0x01A2A9E0) | 8;
+    M::w64(0x01A2A9E0, flags);
     ctx->gpr[3] = 0x01A30000;
     ctx->gpr[4] = flags;
 }

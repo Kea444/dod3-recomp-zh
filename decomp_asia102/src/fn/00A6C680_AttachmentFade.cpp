@@ -11,7 +11,7 @@
 template <class M> void d3_AttachmentFade(ppu_context* ctx)
 {
     const uint32_t s = (uint32_t)ctx->gpr[3];
-    float t = fp::Ppc::mul((float)ctx->fpr[1], d3_rf<M>(0x00A6AB90));
+    float t = fp::Ppc::mul((float)ctx->fpr[1], d3_rf<M>(0x00A68AA0));
     ctx->fpr[1] = (double)t;
     uint32_t w = M::r32(s + 0x2F4);
     if (!(w >> 31)) return;
@@ -19,7 +19,7 @@ template <class M> void d3_AttachmentFade(ppu_context* ctx)
     float v = fp::Ppc::madd(rate, t, d3_rf<M>(s + 0x2F0));
     d3_wf<M>(s + 0x2F0, v);
     const float target = d3_rf<M>(s + 0x2F8);
-    const bool clamp = rate <= d3_rf<M>(0x00A6AB94) ? !(v > target) : target <= v;
+    const bool clamp = rate <= d3_rf<M>(0x00A68AA4) ? !(v > target) : target <= v;
     if (clamp) {
         w &= 0x7FFFFFFFu;
         M::w32(s + 0x2F4, w);

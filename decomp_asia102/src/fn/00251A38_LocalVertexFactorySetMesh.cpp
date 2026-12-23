@@ -54,7 +54,7 @@ template <class M> inline bool set_mesh(uint32_t params, uint32_t element, uint3
     }
     if (size2) {
         const float f = determinant<M>(m);
-        const uint32_t v = M::r32(f >= 0.0f ? 0x0025192C : 0x00251930);
+        const uint32_t v = M::r32(f >= 0.0f ? 0x00251A2C : 0x00251A30);
         head(16, M::r16(params + 8));
         M::w32(vertex_constants::kBufferLast, v);
         M::move(at, vertex_constants::kBufferLast, 16);

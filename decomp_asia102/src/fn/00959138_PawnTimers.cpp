@@ -47,8 +47,8 @@ template <class M> void d3_PawnTimers(ppu_context* ctx)
     const uint32_t p = (uint32_t)ctx->gpr[3];
     const uint64_t sp = ctx->gpr[1];
     ctx->gpr[1] = sp - 0x90;
-    const double frame = d3_rf<M>(0x00959E00);
-    d3_wf<M>(p + 0x51C, (float)(ctx->fpr[1] * (double)d3_rf<M>(0x00959DFC)));
+    const double frame = d3_rf<M>(0x00959128);
+    d3_wf<M>(p + 0x51C, (float)(ctx->fpr[1] * (double)d3_rf<M>(0x00959124)));
     const double dt = scaled<M>(ctx, p, frame);
     d3ctr::tick_virtual<M>(ctx, M::r32(p + 0x5DC), dt);
     if (M::r32(M::r32(p + 0x460) + 0x47C) & 0x40000000) {
@@ -78,11 +78,11 @@ template <class M> void d3_PawnTimers(ppu_context* ctx)
         vcall<M>(ctx, d);
         left = ctx->fpr[1];
     }
-    if (!(left >= d3_rf<M>(0x00959E04))) {
+    if (!(left >= d3_rf<M>(0x0095912C))) {
         const uint32_t other = M::r32(p + 0x5D0);
         d3ctr::tick_virtual<M>(ctx, other, scaled<M>(ctx, p, frame));
     }
-    if (!(d3_rf<M>(p + 0x10EC) <= d3_rf<M>(0x00959E08))) {
+    if (!(d3_rf<M>(p + 0x10EC) <= d3_rf<M>(0x00959130))) {
         const double s = scaled<M>(ctx, p, frame);
         const float v = (float)((double)d3_rf<M>(p + 0x10EC) - s);
         d3_wf<M>(p + 0x10EC, v);

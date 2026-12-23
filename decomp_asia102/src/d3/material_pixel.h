@@ -14,7 +14,7 @@
 namespace material_pixel {
 enum : uint32_t {
     kScalars = 0x40, kVectors = 0x4C, kTextures = 0x58,
-    kFloats = 0x002F42C0,       /* in the code: 1, 0, -1 */
+    kFloats = 0x002F43C0,       /* in the code: 1, 0, -1 */
 };
 
 /* False: it has to be done by the lifted body; nothing is done yet. */

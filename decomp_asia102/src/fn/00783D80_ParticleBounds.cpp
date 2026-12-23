@@ -19,7 +19,7 @@ template <class M> void d3_ParticleBounds(ppu_context* ctx)
         return;
     }
     d3p_v4 lo, hi;
-    const float half = d3_rf<M>(0x00783CB8);
+    const float half = d3_rf<M>(0x00783D78);
     const uint32_t tmpl = M::r32(comp + 0x1D8);
     if (tmpl && (M::r32(tmpl + 0x64) >> 28 & 1)) {
         if (M::r8(tmpl + 0x90 + 24)) {
@@ -42,7 +42,7 @@ template <class M> void d3_ParticleBounds(ppu_context* ctx)
             if (!inst || (int32_t)M::r32(inst + kInstCount) <= 0) continue;
             uint32_t box = inst + kInstBox;
             const uint32_t code = M::r32(M::r32(M::r32(inst) + 0x44));
-            if (code != 0x00725A64) {                   // (only the base class's is known: the box is kept in the instance)
+            if (code != 0x00725B24) {                   // (only the base class's is known: the box is kept in the instance)
                 box = (uint32_t)ctx->gpr[1] + 280;
                 ctx->gpr[3] = box;
                 ctx->gpr[4] = inst;
@@ -54,7 +54,7 @@ template <class M> void d3_ParticleBounds(ppu_context* ctx)
             hi = d3p_sel_ge(hi, b, hi, b);
         }
         ctx->gpr[1] = sp;
-        const d3p_v4 size = d3p_mul(d3p_sub(hi, lo), d3p_set1(half)), more = d3p_set1(d3_rf<M>(0x00783CBC));
+        const d3p_v4 size = d3p_mul(d3p_sub(hi, lo), d3p_set1(half)), more = d3p_set1(d3_rf<M>(0x00783D7C));
         lo = d3p_neg(d3p_madds(size, more, d3p_neg(lo)));
         hi = d3p_madds(size, more, hi);
     }
@@ -63,7 +63,7 @@ template <class M> void d3_ParticleBounds(ppu_context* ctx)
     d3p_st3<M>(comp + 0x68, ext);
     d3p_st3<M>(comp + 0x5C, d3p_add(lo, ext));
     d3_wf<M>(comp + 0x74, sqrts(d3p_fmadds(z, z, d3p_fmadds(x, x, y * y))));
-    ctx->gpr[3] = 0x00783CB8;
+    ctx->gpr[3] = 0x00783D78;
     ctx->fpr[1] = d3_rf<M>(comp + 0x60);
 }
 template void d3_ParticleBounds<MemDirect>(ppu_context*);

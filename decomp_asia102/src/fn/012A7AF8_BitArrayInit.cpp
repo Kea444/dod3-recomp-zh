@@ -17,7 +17,7 @@ template <class M> void d3_BitArrayInit(ppu_context* ctx)
     const int32_t words = ((int32_t)n + 31) / 32;
     uint32_t data = 0;
     if ((uint32_t)words > 4) {
-        data = memstack::push_on<M>(ctx, 0x01A12A34, (uint32_t)words << 2, 0xA0);
+        data = memstack::push_on<M>(ctx, 0x01A12C34, (uint32_t)words << 2, 0xA0);
         M::w32(s + 0x10, data);
     }
     const uint64_t entry = ctx->gpr[1];

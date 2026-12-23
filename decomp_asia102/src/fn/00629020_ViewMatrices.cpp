@@ -18,11 +18,11 @@ D3_LIFTED_DECL(00629020);
 
 namespace {
 enum : uint32_t {
-    kConst = 0x00628ED0,        // in the code; read in the check, which changes constants
-    kMinusZero = 0x01A57100,
-    kTinyMatrix = 0x00EDCE90,   // the inverse's eps and 1
-    kInverseOne = 0x00EDCF00,
-    kFlipDepth = 0x01A12ACC,
+    kConst = 0x00628F90,        // in the code; read in the check, which changes constants
+    kMinusZero = 0x01A57300,
+    kTinyMatrix = 0x00EDAD20,   // the inverse's eps and 1
+    kInverseOne = 0x00EDAD90,
+    kFlipDepth = 0x01A12CCC,
     kHalfTexel = 0x01991254,
 };
 template <class M> inline float constant(uint32_t off, float v) { return M::overlay ? d3_rf<M>(kConst + off) : v; }

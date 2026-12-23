@@ -33,14 +33,14 @@ template <class M> inline bool any_control(uint32_t self, uint32_t bone, uint32_
         float strength = d3_rf<M>(c + 0x48);
         if (f >> 28 & 1) {
             float b = d3_rf<M>(c + 0x7C);
-            if (f >> 27 & 1) b = d3_rf<M>(0x005292C8) - b;
+            if (f >> 27 & 1) b = d3_rf<M>(0x005293A8) - b;
             strength = strength * b;
         }
         const uint32_t with_physics = f >> 31;
         const bool fits = with_physics == no_physics || with_physics == 0;
         if (!all && (f >> 25 & 1)) continue;
         if ((int32_t)M::r32(self + kPredictedLOD) >= (int32_t)M::r32(c + 0x8C)) continue;
-        if (!fits || !(strength > d3_rf<M>(0x005292CC))) continue;
+        if (!fits || !(strength > d3_rf<M>(0x005293AC))) continue;
         return true;
     }
     return false;
@@ -61,7 +61,7 @@ template <class M> void d3_ComposeSkeleton(ppu_context* ctx)
     if (const uint32_t anim = M::r32(self + kAnimTree)) {
         uint32_t cls = M::r32(0x0199958C);
         if (!cls) {
-            ctx->gpr[3] = 0x01634960;
+            ctx->gpr[3] = 0x016321E0;
             D3_CALL(M, ctx, 0026E2A8);
             M::w32(0x0199958C, (uint32_t)ctx->gpr[3]);
             D3_CALL(M, ctx, 0026E168);
@@ -80,7 +80,7 @@ template <class M> void d3_ComposeSkeleton(ppu_context* ctx)
     const uint32_t no_physics = M::r32(self + kPhysicsInstance) == 0;
     const uint32_t locals = M::r32(self + kLocalAtoms), bases = M::r32(self + kSpaceBases);
     uint32_t all = 0, off = 0;
-    if (M::r32(0x019BD6DC)) {
+    if (M::r32(0x019BD8DC)) {
         all = M::r32(self + 0x3BC) >> 19 & 1;
         off = (M::r32(self + 0x3A8) >> 25 & 1) && !all;
     }

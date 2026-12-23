@@ -28,10 +28,10 @@ template <class M> void d3_CachedSocketLocation(ppu_context* ctx)
         M::w32(k + 0x1C, pitch);
         M::w32(k + 0x20, yaw);
         M::w32(k + 0x24, roll);
-        const auto t = [](uint32_t angle) { return d3_rf<M>(0x019AD65C + (angle & 0xFFFC)); };
+        const auto t = [](uint32_t angle) { return d3_rf<M>(0x019AD85C + (angle & 0xFFFC)); };
         const float sr = t(roll), cr = t(roll + 16384), cp = t(pitch + 16384), sp = t(pitch), sy = t(yaw), cy = t(yaw + 16384);
         const float lx = d3_rf<M>(k + 4), ly = d3_rf<M>(k + 8), lz = d3_rf<M>(k + 0xC);
-        const float gx = d3_rf<M>(0x01A0C494), gy = d3_rf<M>(0x01A0C498), gz = d3_rf<M>(0x01A0C49C);
+        const float gx = d3_rf<M>(0x01A0C694), gy = d3_rf<M>(0x01A0C698), gz = d3_rf<M>(0x01A0C69C);
         const float f7a = P::mul(P::mul(cp, sr), ly);
         const float f0 = P::mul(sp, sr), f10a = P::mul(cr, sp);
         const float f13a = P::mul(sr, sy), f29 = P::mul(cp, cy), f28 = P::mul(cr, sy), f25 = P::mul(f10a, sy);

@@ -16,7 +16,7 @@ template <class M> void d3_RenderStepAttached(ppu_context* ctx)
     using namespace ppud;
     const uint32_t s = (uint32_t)ctx->gpr[3];
     const auto f = [](uint32_t at) { return (double)d3_rf<M>(at); };
-    const uint64_t kb = M::r64(0x00A54B90);
+    const uint64_t kb = M::r64(0x00A52A90);
     double k;
     memcpy(&k, &kb, 8);
     const uint64_t sp = ctx->gpr[1];

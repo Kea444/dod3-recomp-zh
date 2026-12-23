@@ -20,7 +20,7 @@ template <class M> void d3_SetPixelParamsPow(ppu_context* ctx)
     d3_wf<M>(fr + 0x80, (float)ctx->fpr[1]);
     ctx->gpr[1] = fr;
     if (M::r16(s + 0x66)) {
-        M::w64(info + 0x20, M::r64(0x019BD690));
+        M::w64(info + 0x20, M::r64(0x019BD890));
         const uint32_t t = M::r32(info + 0x14);
         M::w64(fr + 0x70, 0);
         ctx->gpr[3] = M::r32(s + 0x30);
@@ -61,7 +61,7 @@ template <class M> void d3_SetPixelParamsPow(ppu_context* ctx)
     values(0x6C, 0x6E, 16, fr + 0x84);
     const auto power = [&] {
         ctx->fpr[1] = c(3);
-        ctx->fpr[2] = single((double)(int32_t)M::r32(0x01A12AD0));
+        ctx->fpr[2] = single((double)(int32_t)M::r32(0x01A12CD0));
         D3_CALL(M, ctx, 00A89D00);
         return ctx->fpr[1];
     };

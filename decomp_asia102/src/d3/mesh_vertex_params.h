@@ -45,7 +45,7 @@ template <class M> inline bool behind(ppu_context* ctx, uint64_t frame, uint32_t
 /* False: one of the rare parameters; nothing is done yet. */
 template <class M> inline bool set(ppu_context* ctx, uint32_t self, uint32_t shader_at, uint32_t prim, uint32_t mesh, uint32_t index, uint32_t view)
 {
-    enum : uint32_t { kConst = 0x003A9A80 };            /* in the code: 0, 1, 1e-8, 0.5 */
+    enum : uint32_t { kConst = 0x003A9B80 };            /* in the code: 0, 1, 1e-8, 0.5 */
     const uint64_t frame = ctx->gpr[1] - 0x130;
     const uint32_t f = (uint32_t)frame;
     const uint32_t shader = M::r32(shader_at);

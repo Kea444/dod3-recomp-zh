@@ -128,7 +128,7 @@ inline float determinant(const float* m)
 
 template <class M> inline void owner_matrix(uint32_t owner, float* m)
 {
-    const uint32_t table = 0x019AD65C;
+    const uint32_t table = 0x019AD85C;
     float loc[3], s3[3], p[3];
     for (int i = 0; i < 3; i++) {
         loc[i] = d3_rf<M>(owner + 0x54 + 4 * i);
@@ -140,7 +140,7 @@ template <class M> inline void owner_matrix(uint32_t owner, float* m)
     const float SP = d3_rf<M>(table + (pitch & 0xFFFC)), SY = d3_rf<M>(table + (yaw & 0xFFFC)), SR = d3_rf<M>(table + (roll & 0xFFFC));
     const float CP = d3_rf<M>(table + ((pitch + 0x4000) & 0xFFFC)), CY = d3_rf<M>(table + ((yaw + 0x4000) & 0xFFFC)),
                 CR = d3_rf<M>(table + ((roll + 0x4000) & 0xFFFC));
-    const float one = d3_rf<M>(0x003CBC70);
+    const float one = d3_rf<M>(0x003CBD70);
     matrix<Quick>(m, loc, S, s3, p, SP, SY, SR, CP, CY, CR, one);
     bool nan = false;
     for (int i = 0; i < 16; i++) nan |= m[i] != m[i];
@@ -155,7 +155,7 @@ template <class M> void d3_ModelPointCheck(ppu_context* ctx)
     const uint64_t xy = ctx->gpr[7], exy = ctx->gpr[9];
     const uint32_t zb = (uint32_t)(ctx->gpr[8] >> 32), ez = (uint32_t)(ctx->gpr[10] >> 32);
     const bool nodes = M::r32(model + 0x44) != 0;
-    const float zero = d3_rf<M>(0x003CBC40);
+    const float zero = d3_rf<M>(0x003CBD40);
     const auto num = [](uint32_t v) {
         float f;
         memcpy(&f, &v, 4);
@@ -182,7 +182,7 @@ template <class M> void d3_ModelPointCheck(ppu_context* ctx)
     M::w64(sp + 0x60, exy);
     float m[16];
     if (!owner || matrix) {
-        const uint32_t from = owner ? matrix : 0x01A0C4C0;
+        const uint32_t from = owner ? matrix : 0x01A0C6C0;
         for (int i = 0; i < 16; i += 4) {
             const V4 v = v4_ld<M>(from + 4 * i);
             memcpy(m + i, &v, 16);
@@ -196,7 +196,7 @@ template <class M> void d3_ModelPointCheck(ppu_context* ctx)
                 a22 = ms(m00, m11, m01 * m10);
     const bool mirrored = !((double)determinant(m) - (double)zero >= 0.0);
     const uint32_t list = M::r32(model + 0x40);
-    const float one = d3_rf<M>(0x003CBC70), tiny = d3_rf<M>(0x003CBC74), half = d3_rf<M>(0x003CBC78);
+    const float one = d3_rf<M>(0x003CBD70), tiny = d3_rf<M>(0x003CBD74), half = d3_rf<M>(0x003CBD78);
     const bool usual = one == 1.0f && half == 0.5f && zero == 0.0f;      // constants, but made calls change them
     uint32_t i, next = 0, side;
     do {

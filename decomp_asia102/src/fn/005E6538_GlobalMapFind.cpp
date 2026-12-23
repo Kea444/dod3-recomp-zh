@@ -6,7 +6,7 @@
 
 template <class M> void d3_GlobalMapFind(ppu_context* ctx)
 {
-    const uint32_t key = (uint32_t)ctx->gpr[3], m = 0x01A1DA14;
+    const uint32_t key = (uint32_t)ctx->gpr[3], m = 0x01A1DC14;
     const uint32_t pairs = M::r32(m), size = M::r32(m + 0x38);
     ctx->gpr[3] = 0;
     if (!size) return;

@@ -6,7 +6,7 @@
 template <class M> void d3_KindNeedsPass(ppu_context* ctx)
 {
     const uint32_t k = (uint32_t)ctx->gpr[3] & 0xFF;
-    ctx->gpr[3] = (M::r32(0x01A13130) && M::r32(0x01A12AC4)) || (k == 0 && M::r32(0x01A1312C)) || k == 3 || k == 4 || k == 5
+    ctx->gpr[3] = (M::r32(0x01A13330) && M::r32(0x01A12CC4)) || (k == 0 && M::r32(0x01A1332C)) || k == 3 || k == 4 || k == 5
         ? 1 : 0;
 }
 template void d3_KindNeedsPass<MemDirect>(ppu_context*);

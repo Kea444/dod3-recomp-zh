@@ -6,8 +6,8 @@
 
 template <class M> void d3_StaticObjectValue(ppu_context* ctx)
 {
-    const uint32_t o = 0x01AD8818;
-    if (!M::r8(0x01AD8830)) {
+    const uint32_t o = 0x01AD8998;
+    if (!M::r8(0x01AD89B0)) {
         const uint32_t w = M::r32(o + 0x10) & 0x7FFFFFFFu;
         M::w32(o + 8, 0);
         M::w32(o + 0xC, 0);
@@ -19,11 +19,11 @@ template <class M> void d3_StaticObjectValue(ppu_context* ctx)
         ctx->gpr[3] = o;
         ctx->gpr[4] = 0x01AE0000;
         ctx->gpr[5] = 0;
-        ctx->gpr[6] = 0x0165BD34;
+        ctx->gpr[6] = 0x016595B4;
         ctx->gpr[7] = w;
         D3_CALL(M, ctx, 002685C4);
         ctx->gpr[1] = sp;
-        M::w8(0x01AD8830, 1);
+        M::w8(0x01AD89B0, 1);
     }
     ctx->gpr[3] = M::r32(o + 0x14);
 }

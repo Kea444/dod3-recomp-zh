@@ -19,7 +19,7 @@ template <class M> void d3_PawnBroadcastEvent(ppu_context* ctx)
             ctx->gpr[3] = at;
             continue;
         }
-        const uint32_t hi = M::r32(0x01A838C8), lo = M::r32(0x01A838CC);
+        const uint32_t hi = M::r32(0x01A83AC0), lo = M::r32(0x01A83AC4);
         M::w32(fr + 0x38, hi);
         M::w32(fr + 0x3C, lo);
         ctx->gpr[3] = a;

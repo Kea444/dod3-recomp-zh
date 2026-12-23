@@ -46,8 +46,8 @@ template <class M> void d3_PawnStateTick(ppu_context* ctx)
             }
             const uint32_t over = M::r8(p + 0x1033);
             if ((int32_t)over > 0) k = over;
-            uint32_t fn = M::r32(0x016118D4 + k * 8u);
-            const uint32_t self = p + M::r32(0x016118D8 + k * 8u);
+            uint32_t fn = M::r32(0x0160F344 + k * 8u);
+            const uint32_t self = p + M::r32(0x0160F348 + k * 8u);
             if (fn & 1) fn = M::r32(M::r32(self) + fn - 1);
             ctx->gpr[3] = self;
             ctx->gpr[4] = a;

@@ -7,7 +7,7 @@
 D3_LIFTED_DECL(00EBAA64);
 
 namespace {
-enum : uint32_t { kNothing = 0x01584588, kShort = 32 };
+enum : uint32_t { kNothing = 0x01582068, kShort = 32 };
 }
 
 template <class M> void d3_InStr(ppu_context* ctx)

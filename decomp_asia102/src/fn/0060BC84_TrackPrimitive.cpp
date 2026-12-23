@@ -14,9 +14,9 @@ template <class M> void d3_TrackPrimitive(ppu_context* ctx)
     const uint64_t entry = ctx->gpr[1];
     if (a && b && (M::r32(a + 0x74) >> 26 & 1)) {
         if (!removing) {
-            uint32_t data = M::r32(0x01A2242C);
-            const uint32_t n = M::r32(0x01A22430), max = M::r32(0x01A22434);
-            M::w32(0x01A22430, n + 1);
+            uint32_t data = M::r32(0x01A2262C);
+            const uint32_t n = M::r32(0x01A22630), max = M::r32(0x01A22634);
+            M::w32(0x01A22630, n + 1);
             if ((int32_t)(n + 1) > (int32_t)max) {
                 ctx->gpr[1] = entry - 0x90;
                 ctx->gpr[3] = (uint64_t)(int64_t)(int32_t)(n + 1);
@@ -24,15 +24,15 @@ template <class M> void d3_TrackPrimitive(ppu_context* ctx)
                 ctx->gpr[5] = 4;
                 D3_CALL(M, ctx, 00010390);
                 const uint32_t nmax = (uint32_t)ctx->gpr[3];
-                data = M::r32(0x01A2242C);
-                M::w32(0x01A22434, nmax);
+                data = M::r32(0x01A2262C);
+                M::w32(0x01A22634, nmax);
                 if (data | nmax) {
                     ctx->gpr[3] = data;
                     ctx->gpr[4] = nmax << 2;
                     ctx->gpr[5] = 8;
                     D3_CALL(M, ctx, 0001028C);
                     data = (uint32_t)ctx->gpr[3];
-                    M::w32(0x01A2242C, data);
+                    M::w32(0x01A2262C, data);
                 }
                 ctx->gpr[1] = entry;
             }
@@ -40,12 +40,12 @@ template <class M> void d3_TrackPrimitive(ppu_context* ctx)
             if (slot) M::w32(slot, p);
         } else {
             const int32_t idx = (int32_t)M::r32(b + 0xD0);
-            if (idx >= 0 && idx < (int32_t)M::r32(0x01A22418)) M::w32(M::r32(0x01A22414) + (uint32_t)idx * 96u + 0x54, 1);
+            if (idx >= 0 && idx < (int32_t)M::r32(0x01A22618)) M::w32(M::r32(0x01A22614) + (uint32_t)idx * 96u + 0x54, 1);
         }
     }
     if (!removing) return;
-    for (int32_t i = 0; i < (int32_t)M::r32(0x01A22430); i++) {
-        const uint32_t slot = M::r32(0x01A2242C) + (uint32_t)i * 4u;
+    for (int32_t i = 0; i < (int32_t)M::r32(0x01A22630); i++) {
+        const uint32_t slot = M::r32(0x01A2262C) + (uint32_t)i * 4u;
         if (M::r32(slot) == p) M::w32(slot, 0);
     }
 }

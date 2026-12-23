@@ -29,9 +29,9 @@ struct K {
     template <class M> static K get()
     {
         K k;
-        k.nz = v4_ld<M>(0x01A57100);
-        k.w = (V4u)v4_ld<M>(0x01A57110);
-        k.one = v4_ld<M>(0x015FBED0);
+        k.nz = v4_ld<M>(0x01A57300);
+        k.w = (V4u)v4_ld<M>(0x01A57310);
+        k.one = v4_ld<M>(0x015F99B0);
         return k;
     }
 };
@@ -57,7 +57,7 @@ template <class M> inline void bone_matrix(uint32_t out, uint32_t component, uin
 {
     const uint32_t atom = atom_at<M>(component, bone);
     if (__builtin_expect(!atom, 0)) {
-        for (uint32_t i = 0; i < 64; i += 16) v4_st<M>(out + i, v4_ld<M>(0x01A0C4C0 + i));
+        for (uint32_t i = 0; i < 64; i += 16) v4_st<M>(out + i, v4_ld<M>(0x01A0C6C0 + i));
         return;
     }
     V4 row[4];

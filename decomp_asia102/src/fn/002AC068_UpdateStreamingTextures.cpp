@@ -24,7 +24,7 @@ enum : uint32_t {
     kTexResident = 0x15C,
     kTexStatus = 0x164,
     kTexIndex = 0x180,          // its place in the list
-    kUpdateStatus = 0x0030D9D8, // UTexture2D's slot 0x15C
+    kUpdateStatus = 0x0030DAD8, // UTexture2D's slot 0x15C
 };
 
 inline uint32_t bits_of(float f)
@@ -49,8 +49,8 @@ template <class M> inline float seconds()
     else do t = ppu_timebase_now();
     while ((uint32_t)t == 0);
     const double hi = (double)(int64_t)(t >> 32), lo = (double)(int64_t)(t & 0xFFFFFFFFu);
-    const double ticks = __builtin_fma(hi, rf64<M>(0x01580410), lo);
-    return (float)__builtin_fma(ticks, rf64<M>(0x019AD610), -rf64<M>(0x019BD6F0));
+    const double ticks = __builtin_fma(hi, rf64<M>(0x0157DEF0), lo);
+    return (float)__builtin_fma(ticks, rf64<M>(0x019AD810), -rf64<M>(0x019BD8F0));
 }
 
 // The element is taken out, the last one moved to its place.
@@ -122,7 +122,7 @@ template <class M> void d3_UpdateStreamingTextures(ppu_context* ctx)
     int32_t end = stages == 0 || (whole_list == INT32_MIN && stages == -1) ? 0 : whole_list / stages;
     if (end > idx) {
         ctx->gpr[1] = sp - 0xB0;
-        const double now = rf64<M>(0x019BD690);
+        const double now = rf64<M>(0x019BD890);
         const uint32_t never = M::r32(0x00051B70);
         float clock = 0;
         bool read = false;

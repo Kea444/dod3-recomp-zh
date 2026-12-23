@@ -18,7 +18,7 @@ thread_local Kept s_kept;
 template <class M> void d3_SunShadow(ppu_context* ctx)
 {
     using namespace shadow_fit;
-    const uint32_t light = (uint32_t)ctx->gpr[3], bounds = (uint32_t)ctx->gpr[4], out = (uint32_t)ctx->gpr[5], k = 0x00FBCEB0;
+    const uint32_t light = (uint32_t)ctx->gpr[3], bounds = (uint32_t)ctx->gpr[4], out = (uint32_t)ctx->gpr[5], k = 0x00FBAD40;
     const uint64_t sp = ctx->gpr[1], frame = sp - 0x190;
     const uint32_t f = (uint32_t)frame;
     ctx->gpr[1] = frame;
@@ -55,7 +55,7 @@ template <class M> void d3_SunShadow(ppu_context* ctx)
     }
 
     const float radius = d3_rf<M>(bounds + 24), r = inverse(two, radius);
-    const V4 s0 = v4_ld<M>(k + 16), s3 = v4_ld<M>(k + 64), s1 = {0, r, 0, 0}, s2 = {0, 0, r, 0}, minus = v4_ld<M>(0x01A57100);
+    const V4 s0 = v4_ld<M>(k + 16), s3 = v4_ld<M>(k + 64), s1 = {0, r, 0, 0}, s2 = {0, 0, r, 0}, minus = v4_ld<M>(0x01A57300);
     for (int i = 0; i < 4; i++)
         v4_st<M>(f + 144 + i * 16, v4_fix(v4_madd(V4_SPLAT(row[i], 3), s3, v4_madd(V4_SPLAT(row[i], 2), s2,
                                    v4_madd(V4_SPLAT(row[i], 1), s1, v4_madd(V4_SPLAT(row[i], 0), s0, minus))))));

@@ -5,10 +5,10 @@
 
 namespace {
 enum : uint32_t {
-    kStaticOnly = 0x01A12ADC,
-    kAllDraw = 0x01A12E0C,      // a setting: the second list, and everything moving
-    kNear = 0x01A21C44,         // the least size on the screen, squared
-    kNearStereo = 0x01A21C48,
+    kStaticOnly = 0x01A12CDC,
+    kAllDraw = 0x01A1300C,      // a setting: the second list, and everything moving
+    kNear = 0x01A21E44,         // the least size on the screen, squared
+    kNearStereo = 0x01A21E48,
 };
 }  // namespace
 
@@ -48,7 +48,7 @@ template <class M> void d3_DepthPass(ppu_context* ctx)
         const uint32_t vertices = M::r32(0x01991264) / 48u, indices = M::r32(0x01991268) >> 2;
         M::w32(f + 0x74, view);
         M::w32(f + 0x80, all);
-        M::w32(f + 0x70, 0x016CACB8);
+        M::w32(f + 0x70, 0x016C8538);
         M::w32(f + 0x78, view);
         M::w32(f + 0x7C, group);
         M::w32(f + 0x84, 0);

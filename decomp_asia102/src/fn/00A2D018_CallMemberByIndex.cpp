@@ -6,8 +6,8 @@
 template <class M> void d3_CallMemberByIndex(ppu_context* ctx)
 {
     const uint32_t i = (uint32_t)ctx->gpr[4] * 8u;
-    const uint32_t obj = (uint32_t)ctx->gpr[3] + M::r32(0x016124B8 + i);
-    uint32_t fn = M::r32(0x016124B4 + i);
+    const uint32_t obj = (uint32_t)ctx->gpr[3] + M::r32(0x0160FF28 + i);
+    uint32_t fn = M::r32(0x0160FF24 + i);
     if (fn & 1) fn = M::r32(M::r32(obj) + fn - 1);
     const uint32_t code = M::r32(fn);
     const uint64_t sp = ctx->gpr[1];

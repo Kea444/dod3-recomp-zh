@@ -11,7 +11,7 @@
 #include "cpu/decomp.h"
 
 namespace pxc {
-enum : uint32_t { kConstants = 0x01A53C00, kDirty = 0x01A2A7E0 /* draw.h */ };
+enum : uint32_t { kConstants = 0x01A53E00, kDirty = 0x01A2A9E0 /* draw.h */ };
 
 template <class M> inline void mark() { M::w64(kDirty, M::r64(kDirty) | 8); }
 

@@ -62,8 +62,8 @@ __attribute__((noinline)) void ask(ppu_context* ctx, uint32_t provider, uint32_t
 template <class M> inline bool masks_ready(bool line)
 {
     auto is = [](uint32_t ea, uint64_t a, uint64_t b) { return ((M::r64(ea) ^ a) | (M::r64(ea + 8) ^ b)) == 0; };
-    return is(0x1A1B190, 0x00000000FFFFFFFFull, 0xFFFFFFFF00000000ull) && is(0x1A1B1A0, ~0ull, 0) && is(0x1A1B1C0, ~0ull, 0xFFFFFFFF00000000ull) &&
-           (!line || is(0x1A1B1B0, ~0ull, 0xFFFFFFFF00000000ull));
+    return is(0x01A1B390, 0x00000000FFFFFFFFull, 0xFFFFFFFF00000000ull) && is(0x01A1B3A0, ~0ull, 0) && is(0x01A1B3C0, ~0ull, 0xFFFFFFFF00000000ull) &&
+           (!line || is(0x01A1B3B0, ~0ull, 0xFFFFFFFF00000000ull));
 }
 
 #if D3_AVX2
@@ -81,8 +81,8 @@ struct Split {
     template <class M> __attribute__((noinline)) void load()
     {
         ready = true;
-        middle = wide<M>(0x15D4B20), up = wide<M>(0x15D4B30), down = wide<M>(0x15D4B40), scale = wide<M>(0x15D4B50);
-        shift = wide<M>(0x15D4B60), scale2 = wide<M>(0x15D4B70);
+        middle = wide<M>(0x015D2600), up = wide<M>(0x015D2610), down = wide<M>(0x015D2620), scale = wide<M>(0x015D2630);
+        shift = wide<M>(0x015D2640), scale2 = wide<M>(0x015D2650);
     }
 };
 

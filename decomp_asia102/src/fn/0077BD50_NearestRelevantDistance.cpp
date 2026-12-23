@@ -15,8 +15,8 @@ template <class M> void d3_NearestRelevantDistance(ppu_context* ctx)
     const uint32_t mode = (uint32_t)ctx->gpr[6], out = (uint32_t)ctx->gpr[7];
     uint32_t idx = M::r32(c + 0x118);
     const uint32_t e = M::r32(a + 0x64) + idx * 36u;
-    float best = d3_rf<M>(0x0077BC88);
-    const float floor_ = d3_rf<M>(0x0077BC8C);
+    float best = d3_rf<M>(0x0077BD48);
+    const float floor_ = d3_rf<M>(0x0077BD4C);
     M::w32(out, 0x7F7FFFFFu);
     uint32_t took = 0;
     const int32_t n = (int32_t)M::r32(e + 0x10);
@@ -27,7 +27,7 @@ template <class M> void d3_NearestRelevantDistance(ppu_context* ctx)
         const uint32_t v = M::r32(view + 0x7E4) + idx * 156u;
         const uint32_t w = M::r32(M::r32(v + 0x90) + (uint32_t)i * 4u);
         bool pass = false;
-        if (mode == 1 && (w >> 23 & 1) && M::r32(0x01A13134)) {
+        if (mode == 1 && (w >> 23 & 1) && M::r32(0x01A13334)) {
             const uint32_t f = M::r32(p + 0x4E0);
             pass = !(f >> 25 & 1) && !(f >> 26 & 1);
         }

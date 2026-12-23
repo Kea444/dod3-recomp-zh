@@ -21,11 +21,11 @@ template <class M> void d3_AudioEffectsBlend(ppu_context* ctx)
         return v;
     };
     const auto f = [](uint32_t at) { return (double)d3_rf<M>(at); };
-    const double one = f(0x00379140), lo = f(0x00379144), small = d(0x00379148);
+    const double one = f(0x00379240), lo = f(0x00379244), small = d(0x00379248);
     const auto alpha = [&](uint32_t a, uint32_t b) {
         const double span = d(b) - d(a);
         if (span < small || span == small) return one;
-        return single((d(0x019BD690) - d(a)) / span);
+        return single((d(0x019BD890) - d(a)) / span);
     };
     const uint64_t sp = ctx->gpr[1];
     ctx->gpr[1] = sp - 0xA0;
@@ -55,7 +55,7 @@ template <class M> void d3_AudioEffectsBlend(ppu_context* ctx)
         const double inv = subs(one, a);
         double v[7];
         for (uint32_t k = 0; k < 7; k++) v[k] = madds(f(s + 0xE0 + 4 * k), inv, muls(f(s + 0x130 + 4 * k), a));
-        M::w64(s + 0x100, M::r64(0x019BD690));
+        M::w64(s + 0x100, M::r64(0x019BD890));
         for (uint32_t k = 0; k < 7; k++) d3_wf<M>(s + 0x108 + 4 * k, (float)v[k]);
     }
     apply(0xC, s + 0x100);

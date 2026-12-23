@@ -14,7 +14,7 @@ template <class M> void d3_aggregate_line_check(ppu_context* ctx)
     const uint32_t set = (uint32_t)ctx->gpr[3], res = (uint32_t)ctx->gpr[4], mat = (uint32_t)ctx->gpr[5], scale = (uint32_t)ctx->gpr[6],
                    end_ea = (uint32_t)ctx->gpr[7], start_ea = (uint32_t)ctx->gpr[8], ext_ea = (uint32_t)ctx->gpr[9];
     const bool any = (uint32_t)ctx->gpr[10] != 0;
-    const float one = d3_rf<M>(0x0062FCB0), zero = d3_rf<M>(0x0062FCB4);
+    const float one = d3_rf<M>(0x0062FD70), zero = d3_rf<M>(0x0062FD74);
     const int32_t count = (int32_t)M::r32(set + 0x28);
     M::w32(res + 0x20, 0x3F800000u);
     float time = 1.0f;
@@ -50,7 +50,7 @@ template <class M> void d3_aggregate_line_check(ppu_context* ctx)
             }
         } else {
             const V4 size = turned_size(e, iv);
-            const float half = d3_rf<M>(0x0062FCB8), more = d3_rf<M>(0x0062FCBC);
+            const float half = d3_rf<M>(0x0062FD78), more = d3_rf<M>(0x0062FD7C);
             const V3 h = { fma1(size[0], half, more), fma1(size[1], half, more), fma1(size[2], half, more) };
             const float dx = a.x - b.x, dy = a.y - b.y, dz = a.z - b.z;
             const V3 lo = { (dx >= 0.0f ? b.x : a.x) - h.x, (dy >= 0.0f ? b.y : a.y) - h.y, (dz >= 0.0f ? b.z : a.z) - h.z },
@@ -90,7 +90,7 @@ template <class M> void d3_aggregate_line_check(ppu_context* ctx)
             const float det = fma1(f[2][0], d3, fma1(f[0][0], d1, -(f[1][0] * d2)));
             V3 v = { fma1(n.z, t20, fma1(n.x, t00, n.y * t10)), fma1(n.z, t21, fma1(n.x, t01, n.y * t11)), fma1(n.z, t22, fma1(n.x, t02, n.y * t12)) };
             if (!((double)det - (double)zero >= 0.0)) v = { turned(v.x), turned(v.y), turned(v.z) };
-            d3v::safe_normal(one, d3_rf<M>(0x0062FCC0), zero, d3_rf<M>(0x0062FCB8), v);
+            d3v::safe_normal(one, d3_rf<M>(0x0062FD80), zero, d3_rf<M>(0x0062FD78), v);
             d3_wf<M>(res + 0x14, v.x);
             d3_wf<M>(res + 0x18, v.y);
             d3_wf<M>(res + 0x1C, v.z);
@@ -104,7 +104,7 @@ template <class M> void d3_aggregate_line_check(ppu_context* ctx)
             }
         }
     }
-    const float sx = d3_rf<M>(scale), sy = d3_rf<M>(scale + 4), eps = d3_rf<M>(0x0062FCC4);
+    const float sx = d3_rf<M>(scale), sy = d3_rf<M>(scale + 4), eps = d3_rf<M>(0x0062FD84);
     if (!(__builtin_fabsf(sx - sy) >= eps) && !(__builtin_fabsf(sy - d3_rf<M>(scale + 8)) >= eps)) {
         if ((int32_t)M::r32(set + 4) > 0 || (int32_t)M::r32(set + 0x10) > 0 || (int32_t)M::r32(set + 0x1C) > 0) {
             D3_LIFTED(M, ctx, 0062FD90);

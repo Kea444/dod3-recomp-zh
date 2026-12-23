@@ -12,7 +12,7 @@ template <class M> void d3_NormalizeAxesGetScale(ppu_context* ctx)
     const uint32_t out = (uint32_t)ctx->gpr[3], m = (uint32_t)ctx->gpr[4];
     const double tol = ctx->fpr[1];
     const auto f = [](uint32_t at) { return (double)d3_rf<M>(at); };
-    const double c0 = f(0x011896E8), h = f(0x011896EC), one = f(0x011896F0);
+    const double c0 = f(0x01187578), h = f(0x0118757C), one = f(0x01187580);
     double scale[3] = { c0, c0, c0 };
     for (uint32_t r = 0; r < 3; r++) {
         const uint32_t row = m + r * 16;

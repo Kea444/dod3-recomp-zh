@@ -8,7 +8,7 @@
 #include "cpu/decomp.h"
 
 namespace memstack {
-enum : uint32_t { kStack = 0x019AD5E4, kTop = 0x019AD5E4, kEnd = 0x019AD5E8 };
+enum : uint32_t { kStack = 0x019AD7E4, kTop = 0x019AD7E4, kEnd = 0x019AD7E8 };
 
 // Push `bytes` on the memory stack whose FMemStack object is at `stack` (Top at 0, End at 4). `frame`: the caller's
 // frame size, by which r1 is lowered around the call. `align`: a power of two.

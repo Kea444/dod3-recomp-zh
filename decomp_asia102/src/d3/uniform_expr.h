@@ -31,13 +31,13 @@
 
 namespace uexpr {
 enum : uint32_t {
-    kConstant = 0x0165AD00, kTime = 0x0165AD28, kRealTime = 0x0165AD50, kVector = 0x0165AD78, kScalar = 0x0165ADA0,
-    kTextureParameter = 0x0165ADC8, kTexture = 0x0163A090, kSine = 0x0165AE28, kSqrt = 0x0165AE50, kLength = 0x0165AE78,
-    kMath = 0x0165AEA0, kFrac = 0x0165AF10, kAppend = 0x0165AF38, kMin = 0x0165AF60, kMax = 0x0165AF88, kClamp = 0x0165AFB0,
-    kBlack = 0x01A0C2F8,        /* 0, 0, 0, 1: what a child starts with */
-    kSmall = 0x00FD8488,        /* in the code: 1e-5, -1e-5, 0 */
+    kConstant = 0x01658580, kTime = 0x016585A8, kRealTime = 0x016585D0, kVector = 0x016585F8, kScalar = 0x01658620,
+    kTextureParameter = 0x01658648, kTexture = 0x01637910, kSine = 0x016586A8, kSqrt = 0x016586D0, kLength = 0x016586F8,
+    kMath = 0x01658720, kFrac = 0x01658790, kAppend = 0x016587B8, kMin = 0x016587E0, kMax = 0x01658808, kClamp = 0x01658830,
+    kBlack = 0x01A0C4F8,        /* 0, 0, 0, 1: what a child starts with */
+    kSmall = 0x00FD6318,        /* in the code: 1e-5, -1e-5, 0 */
     kNoTexture = 0x019911E4,    /* set when a texture's index is out of range */
-    kWhite = 0x01A1CBD0,        /* the texture for none */
+    kWhite = 0x01A1CDD0,        /* the texture for none */
 };
 
 template <class M> inline V4 ld(uint32_t ea)

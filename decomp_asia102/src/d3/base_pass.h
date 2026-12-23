@@ -44,7 +44,7 @@ template <class M> inline uint32_t lighting_model(ppu_context* ctx, uint64_t fra
 template <class M>
 inline void fog(ppu_context* ctx, uint64_t sp, uint32_t self, uint32_t factory, uint32_t material, uint32_t view, bool on, uint32_t shader)
 {
-    enum : uint32_t { kZero = 0x015E1150, kOne = 0x015E1160, kMatrix = 0x01A1DE60, kConst = 0x00089B90 };   /* kConst: 0, 1 */
+    enum : uint32_t { kZero = 0x015DEC30, kOne = 0x015DEC40, kMatrix = 0x01A1E060, kConst = 0x00089B90 };   /* kConst: 0, 1 */
     const uint64_t frame = sp - 0xD0;
     const uint32_t f = (uint32_t)frame;
     const auto set = [&](uint32_t at, uint32_t most, uint32_t data) { vparam::set<M>(ctx, frame, shader, self + at, most, data); };
@@ -125,9 +125,9 @@ template <class M> inline void blend(ppu_context* ctx, uint64_t frame, uint32_t 
     M::w32(at + 20, 0x00040320);
     M::w32(at + 24, M::r16(s + 0xC) | (uint32_t)M::r16(s + 0x18) << 16);
     M::w32(c + gcm::kCurrent, at + 28);
-    M::w32(0x01A2A7D0, M::r32(s + 0x20));
+    M::w32(0x01A2A9D0, M::r32(s + 0x20));
     M::w16(0x0199E760, M::r16(s + 0x24));
-    M::w8(0x01A2A7D4, M::r8(s + 0x26));
+    M::w8(0x01A2A9D4, M::r8(s + 0x26));
     M::w64(draw::kDirty, M::r64(draw::kDirty) | 4);
 }
 /* ... the one for a blend mode. */
@@ -136,16 +136,16 @@ template <class M> inline void blend_for(ppu_context* ctx, uint64_t frame, uint3
     switch (mode) {
     case 1: case 8: return;
     case 2:
-        if (bits >> 29 & 1) return blend<M>(ctx, frame, 0x01AE2B88, 0x016CC960, 0x01AE2BA0);
-        if (bits >> 27 & 1) return blend<M>(ctx, frame, 0x01AE2BA8, 0x016CC990, 0x01AE2BC0);
-        return blend<M>(ctx, frame, 0x01ADC234, 0x01682310, 0x01ADC250);
+        if (bits >> 29 & 1) return blend<M>(ctx, frame, 0x01AE2D08, 0x016CA1E0, 0x01AE2D20);
+        if (bits >> 27 & 1) return blend<M>(ctx, frame, 0x01AE2D28, 0x016CA210, 0x01AE2D40);
+        return blend<M>(ctx, frame, 0x01ADC3B4, 0x0167FB90, 0x01ADC3D0);
     case 3:
-        if (M::r32(0x01A12E24)) return blend<M>(ctx, frame, 0x01AE2BC8, 0x016CC9C0, 0x01AE2BE0);
-        return blend<M>(ctx, frame, 0x01AD88A0, 0x0165CC6C, 0x01AD88B8);
-    case 4: return blend<M>(ctx, frame, 0x01AE2E48, 0x016CF1D4, 0x01AE2E60);
-    case 5: return blend<M>(ctx, frame, 0x01AE2E68, 0x016CF204, 0x01AE2E80);
-    case 6: return blend<M>(ctx, frame, 0x01ADC234, 0x01682310, 0x01ADC250);
-    case 7: return blend<M>(ctx, frame, 0x01AE2E88, 0x016CF234, 0x01AE2EA0);
+        if (M::r32(0x01A13024)) return blend<M>(ctx, frame, 0x01AE2D48, 0x016CA240, 0x01AE2D60);
+        return blend<M>(ctx, frame, 0x01AD8A20, 0x0165A4EC, 0x01AD8A38);
+    case 4: return blend<M>(ctx, frame, 0x01AE2FC8, 0x016CCA54, 0x01AE2FE0);
+    case 5: return blend<M>(ctx, frame, 0x01AE2FE8, 0x016CCA84, 0x01AE3000);
+    case 6: return blend<M>(ctx, frame, 0x01ADC3B4, 0x0167FB90, 0x01ADC3D0);
+    case 7: return blend<M>(ctx, frame, 0x01AE3008, 0x016CCAB4, 0x01AE3020);
     }
 }
 
@@ -196,7 +196,7 @@ template <class M> inline void factory_set(ppu_context* ctx, uint64_t frame, uin
     const uint32_t p = M::r32(shader + 0x64);
     if (!p) return;
     const uint32_t vt = M::r32(p);
-    if (vt == 0x0165A1E0) return;       /* nothing (a blr) */
+    if (vt == 0x01657A60) return;       /* nothing (a blr) */
     const uint32_t code = M::r32(M::r32(vt + 0x10));
     const uint64_t r1 = ctx->gpr[1];
     ctx->gpr[1] = frame;
@@ -283,7 +283,7 @@ template <class M> inline void set_shared(ppu_context* ctx, uint32_t policy, uin
         uint32_t lit = 0;
         if (mesh_policy::translucent(blend_mode<M>(ctx, frame, material))) lit = lighting_model<M>(ctx, frame, material) != 2;
         const bool other = !((M::r32(M::r32(view) + 0x18) | 1) & 2) || ((bits >> 30 & 1) && lit);
-        const uint32_t a = M::r32(0x001B3914), b = M::r32(0x001B3910);
+        const uint32_t a = M::r32(0x001B3A14), b = M::r32(0x001B3A10);
         const uint32_t rgb = other ? b : a;
         M::w32(f + 0x70, rgb);
         M::w32(f + 0x74, rgb);
@@ -307,7 +307,7 @@ template <class M> inline void set_shared(ppu_context* ctx, uint32_t policy, uin
     }
     if (zero) use = 0;
     if (use >= 1 && use <= 8) blend_for<M>(ctx, frame, use, bits);
-    else if (use != mode) blend<M>(ctx, frame, 0x01AD8818, 0x0165BD34, 0x01AD8830);
+    else if (use != mode) blend<M>(ctx, frame, 0x01AD8998, 0x016595B4, 0x01AD89B0);
 
     streams<M>(ctx, frame, factory);
     ctx->gpr[3] = state;

@@ -15,7 +15,7 @@ template <class M> void d3_DrawDebugOwner(ppu_context* ctx)
     ctx->gpr[4] = g ? g + 472 : 0;
     ctx->gpr[5] = 0xFF00FFFFu;
     ctx->gpr[6] = 1;
-    ctx->gpr[7] = 0x01A1C660;
+    ctx->gpr[7] = 0x01A1C860;
     D3_CALL(M, ctx, 00538C10);
     ctx->gpr[1] = sp;
 }

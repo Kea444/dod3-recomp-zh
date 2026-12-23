@@ -60,13 +60,13 @@ template <class M> void d3_SingleBone(ppu_context* ctx)
             V4 sq, st;
             space_atom<M>(ctx, component, bone, M::r8(self + 0xAD), self + 0xC4, sp, 208, &sq, &st);
             // the space's rotation made 1 long, with the engine's one-step square root, and turned round
-            const V4 half = v4_ld<M>(0x01A1CDF0), ones = v4_ld<M>(0x015FBED0);
+            const V4 half = v4_ld<M>(0x01A1CFF0), ones = v4_ld<M>(0x015F99B0);
             V4 d = sq * sq;
             d = d + low_half_swapped(d);
             d = d + V4_SHUF(d, d, 1, 2, 3, 0);
             const V4 e = v4_rsqrt(d);
             const V4 f = v4_madd(e, half - (d * half) * (e * e), e);
-            const V4 n = v4_sel(v4_ld<M>(0x01A1CDB0), f * sq, (V4u)(d >= v4_ld<M>(0x01A1CDC0)));
+            const V4 n = v4_sel(v4_ld<M>(0x01A1CFB0), f * sq, (V4u)(d >= v4_ld<M>(0x01A1CFC0)));
             // the space's place is left out: only the scale of the result is used, which is 1 * (1 / 1)
             const V4 zero = {0, 0, 0, 0};
             const V4 place = v4_sel(zero, v4_sel(st, ones, k.w), k.w);
@@ -76,15 +76,15 @@ template <class M> void d3_SingleBone(ppu_context* ctx)
                 const V4 over = v4_rcp(V4_SPLAT(place, 3));
                 inv_t = v4_sel(v4_neg(d3_quat_mul(k, d3_quat_mul(k, inv, over * v4_andc(place, k.w)), n)), over, k.w);
             } else {
-                inv = v4_ld<M>(0x01A17820);
-                inv_t = v4_ld<M>(0x01A17830);
+                inv = v4_ld<M>(0x01A17A20);
+                inv_t = v4_ld<M>(0x01A17A30);
             }
             D3Turn u;
             u.get<M>(M::r32(self + 0xB8), M::r32(self + 0xBC), M::r32(self + 0xC0));
             const float m[3][3] = {{u.xx, u.xy, u.xz}, {u.yx, u.yy, -u.yz}, {-u.zx, u.zy, u.zz}};
-            const V4 turn = d3_matrix_quat<M>(m, d3_rf<M>(0x005C34EC), d3_rf<M>(0x005C34E4), d3_rf<M>(0x005C34F0), d3_rf<M>(0x005C34E8));
+            const V4 turn = d3_matrix_quat<M>(m, d3_rf<M>(0x005C35AC), d3_rf<M>(0x005C35A4), d3_rf<M>(0x005C35B0), d3_rf<M>(0x005C35A8));
             q = v4_fix(d3_quat_mul(k, inv, turn));
-            t = v4_sel(t, v4_fix(v4_sel(three_floats<M>(0x01A0C494), ones, k.w) * inv_t), k.w);
+            t = v4_sel(t, v4_fix(v4_sel(three_floats<M>(0x01A0C694), ones, k.w) * inv_t), k.w);
         }
         if (move) {
             V4 sq, st;
@@ -94,8 +94,8 @@ template <class M> void d3_SingleBone(ppu_context* ctx)
                 inv = k.conj * sq;
                 inv_w = v4_rcp(V4_SPLAT(st, 3));
             } else {
-                inv = v4_ld<M>(0x01A17820);
-                inv_w = V4_SPLAT(v4_ld<M>(0x01A17830), 3);
+                inv = v4_ld<M>(0x01A17A20);
+                inv_w = V4_SPLAT(v4_ld<M>(0x01A17A30), 3);
             }
             V4 v = inv_w * v4_andc(three_floats<M>(self + 0xA0), k.w);
             v = d3_quat_mul(k, d3_quat_mul(k, inv, v), k.conj * inv);

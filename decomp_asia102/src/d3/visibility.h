@@ -23,11 +23,11 @@ using d3v::fma1;
 
 enum : uint32_t {
     kViewSize = 4256,
-    kDistanceScale = 0x01A12D90,
-    kFades = 0x01A17798,        /* is anything faded in and out at its draw distance? (0 in the game) */
-    kMemStack = 0x01A12A34,     /* the render thread's memory stack: top, end */
-    kAbs = 0x0017E170,          /* 80000000 */
-    kMinusZero = 0x01A57100,
+    kDistanceScale = 0x01A12F90,
+    kFades = 0x01A17998,        /* is anything faded in and out at its draw distance? (0 in the game) */
+    kMemStack = 0x01A12C34,     /* the render thread's memory stack: top, end */
+    kAbs = 0x0017E270,          /* 80000000 */
+    kMinusZero = 0x01A57300,
 };
 
 /* A constant of the executable: the check changes those too, so it reads them. */
@@ -224,7 +224,7 @@ template <class M> inline void lights(ppu_context* ctx, uint64_t sp, uint32_t vi
             if (main_light && main_light == light && type == 2) done = true;
             else if (main_light && main_type == 2 && type == 1) {
                 if (M::r32(info + 0x34) >> 12 & 1) done = true;
-                else if (M::r32(info + 0xBC) && in_group(relevance, 2)) done = M::r32(0x01A13138) == 0;
+                else if (M::r32(info + 0xBC) && in_group(relevance, 2)) done = M::r32(0x01A13338) == 0;
             }
         }
         if (!done && main_light && (main_type == 3 || main_type == 5 || main_type == 7)) {
@@ -253,12 +253,12 @@ template <class M> inline void static_meshes(ppu_context* ctx, uint32_t R, uint3
                                              uint32_t flags, bool fades, uint32_t one_id)
 {
     const uint32_t scene = M::r32(R);
-    const float thr = (int32_t)M::r32(scene + 0x4E34) > 0 || (int32_t)M::r32(scene + 0x4E38) > 0 ? d3_rf<M>(0x01A21C48) : d3_rf<M>(0x01A21C44);
+    const float thr = (int32_t)M::r32(scene + 0x4E34) > 0 || (int32_t)M::r32(scene + 0x4E38) > 0 ? d3_rf<M>(0x01A21E48) : d3_rf<M>(0x01A21E44);
     const float lod = d3_rf<M>(view + 0x4F0);
     const float r2 = radius * radius, d = d2 * (lod * lod);
-    const float v = d3_rf<M>(0x01A21C4C) * d, t = d * thr;
+    const float v = d3_rf<M>(0x01A21E4C) * d, t = d * thr;
     const bool velocity = !(r2 <= v), depth = !(r2 <= t);
-    const bool third = !(flags >> 27 & 1) && !(r2 <= d * d3_rf<M>(0x01A24D08));
+    const bool third = !(flags >> 27 & 1) && !(r2 <= d * d3_rf<M>(0x01A24F08));
     if (flags >> 19 & 1) {
         const int32_t id = (int32_t)one_id;
         set_bit<M>(view + 0x56C, id);
@@ -274,7 +274,7 @@ template <class M> inline void static_meshes(ppu_context* ctx, uint32_t R, uint3
     const uint32_t list = M::r32(info + 0x10);
     const float g = d3_rf<M>(kDistanceScale), g2 = g * g;
     const auto in_range = [&](uint32_t mesh, uint32_t b) {
-        const float least = d3_rf<M>(mesh + 0x104) * (b ? g2 : k<M>(0x0061BD6C, 1.0f)), most = d3_rf<M>(mesh + 0x108) * g2;
+        const float least = d3_rf<M>(mesh + 0x104) * (b ? g2 : k<M>(0x0061BE2C, 1.0f)), most = d3_rf<M>(mesh + 0x108) * g2;
         return !(least > d) && most > d;
     };
     int32_t pick = -1, first = 0;
@@ -312,7 +312,7 @@ template <class M> inline void static_decals(ppu_context* ctx, uint32_t view, ui
 {
     Planes f;
     bool have = false;
-    const float half = k<M>(0x0061BD70, 0.5f);
+    const float half = k<M>(0x0061BE30, 0.5f);
     for (int32_t i = 0; i < (int32_t)M::r32(proxy + 0x58); i++) {
         const uint32_t decal = M::r32(M::r32(proxy + 0x54) + (uint32_t)i * 4);
         if (!decal) continue;
@@ -321,13 +321,13 @@ template <class M> inline void static_decals(ppu_context* ctx, uint32_t view, ui
             const float g = d3_rf<M>(kDistanceScale);
             return g * g;
         };
-        const float least = d3_rf<M>(mesh + 0x104) * (M::r8(mesh + 0xFC) ? scale() : k<M>(0x0061BD6C, 1.0f));
+        const float least = d3_rf<M>(mesh + 0x104) * (M::r8(mesh + 0xFC) ? scale() : k<M>(0x0061BE2C, 1.0f));
         left_f1<M>(ctx, least);
         if (d2 < least) continue;
         const float most = d3_rf<M>(mesh + 0x108) * scale();
         left_f1<M>(ctx, most);
         if (d2 >= most) continue;
-        const float none = k<M>(0x0061BD68, 0.0f);
+        const float none = k<M>(0x0061BE28, 0.0f);
         const float w = d3_rf<M>(view + 0x37C);
         float dist = none;
         if (!(w <= none)) {
@@ -373,12 +373,12 @@ template <class M> inline Seen seen(ppu_context* ctx, uint64_t sp, uint32_t R, u
     left_f1<M>(ctx, d2);
     uint32_t r;
     const uint32_t relevance = M::r32(M::r32(M::r32(proxy) + 0x2C));        /* GetViewRelevance */
-    if (relevance == 0x01182F28) r = M::r32(proxy + 0xAC);
+    if (relevance == 0x01180DB8) r = M::r32(proxy + 0xAC);
     else {
         ctx->gpr[3] = sp + 0x70;
         ctx->gpr[4] = proxy;
         ctx->gpr[5] = view;
-        if (relevance == 0x006A9894) D3_CALL(M, ctx, 006A9954);
+        if (relevance == 0x006A9954) D3_CALL(M, ctx, 006A9954);
         else d3_icall<M>(ctx, relevance);
         r = M::r32((uint32_t)sp + 0x70);
     }
@@ -389,7 +389,7 @@ template <class M> inline Seen seen(ppu_context* ctx, uint64_t sp, uint32_t R, u
     const uint32_t flags = M::r32(c + 0x44);
     bool fades = false;
     if (M::r32(kFades) && state) {
-        const float none = k<M>(0x0061BD68, 0.0f);
+        const float none = k<M>(0x0061BE28, 0.0f);
         left_f1<M>(ctx, none);
         fades = !(d3_rf<M>(view + 0x37C) <= none);
     }
@@ -476,7 +476,7 @@ template <class M> inline Seen seen(ppu_context* ctx, uint64_t sp, uint32_t R, u
         lights<M>(ctx, sp, view, info, rel, lit_decals);
         const float now = d3_rf<M>(R + 0x30), then = d3_rf<M>(R + 0x34);
         const float since = now - then;
-        const float edge = since - k<M>(0x0061BD74, 9.999999747378752e-06f);
+        const float edge = since - k<M>(0x0061BE34, 9.999999747378752e-06f);
         if (!(d3_rf<M>(info + 0xD0) >= edge)) d3_wf<M>(info + 0xD4, now);
         d3_wf<M>(info + 0xD0, now);
         left_f1<M>(ctx, now);
@@ -537,7 +537,7 @@ template <class M> inline float box_distance(V4 v, V4 o, V4 e)
     float d = t[0] * t[0];
     if constexpr (M::overlay) {
         const V4u out = low | high;
-        if (!out[0]) d = d3_rf<M>(0x004C8E68);
+        if (!out[0]) d = d3_rf<M>(0x004C8F48);
         if (out[1]) d = fma1(t[1], t[1], d);
         if (out[2]) d = fma1(t[2], t[2], d);
         return d;
@@ -627,7 +627,7 @@ template <class M> inline uint32_t primitive(ppu_context* ctx, uint64_t sp, uint
             vcall<M>(ctx, proxy, 0x70);
             bounds = (uint32_t)sp + 0x98;
         }
-        const float grow = k<M>(0x004C8E6C, 1.1f);
+        const float grow = k<M>(0x004C8F4C, 1.1f);
         uint32_t unoccluded = state == 0;
         if (!state) left_f1<M>(ctx, fma1(d3_rf<M>(bounds + 0x18), grow, grow));
         if (state) {
@@ -745,7 +745,7 @@ template <class M> inline void tree(ppu_context* ctx, uint64_t sp, uint32_t R)
     V4 centre = v4_ld<M>(scene + 19936), sizes = v4_ld<M>(scene + 19968);
     Nodes nodes;
     Frustums frustums;
-    const float k0 = k<M>(0x00F29668, 0.5f), k1 = k<M>(0x00F2966C, 1.0625f);
+    const float k0 = k<M>(0x00F274F8, 0.5f), k1 = k<M>(0x00F274FC, 1.0625f);
     while (node) {
         const V4u bits = (V4u)sizes;
         const uint32_t in = bits[2], out = bits[3];

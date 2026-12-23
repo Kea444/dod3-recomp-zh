@@ -7,7 +7,7 @@
 D3_LIFTED_DECL(008B51A8);
 
 namespace {
-enum : uint32_t { kConstants = 0x01A53C00, kDirty = 0x01A2A7E0 };
+enum : uint32_t { kConstants = 0x01A53E00, kDirty = 0x01A2A9E0 };
 
 template <class M> inline void mark() { M::w64(kDirty, M::r64(kDirty) | 8); }
 

@@ -23,7 +23,7 @@ template <class M> void d3_StackBitArrayInit(ppu_context* ctx)
         const int32_t words = ((int32_t)n + 31) / 32;
         uint32_t p = M::r32(s + 0x10);
         if ((uint32_t)words > 4) {
-            p = memstack::push_on<M>(ctx, 0x01A12A34, (uint32_t)words << 2, 0xA0);
+            p = memstack::push_on<M>(ctx, 0x01A12C34, (uint32_t)words << 2, 0xA0);
             M::w32(s + 0x10, p);
         }
         if (words) memset_(p ? p : s, 0, (uint32_t)words << 2);

@@ -15,7 +15,7 @@ template <class M> void d3_PlayerIsLocal(ppu_context* ctx)
     if (!cls) {
         const uint64_t sp = ctx->gpr[1];
         ctx->gpr[1] = sp - 0x90;
-        ctx->gpr[3] = 0x01634960;
+        ctx->gpr[3] = 0x016321E0;
         D3_CALL(M, ctx, 004B42F0);
         M::w32(0x0199B028, (uint32_t)ctx->gpr[3]);
         D3_CALL(M, ctx, 004B4148);

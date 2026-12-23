@@ -48,7 +48,7 @@ static inline void d3_skel_draw_section(ppu_context* ctx, uint32_t self, uint32_
 
     const uint32_t which = M::r16(section + 2);
     uint32_t code = M::r32(M::r32(M::r32(object) + 0x28)), factory;
-    if (code == 0x005D0C84) factory = d3_skel_vertex_factory<M>(object, (uint32_t)lod, which);
+    if (code == 0x005D0D44) factory = d3_skel_vertex_factory<M>(object, (uint32_t)lod, which);
     else {
         ctx->gpr[3] = object;
         ctx->gpr[4] = lod;
@@ -78,7 +78,7 @@ static inline void d3_skel_draw_section(ppu_context* ctx, uint32_t self, uint32_
     code = M::r32(M::r32(M::r32(material) + 0x174));
     const uint32_t selected = M::r32(self + 0x74) >> 24 & 1;
     uint32_t proxy;
-    if (code == 0x00208C68) proxy = M::r32(material + 0x1F8 + (selected ? 8 : 0));
+    if (code == 0x00208D68) proxy = M::r32(material + 0x1F8 + (selected ? 8 : 0));
     else {
         ctx->gpr[3] = material;
         ctx->gpr[4] = 0;
@@ -110,7 +110,7 @@ static inline void d3_skel_draw_section(ppu_context* ctx, uint32_t self, uint32_
     M::w32(batch + 0x9C, 0);
 
     code = M::r32(M::r32(M::r32(self) + 0x78));
-    if (code == 0x00561788) {
+    if (code == 0x00561868) {
         const V4 m[4] = {v4_ld<M>(self + 16), v4_ld<M>(self + 32), v4_ld<M>(self + 48), v4_ld<M>(self + 64)};
         for (uint32_t i = 0; i < 4; i++) v4_st<M>(batch + i * 16, m[i]);
         V4 inv[4];

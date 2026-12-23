@@ -10,7 +10,7 @@ template <class M> inline double anim_place(ppu_context* ctx, uint32_t p)
     const uint32_t d = slot<M>(p, 0x57C);
     if (d == 0x019602B0) {
         const uint32_t s = M::r32(p + 0x604 + M::r32(p + 0x60C) * 4);
-        return s ? d3_rf<M>(s + 0xC4) * d3_rf<M>(0x009362E4) : d3_rf<M>(0x009362E0);
+        return s ? d3_rf<M>(s + 0xC4) * d3_rf<M>(0x0093560C) : d3_rf<M>(0x00935608);
     }
     ctx->gpr[3] = p;
     vcall<M>(ctx, d);
@@ -26,7 +26,7 @@ template <class M> inline uint32_t weight_class(ppu_context* ctx, uint32_t p)
         const uint32_t own = M::r8(cfg + 0x120);
         if (own) {
             if (!(M::r32(cfg + 0x13C) & 0x80000000)) v = own;
-            else if (M::r32(cfg + 0x14C) & 0x400000) {
+            else if (M::r32(cfg + 0x14C) & 0x00400100) {
                 const uint64_t sp = ctx->gpr[1];
                 ctx->gpr[1] = sp - 0x90;
                 const double at = anim_place<M>(ctx, p);

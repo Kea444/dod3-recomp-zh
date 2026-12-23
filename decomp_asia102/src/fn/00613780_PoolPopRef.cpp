@@ -8,18 +8,18 @@
 template <class M> void d3_PoolPopRef(ppu_context* ctx)
 {
     const uint32_t out = (uint32_t)ctx->gpr[3], pool = (uint32_t)ctx->gpr[4];
-    M::w32(0x01A21C3C, M::r32(0x01A21C3C) + 1);
+    M::w32(0x01A21E3C, M::r32(0x01A21E3C) + 1);
     const uint64_t sp = ctx->gpr[1];
     ctx->gpr[1] = sp - 0xA0;
     const uint32_t n = M::r32(pool + 8);
     if (!n) {
-        M::w32(0x01A21C34, M::r32(0x01A21C34) + 1);
+        M::w32(0x01A21E34, M::r32(0x01A21E34) + 1);
         ctx->gpr[4] = 0;
         D3_CALL(M, ctx, 008B68A0);
         ctx->gpr[1] = sp;
         return;
     }
-    M::w32(0x01A21C38, M::r32(0x01A21C38) - 1);
+    M::w32(0x01A21E38, M::r32(0x01A21E38) - 1);
     const uint32_t r = M::r32(M::r32(pool + 4) + (n << 2) - 4);
     M::w32(out, r);
     if (r) M::w32(r + 4, M::r32(r + 4) + 1);

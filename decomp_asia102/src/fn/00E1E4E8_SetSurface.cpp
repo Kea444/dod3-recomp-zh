@@ -27,7 +27,7 @@ template <class M> void d3_SetSurface(ppu_context* ctx)
     M::w32(cur + 0x18, M::r8(s + 7) + 0xFEED0000u);
     M::w32(cur + 0x1C, 0x00040198);
     M::w32(cur + 0x20, M::r8(s + 0x29) + 0xFEED0000u);
-    M::w32(cur + 0x24, 0x00180208);
+    M::w32(cur + 0x24, 0x00180308);
     M::w32(cur + 0x28, M::r8(s + 2) | (M::r8(s + 0x28) << 5) | (M::r8(s) << 8) | (M::r8(s + 1) << 12) |
                            (log2_floor(w) << 16) | (log2_floor(h) << 24));
     M::w32(cur + 0x2C, M::r32(s + 0x18));
@@ -37,7 +37,7 @@ template <class M> void d3_SetSurface(ppu_context* ctx)
     M::w32(cur + 0x3C, M::r32(s + 0x1C));
     M::w32(cur + 0x40, 0x0004022C);
     M::w32(cur + 0x44, M::r32(s + 0x30));
-    M::w32(cur + 0x48, 0x00100280);
+    M::w32(cur + 0x48, 0x001003C8);
     M::w32(cur + 0x4C, M::r32(s + 0x20));
     M::w32(cur + 0x50, M::r32(s + 0x24));
     M::w32(cur + 0x54, M::r32(s + 0x10));

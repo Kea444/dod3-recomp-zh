@@ -13,9 +13,9 @@
 namespace {
 
 enum : uint32_t {
-    kEngine = 0x0199B880, kInfoClass = 0x019A7218, kHudClass = 0x019A73E4,
-    kScale = 0x009FE0F0, kPlace = 0x009FE528,
-    kConst = 0x009FEEA8,      // 0, 1, 0.5, 1/255
+    kEngine = 0x0199B880, kInfoClass = 0x019A71D8, kHudClass = 0x019A73A4,
+    kScale = 0x009FD0A0, kPlace = 0x009FD4D8,
+    kConst = 0x009FDE58,      // 0, 1, 0.5, 1/255
 };
 
 // the menu's array of textures +40, of materials +4C (count +50)
@@ -44,7 +44,7 @@ template <class M> inline uint32_t hud()
     if (!h) return 0;
     const uint32_t hud_class = M::r32(kHudClass);
     if (!hud_class || !is_a<M>(h, hud_class)) return 0;
-    const float least = d3_rf<M>(0x009FE0D8);
+    const float least = d3_rf<M>(0x009FD088);
     const float a = d3_rf<M>(h + 0x760);
     if (a < least || a == least) return 0;
     return d3_rf<M>(h + 0x764) > least ? h : 0;
@@ -87,7 +87,7 @@ template <class M> void d3_menu_draw_tile(ppu_context* ctx)
     }
     if (h && place_code == kPlace) {
         const float zoom = d3_rf<M>(h + 0x760);
-        float k = d3_rf<M>(0x0099BEF8), x = as_float(w[0]), y = as_float(w[1]);
+        float k = d3_rf<M>(0x0099B238), x = as_float(w[0]), y = as_float(w[1]);
         if (keep_place) k = zoom;
         if (how & 0x800) {
             x = canvas::nmsub1(as_float(w[6]), k, x);
@@ -132,7 +132,7 @@ template <class M> void d3_menu_draw_tile(ppu_context* ctx)
     const float x = as_float(w[0]), y = as_float(w[1]), zero = d3_rf<M>(kConst);
     M::w32(cv + 0x50, w[0]);
     M::w32(cv + 0x54, w[1]);
-    const float z0 = d3_rf<M>(0x0041EE60), z1 = d3_rf<M>(0x0041EE64);
+    const float z0 = d3_rf<M>(0x0041EF60), z1 = d3_rf<M>(0x0041EF64);
     d3_wf<M>(cv + 0x58, (double)z0 - (double)zero >= 0.0 ? z1 : zero);
     const uint32_t number = w[12], mode = w[13];
     const float sx = as_float(w[10]), sy = as_float(w[11]);

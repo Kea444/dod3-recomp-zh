@@ -67,16 +67,16 @@ arr = array.array("I", bytes(words))
 arr.byteswap()
 for i, w in enumerate(arr):
     if w >> 26 == 18 and w & 3 == 1:
-        li = w & 0x3fffffc
-        if li & 0x2000000:
-            li -= 0x4000000
+        li = w & 0x03FFFFFC
+        if li & 0x02000000:
+            li -= 0x04000000
         t = TEXT_LO + i * 4 + li
         if TEXT_LO <= t < TEXT_HI:
             bl.add(t)
 starts |= bl
 # a lift definition that follows the end of another function (blr, b, bctr, nop/zero padding) and starts like one
 def ends_flow(w):
-    return w in (0x4e800020, 0x4e800420, 0, 0x60000000) or (w >> 26 == 18 and not w & 1)
+    return w in (0x4E800020, 0x4E800420, 0, 0x60000000) or (w >> 26 == 18 and not w & 1)
 kinds = {}
 for a in lift:
     if a in rev:
@@ -88,13 +88,13 @@ for a in lift:
         kinds[a] = "other" if i and ends_flow(arr[i - 1]) else "tail"
 for a in starts:
     kinds.setdefault(a, "opd" if a in rev else "bl")
-funcs = sorted(a for a, k in kinds.items() if k != "tail" and a < 0x157c4e0)
+funcs = sorted(a for a, k in kinds.items() if k != "tail" and a < 0x01579FC0)
 # padding the lift took for an entry: nothing calls it and the real function starts within 16 bytes
 funcs = [a for i, a in enumerate(funcs) if not (kinds[a] == "other" and i + 1 < len(funcs) and funcs[i + 1] - a <= 16)]
 tails = sorted(a for a, k in kinds.items() if k == "tail")
 end_of = {}
 for i, a in enumerate(funcs):
-    end_of[a] = funcs[i + 1] if i + 1 < len(funcs) else 0x157c4bc
+    end_of[a] = funcs[i + 1] if i + 1 < len(funcs) else 0x01579F9C
 print("%d functions (%d with a descriptor, %d only called, %d other), %d tail entries; %.0f s" % (
     len(funcs), sum(kinds[a] == "opd" for a in funcs), sum(kinds[a] == "bl" for a in funcs),
     sum(kinds[a] == "other" for a in funcs), len(tails), time.time() - t0))
@@ -111,7 +111,7 @@ def func_at(a):
 calls, refs, icalls, syscalls, vstores = [], [], collections.Counter(), collections.Counter(), {}
 consts = collections.defaultdict(set)
 for a in funcs:
-    for pc, kind, v in scan(img, a, end_of[a], toc_of.get(a) or 0x1981078):
+    for pc, kind, v in scan(img, a, end_of[a], toc_of.get(a) or 0x01981078):
         if kind in ("call", "tail", "bc"):
             calls.append((a, v, kind))
         elif kind == "const":
@@ -131,8 +131,8 @@ all_consts = set()
 for s in consts.values():
     all_consts |= s
 runs = []
-a = 0x1580400
-while a < 0x1787400:
+a = 0x0157DEE0
+while a < 0x01784C60:
     if img.u32(a) in opd:
         b = a
         while img.u32(b) in opd:
@@ -168,11 +168,11 @@ for line in open(os.path.join(config.game(), "src", "cpu", "eboot.h")):
 
 # ---- 2. UnrealScript natives: {char* "ClassexecName", descriptor}
 natives = []
-ptr_lo, ptr_hi = 0x1787480, 0x197ff80
+ptr_lo, ptr_hi = 0x01784C80, 0x0197FF80
 o = img.off(ptr_lo)
 for a in range(ptr_lo, RW_HI - 8, 4):
     p = img.u32(a)
-    if p and 0x1580000 <= p < 0x1920000:
+    if p and 0x01580000 <= p < 0x01920000:
         q = img.u32(a + 4)
         if q in opd:
             s = img.cstr(p)
@@ -180,9 +180,9 @@ for a in range(ptr_lo, RW_HI - 8, 4):
             if m:
                 natives.append((opd[q][0], m.group(1), m.group(2)))
                 give(opd[q][0], "%s::exec%s" % (m.group(1), m.group(2)), "native table at 0x%08X" % a)
-for a in range(0x1580400, 0x1787400, 4):
+for a in range(0x0157DEE0, 0x01784C60, 4):
     p = img.u32(a)
-    if p and 0x1580000 <= p < 0x1920000 and img.u32(a + 4) in opd:
+    if p and 0x01580000 <= p < 0x01920000 and img.u32(a + 4) in opd:
         s = img.cstr(p)
         m = s and re.match(r"^(\w+?)exec(\w+)$", s)
         if m:
@@ -208,7 +208,7 @@ OPCODES = dict(enumerate(
     "op5B op5C op5D op5E op5F".split()))
 numbered = []
 for f in {f for f, t, k in calls if t == GREGISTER_NATIVE}:
-    for pc, k, v in scan(img, f, end_of[f], toc_of.get(f) or 0x1981078, (GREGISTER_NATIVE,)):
+    for pc, k, v in scan(img, f, end_of[f], toc_of.get(f) or 0x01981078, (GREGISTER_NATIVE,)):
         if k == "args" and 3 in v[1] and 4 in v[1]:
             q = img.u32(v[1][4])
             if q in opd:
@@ -264,7 +264,7 @@ classes, class_size = {}, {}
 UCLASS_CTOR = 0x234dc        # the engine's UClass constructor: r5 = the object's size, r8 = the class's name
 for f in {f for f, t, k in calls if t == UCLASS_CTOR}:
     n = size = None
-    for pc, k, v in scan(img, f, end_of[f], toc_of.get(f) or 0x1981078, (UCLASS_CTOR,)):
+    for pc, k, v in scan(img, f, end_of[f], toc_of.get(f) or 0x01981078, (UCLASS_CTOR,)):
         if k == "args":
             n, size = img.cstr(v[1].get(8, 0)), v[1].get(5)
     if not n:

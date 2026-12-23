@@ -6,7 +6,7 @@
 
 template <class M> void d3_IsOwningThread(ppu_context* ctx)
 {
-    if (!M::r32(0x019BD74C)) {
+    if (!M::r32(0x019BD94C)) {
         ctx->gpr[3] = 1;
         return;
     }
@@ -17,7 +17,7 @@ template <class M> void d3_IsOwningThread(ppu_context* ctx)
         D3_CALL(M, ctx, 008AEFC4);
         ctx->gpr[1] = sp;
     }
-    ctx->gpr[3] = M::r32(tls - 0x6EF8) == M::r32(0x019BD748) ? 1 : 0;
+    ctx->gpr[3] = M::r32(tls - 0x6EF8) == M::r32(0x019BD948) ? 1 : 0;
 }
 template void d3_IsOwningThread<MemDirect>(ppu_context*);
 template void d3_IsOwningThread<MemOverlay>(ppu_context*);

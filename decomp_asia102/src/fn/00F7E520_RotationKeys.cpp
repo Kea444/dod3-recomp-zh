@@ -30,7 +30,7 @@ template <class M> void d3_RotationKeys(ppu_context* ctx)
             D3_CALL(M, ctx, 0021CD40);
             ctx->gpr[1] = sp;
         }
-        v4_st<M>(atom, v4_fix(v4_ld<M>(atom) * v4_ld<M>(0x01A11EF0)));
+        v4_st<M>(atom, v4_fix(v4_ld<M>(atom) * v4_ld<M>(0x01A120F0)));
         if (i + 1 == (uint32_t)count) M::rd(atom & ~15u, &ctx->vr[2], 16);    // v2: the last rotation, as stored
     }
     // A pointer target, so it hands back what the original leaves: r3 0x01A10000 (the high half of 01A120F0's address) and

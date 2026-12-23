@@ -27,7 +27,7 @@ template <class M> void d3_ActorComponentsBox(ppu_context* ctx)
         uint32_t cls = M::r32(0x01990DD4);
         if (!cls) {
             ctx->gpr[1] = fr;
-            ctx->gpr[3] = 0x01634960;
+            ctx->gpr[3] = 0x016321E0;
             D3_CALL(M, ctx, 00166198);
             M::w32(0x01990DD4, (uint32_t)ctx->gpr[3]);
             D3_CALL(M, ctx, 001660EC);

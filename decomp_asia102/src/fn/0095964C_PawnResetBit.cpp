@@ -1,5 +1,5 @@
 // D3FN 0095964C PawnResetBit ret=none
-// ASqex03GamePawn (pawn): the float at 0x13B4 set to 1, and bit 0x00800000 of the flags at 0x12B0 cleared.
+// ASqex03GamePawn (pawn): the float at 0x13B4 set to 1, and bit 0x008000C0 of the flags at 0x12B0 cleared.
 #include "cpu/decomp.h"
 
 template <class M> void d3_PawnResetBit(ppu_context* ctx)

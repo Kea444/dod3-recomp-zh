@@ -7,24 +7,24 @@
 template <class M> void d3_SetScissorArea(ppu_context* ctx)
 {
     uint32_t x, y, w, h;
-    if ((uint32_t)ctx->gpr[3] == 0 || M::r32(0x01A1C7C0) != 0) {
-        x = M::r32(0x01A2A5B4);
-        y = M::r32(0x01A2A5B8);
-        w = M::r32(0x01A2A5BC);
-        h = M::r32(0x01A2A5C0);
+    if ((uint32_t)ctx->gpr[3] == 0 || M::r32(0x01A1C9C0) != 0) {
+        x = M::r32(0x01A2A7B4);
+        y = M::r32(0x01A2A7B8);
+        w = M::r32(0x01A2A7BC);
+        h = M::r32(0x01A2A7C0);
     } else {
         x = (uint32_t)ctx->gpr[4];
         y = (uint32_t)ctx->gpr[5];
         w = (uint32_t)ctx->gpr[6] - x;
         h = (uint32_t)ctx->gpr[7] - y;
     }
-    M::w32(0x01A2A5C8, x);
-    M::w32(0x01A2A5CC, y);
-    M::w32(0x01A2A5D0, w);
-    M::w32(0x01A2A5D4, h);
+    M::w32(0x01A2A7C8, x);
+    M::w32(0x01A2A7CC, y);
+    M::w32(0x01A2A7D0, w);
+    M::w32(0x01A2A7D4, h);
     const uint64_t sp = ctx->gpr[1];
     ctx->gpr[1] = sp - 0x70;
-    ctx->gpr[3] = M::r32(0x01AC3E38);
+    ctx->gpr[3] = M::r32(0x01AC3FB8);
     ctx->gpr[4] = x & 0xFFFF;
     ctx->gpr[5] = y & 0xFFFF;
     ctx->gpr[6] = w & 0xFFFF;

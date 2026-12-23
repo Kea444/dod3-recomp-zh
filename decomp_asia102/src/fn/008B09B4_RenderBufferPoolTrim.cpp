@@ -9,14 +9,14 @@
 
 template <class M> void d3_RenderBufferPoolTrim(ppu_context* ctx)
 {
-    if (M::r32(0x01A2A158)) return;
-    const uint32_t pool = 0x01A54CB0;
+    if (M::r32(0x01A2A358)) return;
+    const uint32_t pool = 0x01A54EB0;
     const uint64_t sp = ctx->gpr[1];
     ctx->gpr[1] = sp - 0x90;
     const uint32_t cur = M::r32(pool + 0xC);
     if (M::r32(cur + 0xFA0) && !M::r32(cur + 0xFA8)) {
         M::w32(cur + 0xFA8, 1);
-        ctx->gpr[3] = M::r32(0x01AC3E38);
+        ctx->gpr[3] = M::r32(0x01AC3FB8);
         ctx->gpr[4] = M::r32(cur + 0xFAC);
         ctx->gpr[5] = 0;
         ctx->gpr[6] = M::r32(cur + 0xFA0);   // as the original leaves r6 and r7 (00E1EF4C keeps r6)

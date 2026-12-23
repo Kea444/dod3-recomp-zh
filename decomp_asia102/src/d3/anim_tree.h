@@ -32,7 +32,7 @@ template <class M> static inline void d3_child_weights(ppu_context* ctx, uint32_
     const int32_t n = (int32_t)M::r32(self + 0xB8);
     if (n <= 0) return;
     const uint32_t code = d3_vcode<M>(self, 0x1EC);
-    if (code == 0x0034F9B0) {
+    if (code == 0x0034FAB0) {
         /* The places of the children's nodes are read ahead of the sums: each is a line of memory of its own. */
         const uint32_t children = M::r32(self + 0xB4);
         uint32_t weights = 0;
@@ -68,17 +68,17 @@ template <class M> static inline void d3_tick_blend_list(ppu_context* ctx, uint3
     if ((M::r32(self + 0x40) >> 30 & 1) && (M::r32(self + 0xDC) >> 30 & 1)) {
         const int32_t active = (int32_t)M::r32(self + 0xD8);
         if (active >= 0 && active < (int32_t)M::r32(self + 0xB8) &&
-            d3_rf<M>(M::r32(self + 0xB4) + (uint32_t)active * 24 + 0xC) != d3_rf<M>(0x001B3910)) {
+            d3_rf<M>(M::r32(self + 0xB4) + (uint32_t)active * 24 + 0xC) != d3_rf<M>(0x001B3A10)) {
             ctx->gpr[1] = sp - 0x90;
             ctx->gpr[3] = self;
             ctx->gpr[4] = (uint64_t)(int64_t)active;
-            ctx->fpr[1] = d3_rf<M>(0x001B3914);
+            ctx->fpr[1] = d3_rf<M>(0x001B3A14);
             d3_icall<M>(ctx, d3_vcode<M>(self, 0x1F0));
             ctx->gpr[1] = sp;
         }
     }
     const float left = d3_rf<M>(self + 0xD4);
-    if (!(left <= d3_rf<M>(0x001B3914))) {
+    if (!(left <= d3_rf<M>(0x001B3A14))) {
         const int32_t n = (int32_t)M::r32(self + 0xB8);
         if (left > dt) {
             for (int32_t i = 0; i < n; i++) {
@@ -123,9 +123,9 @@ template <class M> static inline void d3_tick_node(ppu_context* ctx, uint32_t no
 {
     const uint32_t code = d3_vcode<M>(node, 0x15C);
     switch (code) {
-    case 0x0034B28C: d3_child_weights<M>(ctx, node); return;      /* UAnimNodeBlendBase */
-    case 0x00359E18: d3_tick_blend<M>(ctx, node, dt); return;     /* UAnimNodeBlend */
-    case 0x00365C88: d3_tick_blend_list<M>(ctx, node, dt); return; /* UAnimNodeBlendList */
+    case 0x0034B38C: d3_child_weights<M>(ctx, node); return;      /* UAnimNodeBlendBase */
+    case 0x00359F18: d3_tick_blend<M>(ctx, node, dt); return;     /* UAnimNodeBlend */
+    case 0x00365D88: d3_tick_blend_list<M>(ctx, node, dt); return; /* UAnimNodeBlendList */
     }
     ctx->gpr[3] = node;
     ctx->fpr[1] = dt;

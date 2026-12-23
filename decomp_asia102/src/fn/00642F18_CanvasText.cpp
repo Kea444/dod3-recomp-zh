@@ -48,7 +48,7 @@ template <class M> inline void free_text(ppu_context* ctx, uint32_t f, uint32_t 
 // The screen's scale for text, when there is one.
 template <class M> inline bool scaled(uint32_t limit)
 {
-    return !M::r32(0x01A130E4) && !(d3_rf<M>(0x01A130E0) >= d3_rf<M>(limit));
+    return !M::r32(0x01A132E4) && !(d3_rf<M>(0x01A132E0) >= d3_rf<M>(limit));
 }
 }  // namespace
 
@@ -78,7 +78,7 @@ template <class M> void d3_execDrawText(ppu_context* ctx)
         ctx->gpr[1] = f;
         ctx->gpr[3] = fr;
         ctx->gpr[4] = 767;
-        ctx->gpr[5] = 0x015E33D4;                          // "DrawText: No font"
+        ctx->gpr[5] = 0x015E0EB4;                          // "DrawText: No font"
         D3_CALL(M, ctx, 0002F0D4);
         free_text<M>(ctx, f, str);
         if (!M::r32(str)) ctx->gpr[3] = 0;
@@ -89,20 +89,20 @@ template <class M> void d3_execDrawText(ppu_context* ctx)
     M::w32(f + 0xC0, 0);
     const float x = d3_rf<M>(obj + 0x50), y = d3_rf<M>(obj + 0x54);
     float sx = d3_rf<M>(f + 0xB4), sy = d3_rf<M>(f + 0xB8);
-    if (scaled<M>(0x00642E48)) {
-        const float k = d3_rf<M>(0x00642E4C);
-        sx = d3_rf<M>(0x01A130E0) * k * sx;
-        sy = d3_rf<M>(0x01A130E0) * k * sy;
+    if (scaled<M>(0x00642F08)) {
+        const float k = d3_rf<M>(0x00642F0C);
+        sx = d3_rf<M>(0x01A132E0) * k * sx;
+        sy = d3_rf<M>(0x01A132E0) * k * sy;
     }
     const uint32_t text_at = M::r32(str + 4) ? M::r32(str) : text::kEmptyText;
     if (M::r32(info) >> 31) {                              // in one line
-        const float px = d3_rf<M>(obj + 0x40) + x, py = d3_rf<M>(obj + 0x44) + y, gap = d3_rf<M>(0x00642E50);
+        const float px = d3_rf<M>(obj + 0x40) + x, py = d3_rf<M>(obj + 0x44) + y, gap = d3_rf<M>(0x00642F10);
         // cut to whole numbers of 64 bits
         const auto cut = [](float v) -> float {
             if (v != v || v < -9223372036854775808.0f) return -9223372036854775808.0f;
             return v >= 9223372036854775808.0f ? (float)INT64_MAX : (float)(int64_t)v;
         };
-        const text::Style s = { cut(px), cut(py), d3_rf<M>(obj + 0x58), sx, sy, gap, gap, d3_rf<M>(0x00642E44), 0, 2, 1, info,
+        const text::Style s = { cut(px), cut(py), d3_rf<M>(obj + 0x58), sx, sy, gap, gap, d3_rf<M>(0x00642F04), 0, 2, 1, info,
                                 text::linear<M>(obj + 0x60) };
         text::draw_string<M>(ctx, f, M::r32(obj + 0x70), text_at, font, s);
     } else {
@@ -133,7 +133,7 @@ template <class M> void d3_execStrLen(ppu_context* ctx)
         ctx->gpr[1] = f;
         ctx->gpr[3] = fr;
         ctx->gpr[4] = 769;
-        ctx->gpr[5] = 0x015E339C;                          // "No Font"
+        ctx->gpr[5] = 0x015E0E7C;                          // "No Font"
         D3_CALL(M, ctx, 0002F0D4);
     } else {
         M::w32(f + 0x78, 0);
@@ -143,9 +143,9 @@ template <class M> void d3_execStrLen(ppu_context* ctx)
         M::w32(obj + 0x54, 0);
         M::w32(obj + 0x40, 0);
         M::w32(obj + 0x44, 0);
-        float scale = d3_rf<M>(0x00642590);
-        if (scaled<M>(0x00642594)) scale = d3_rf<M>(0x01A130E0) * d3_rf<M>(0x00642598);
-        text::measure<M>(ctx, f, obj, font, scale, scale, f + 0x78, f + 0x7C, 0x0159C300, M::r32(str + 4) ? M::r32(str) : text::kEmptyText);
+        float scale = d3_rf<M>(0x00642650);
+        if (scaled<M>(0x00642654)) scale = d3_rf<M>(0x01A132E0) * d3_rf<M>(0x00642658);
+        text::measure<M>(ctx, f, obj, font, scale, scale, f + 0x78, f + 0x7C, 0x01599DE0, M::r32(str + 4) ? M::r32(str) : text::kEmptyText);
         M::w32(obj + 0x54, y);
         M::w32(obj + 0x50, x);
         M::w32(obj + 0x44, top);

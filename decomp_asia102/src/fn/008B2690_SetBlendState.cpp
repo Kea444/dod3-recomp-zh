@@ -18,11 +18,11 @@ template <class M> void d3_SetBlendState(ppu_context* ctx)
     M::w32(at + 20, 0x00040320);
     M::w32(at + 24, M::r16(s + 0xC) | (uint32_t)M::r16(s + 0x18) << 16);
     M::w32(c + gcm::kCurrent, at + 28);
-    M::w32(0x01A2A7D0, M::r32(s + 0x20));
+    M::w32(0x01A2A9D0, M::r32(s + 0x20));
     M::w16(0x0199E760, M::r16(s + 0x24));
-    M::w8(0x01A2A7D4, M::r8(s + 0x26));
-    const uint64_t dirty = M::r64(0x01A2A7E0) | 4;
-    M::w64(0x01A2A7E0, dirty);
+    M::w8(0x01A2A9D4, M::r8(s + 0x26));
+    const uint64_t dirty = M::r64(0x01A2A9E0) | 4;
+    M::w64(0x01A2A9E0, dirty);
     ctx->gpr[3] = dirty;
 }
 template void d3_SetBlendState<MemDirect>(ppu_context*);

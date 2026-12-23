@@ -13,8 +13,8 @@ template <class M> void d3_ExecSetFalloffExponent(ppu_context* ctx)
     const uint32_t code = M::r32(st + 0x18);
     M::w32(st + 0x18, code + 1);
     const uint32_t op = M::r8(code);
-    uint32_t fn = M::r32(0x019BF2F0 + op * 8u);
-    const uint32_t obj = M::r32(st + 0x14) + M::r32(0x019BF2F4 + op * 8u);
+    uint32_t fn = M::r32(0x019BF4F0 + op * 8u);
+    const uint32_t obj = M::r32(st + 0x14) + M::r32(0x019BF4F4 + op * 8u);
     if (fn & 1) fn = M::r32(M::r32(obj) + fn - 1);
     ctx->gpr[1] = sp;
     ctx->gpr[3] = obj;

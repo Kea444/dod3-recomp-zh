@@ -8,7 +8,7 @@ template <class M> void d3_ScreenScaleActive(ppu_context* ctx)
     const uint32_t s = (uint32_t)ctx->gpr[3];
     ctx->gpr[3] = 0;
     if (!M::r32(s + 0x35C)) return;
-    const float f = d3_rf<M>(s + 0x358), k = d3_rf<M>(0x002CD400);
+    const float f = d3_rf<M>(s + 0x358), k = d3_rf<M>(0x002CD500);
     if (f > k || f == k || M::r32(s + 0x420)) return;
     ctx->gpr[3] = 1;
 }

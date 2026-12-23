@@ -28,7 +28,7 @@ template <class M> void d3_TimeFractions(ppu_context* ctx)
     const double start = d(s + 0x280);
     static const uint16_t kEnd[4][2] = { { 0x288, 0x2A8 }, { 0x290, 0x2B0 }, { 0x298, 0x2AC }, { 0x2A0, 0x2B4 } };
     for (const auto& k : kEnd) {
-        const double end = d(s + k[0]), now = d(0x019BD690);
+        const double end = d(s + k[0]), now = d(0x019BD890);
         float v;
         if (!(now > start || now == start)) v = d3_rf<M>(0x00089B90);
         else if (!(end > now)) v = d3_rf<M>(0x00089B94);

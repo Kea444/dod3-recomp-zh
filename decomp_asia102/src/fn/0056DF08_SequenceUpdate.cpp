@@ -75,7 +75,7 @@ template <class M> void update(ppu_context* ctx, uint32_t self, double dt, uint6
         }
         fetch<M>(list, i + 2, n);
         const uint32_t code = M::r32(M::r32(M::r32(child) + 0x174));
-        if (code == 0x0056DE28) {
+        if (code == 0x0056DF08) {
             update<M>(ctx, child, dt, inner);
             ctx->gpr[1] = inner;
             continue;

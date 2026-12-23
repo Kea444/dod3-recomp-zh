@@ -19,7 +19,7 @@ enum : uint32_t {
     kOwner = 0x4C, kSeen = 0x58, kOrigin = 0x5C, kExtent = 0x68, kFlags = 0x12C,        // a component
     kActorOwner = 0x98, kActorFlags = 0xB0,
     kList = 0xC, kStack = 0x10, kStart = 0x20, kTrace = 0x2C, kInv = 0x30, kSource = 0x3C, kGrow = 0x40, kEnd = 0x7C, kMin = 0xA4, kMax = 0xB0,
-    kThroughLod = 0x006A1A74, kStaticMesh = 0x0069C870,                 // the usual functions in slots 194 and 2B8
+    kThroughLod = 0x006A1B34, kStaticMesh = 0x0069C930,                 // the usual functions in slots 194 and 2B8
 };
 
 template <class M> inline void fetch(uint32_t ea)
@@ -51,7 +51,7 @@ template <class M, uint32_t HALF, uint32_t FRAME> struct Walk {
         if (ready) return;
         ready = true;
         start = four<M>(query + kStart), inv = four<M>(query + kInv), grow = four<M>(query + kGrow);
-        one = _mm_castsi128_ps(_mm_insert_epi32(_mm_setzero_si128(), (int)M::r32(0x15FBEDC), 3));
+        one = _mm_castsi128_ps(_mm_insert_epi32(_mm_setzero_si128(), (int)M::r32(0x015F99BC), 3));
     }
 
     // Does the path meet the box from lo to hi (both grown already)? A comparison with "not a number" is false, so

@@ -36,8 +36,8 @@ template <class M> void d3_PoolReturnRef(ppu_context* ctx)
             M::w32(at, q);
             if (q) M::w32(q + 4, M::r32(q + 4) + 1);
         }
-        M::w32(0x01A21C38, M::r32(0x01A21C38) + 1);
-        M::w32(0x01A21C3C, M::r32(0x01A21C3C) - 1);
+        M::w32(0x01A21E38, M::r32(0x01A21E38) + 1);
+        M::w32(0x01A21E3C, M::r32(0x01A21E3C) - 1);
         ctx->gpr[3] = M::r32(ref);
         D3_CALL(M, ctx, 008B6D3C);
         p = M::r32(ref);

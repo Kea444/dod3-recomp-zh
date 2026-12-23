@@ -65,7 +65,7 @@ template <class M> void d3_MeshFadeShaderParameters(ppu_context* ctx)
     const float oz = d3_rf<M>(proxy + 8), ez = d3_rf<M>(proxy + 0x14);
     const float lox = ox - ex, hix = ox + ex, loy = oy - ey, hiy = oy + ey, loz = oz - ez, hiz = oz + ez;
     const float vx = d3_rf<M>(view + 0x370), vy = d3_rf<M>(view + 0x374), vz = d3_rf<M>(view + 0x378);
-    const float c0 = d3_rf<M>(0x013B4BD8);
+    const float c0 = d3_rf<M>(0x013B2A68);
     float d = c0;
     if (!(vx >= lox)) {
         const float t = vx - lox;
@@ -91,7 +91,7 @@ template <class M> void d3_MeshFadeShaderParameters(ppu_context* ctx)
     const float dist = sqrtf(d);
 
     // Two fades: (distance * the view's scale - start) / (end - start), each held between c0 and c1; the second scaled.
-    const float c1 = d3_rf<M>(0x013B4BDC), c2 = d3_rf<M>(0x013B4BE0), c3 = d3_rf<M>(0x013B4BE4);
+    const float c1 = d3_rf<M>(0x013B2A6C), c2 = d3_rf<M>(0x013B2A70), c3 = d3_rf<M>(0x013B2A74);
     const float scale = d3_rf<M>(view + 0x4F0);
     const float s0 = d3_rf<M>(proxy + 0x60), e0 = d3_rf<M>(proxy + 0x64);
     const float s1 = d3_rf<M>(proxy + 0x68), e1 = d3_rf<M>(proxy + 0x6C);

@@ -23,7 +23,7 @@ struct Ppc {
     {
         uint32_t u;
         memcpy(&u, &x, 4);
-        u |= 0x00400000;
+        u |= 0x00400100;
         memcpy(&x, &u, 4);
         return x;
     }

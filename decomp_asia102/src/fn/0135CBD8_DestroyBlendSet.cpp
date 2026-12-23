@@ -24,7 +24,7 @@ template <class M> void d3_DestroyBlendSet(ppu_context* ctx)
     };
     const int32_t n = (int32_t)M::r32(s + 0x510);
     M::w32(s + 0x538, 0);
-    M::w32(s, 0x016D2FB8);
+    M::w32(s, 0x016D0838);
     for (const uint32_t k : { 0x534u, 0x52Cu, 0x528u, 0x520u, 0x51Cu }) M::w32(s + k, 0);
     for (int32_t i = 0; i < n; i++) {
         const uint32_t e = M::r32(s + 0x50C) + (uint32_t)i * 288u;
@@ -36,8 +36,8 @@ template <class M> void d3_DestroyBlendSet(ppu_context* ctx)
     empty(s, 0x4D0, 0x4D8, 0x4D4);
     static const uint32_t kArrays[] = { 0x480, 0x3E0, 0x360, 0x2C0, 0x240, 0x1A0 };
     for (const uint32_t a : kArrays) empty(s, a, a + 0x14, a + 0x10);
-    M::w32(s, 0x01639EA4);
-    ctx->gpr[3] = 0x01639EA4;
+    M::w32(s, 0x01637724);
+    ctx->gpr[3] = 0x01637724;
 }
 template void d3_DestroyBlendSet<MemDirect>(ppu_context*);
 template void d3_DestroyBlendSet<MemOverlay>(ppu_context*);

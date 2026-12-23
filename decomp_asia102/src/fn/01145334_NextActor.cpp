@@ -16,7 +16,7 @@ template <class M> void d3_NextActor(ppu_context* ctx)
         bool counted = false;
         for (;;) {
             bool found = false;
-            if (!(M::r32(lvl + 0x388) && M::r32(0x019BD6EC) == 0)) {
+            if (!(M::r32(lvl + 0x388) && M::r32(0x019BD8EC) == 0)) {
                 idx++;
                 found = (int32_t)idx < n;
             }
@@ -32,7 +32,7 @@ template <class M> void d3_NextActor(ppu_context* ctx)
                 }
                 lvl = M::r32(M::r32(world + 0x44) + li * 4);
                 n = (int32_t)M::r32(lvl + 0x2AC);
-                if (M::r32(lvl + 0x388) && M::r32(0x019BD6EC) == 0) continue;
+                if (M::r32(lvl + 0x388) && M::r32(0x019BD8EC) == 0) continue;
                 idx = 0;
                 if (n <= 0) continue;
             }

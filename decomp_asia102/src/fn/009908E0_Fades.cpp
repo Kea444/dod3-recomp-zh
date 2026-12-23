@@ -15,7 +15,7 @@ template <class M> void d3_Fades(ppu_context* ctx)
     using namespace d3pawn;
     const uint32_t p = (uint32_t)ctx->gpr[3];
     const uint32_t list = M::r32(p + 0x2194), state = M::r8(p + 0x10DC);
-    const float before = d3_rf<M>(p + 0x21C8), zero = d3_rf<M>(0x00991590);
+    const float before = d3_rf<M>(p + 0x21C8), zero = d3_rf<M>(0x009908D0);
     Change ch[34];
     uint32_t n_ch = 0;
     bool first_changed = false;
@@ -31,7 +31,7 @@ template <class M> void d3_Fades(ppu_context* ctx)
     }
     const int32_t n = (int32_t)M::r32(p + 0x2198);
     if (n > 32) return original<M>(ctx);
-    float product = d3_rf<M>(0x00991594);
+    float product = d3_rf<M>(0x009908D4);
     const float one = product;
     for (int32_t i = 0; i < n; i++) {
         const uint32_t e = list + (uint32_t)i * 28;
@@ -67,7 +67,7 @@ template <class M> void d3_Fades(ppu_context* ctx)
     }
     const bool below = !(product >= one), starts = M::r8(p + 0x21C4) == 1;
     if ((below && !starts) || (starts && !(product < one))) return original<M>(ctx);
-    if (__builtin_fabsf(before - product) > d3_rf<M>(0x0099159C) && product < one) return original<M>(ctx);
+    if (__builtin_fabsf(before - product) > d3_rf<M>(0x009908DC) && product < one) return original<M>(ctx);
     if (first_changed) d3_wf<M>(list + 0x10, first);
     for (uint32_t i = 0; i < n_ch; i++) {
         d3_wf<M>(ch[i].at, ch[i].v);

@@ -19,9 +19,9 @@
 
 namespace octree {
 enum : uint32_t {
-    kMap = 0x01A221F0,          /* component -> node, index, 0 */
+    kMap = 0x01A223F0,          /* component -> node, index, 0 */
     kSigns = 0x0199B960,        /* -1, 1: the side of a child */
-    kLoose = 0x00F29668,        /* 0.5 and the factor of the loose boxes */
+    kLoose = 0x00F274F8,        /* 0.5 and the factor of the loose boxes */
     kElement = 84,
     kInNode = 16,
     kHeap = 0x540, kNum = 0x544, kMax = 0x548, kParent = 0x54C, kChildren = 0x550, kCount = 0x570, kNodeSize = 1396,

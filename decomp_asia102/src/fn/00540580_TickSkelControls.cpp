@@ -40,7 +40,7 @@ template <class M> void d3_TickSkelControls(ppu_context* ctx)
     ctx->gpr[1] = sp - 0xA0;
     uint32_t cls = M::r32(0x0199958C);
     if (!cls) {
-        ctx->gpr[3] = 0x01634960;
+        ctx->gpr[3] = 0x016321E0;
         D3_CALL(M, ctx, 0026E2A8);
         M::w32(0x0199958C, (uint32_t)ctx->gpr[3]);
         D3_CALL(M, ctx, 0026E168);
@@ -61,7 +61,7 @@ template <class M> void d3_TickSkelControls(ppu_context* ctx)
     for (int32_t i = 0; i < n; i++) {
         const uint32_t control = M::r32(M::r32(self + 0x224) + (uint32_t)i * 4);
         const uint32_t code = M::r32(M::r32(M::r32(control) + 0x138));
-        if (code == 0x005B45B8 && !(M::r32(control + 0x58) & 0x41800000u)) {
+        if (code == 0x005B4678 && !(M::r32(control + 0x58) & 0x41800000u)) {
             const float left = d3_rf<M>(control + 0x60);
             tick_plain<M>(control, self, dt);
             // f1 as 005B4678 leaves it: the floor it stopped at, else the strength it wrote

@@ -18,7 +18,7 @@
 #include "d3/gcm.h"             /* D3_LIFTED */
 
 namespace heap {
-enum : uint32_t { kMain = 0x01A54ED0, kRanges = 0x01A585B0, kEmpty = 0x0199EB5C };
+enum : uint32_t { kMain = 0x01A550D0, kRanges = 0x01A587B0, kEmpty = 0x0199EB5C };
 
 inline uint32_t bit(uint32_t i) { return i & 0x20 ? 0 : 1u << (i & 31); }       /* slw of 1 */
 

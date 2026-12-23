@@ -302,7 +302,7 @@ simde_mm_crc32_u8(uint32_t prevcrc, uint8_t v) {
       crc ^= v;
       for(int bit = 0 ; bit < 8 ; bit++) {
         if (crc & 1)
-          crc = (crc >> 1) ^ UINT32_C(0x82f63b78);
+          crc = (crc >> 1) ^ UINT32_C(0x82F63B78);
         else
           crc = (crc >> 1);
       }
@@ -364,8 +364,8 @@ simde_mm_crc32_u64(uint64_t prevcrc, uint64_t v) {
       return __crc32cd(HEDLEY_STATIC_CAST(uint32_t, prevcrc), v);
     #else
       uint64_t crc = prevcrc;
-      crc = simde_mm_crc32_u32(HEDLEY_STATIC_CAST(uint32_t, crc), v & 0xffffffff);
-      crc = simde_mm_crc32_u32(HEDLEY_STATIC_CAST(uint32_t, crc), (v >> 32) & 0xffffffff);
+      crc = simde_mm_crc32_u32(HEDLEY_STATIC_CAST(uint32_t, crc), v & 0xFFFFFFFF);
+      crc = simde_mm_crc32_u32(HEDLEY_STATIC_CAST(uint32_t, crc), (v >> 32) & 0xFFFFFFFF);
       return crc;
     #endif
   #endif

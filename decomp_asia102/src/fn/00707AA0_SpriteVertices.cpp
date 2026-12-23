@@ -26,9 +26,9 @@ enum : uint32_t {
     kDynamic = 0xF8,
     kCamera = 0xFC,
 
-    kCorners = 0x015EC0EC,      // which texture corner, 4 ints for each of the 4 flips
-    kUVs = 0x01A24F00,          // FVector2D[4]
-    kZero = 0x00707970,         // 0, 1
+    kCorners = 0x015E9BCC,      // which texture corner, 4 ints for each of the 4 flips
+    kUVs = 0x01A25100,          // FVector2D[4]
+    kZero = 0x00707A30,         // 0, 1
 };
 
 // a vertex: position 3, old position 3, size 3, rotation, corner, colour 4, u, v, (dynamic 4)

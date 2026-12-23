@@ -55,7 +55,7 @@ template <class M> void d3_MeshMaterialProxies(ppu_context* ctx)
         for (uint32_t k = 0xC; k < 0x30; k += 4) M::w32(e + k, 0);
         M::w32(e + 0x30, 0xFFFFFFFFu);
         for (uint32_t k = 0x34; k < 0x58; k += 4) M::w32(e + k, 0);
-        M::w32(e, 0x016D0278);
+        M::w32(e, 0x016CDAF8);
         M::w32(e + 0x58, 0);
         M::w32(e + 4, 0);
         return e;
@@ -79,14 +79,14 @@ template <class M> void d3_MeshMaterialProxies(ppu_context* ctx)
             if (const uint32_t mat = M::r32(at)) {
                 const uint32_t r = proxy(mat, 0);
                 M::w32(a + 0x58, r);
-                M::w32(b + 0x58, M::r32(0x019BD6DC) ? r : proxy(M::r32(at), 1));
+                M::w32(b + 0x58, M::r32(0x019BD8DC) ? r : proxy(M::r32(at), 1));
             }
         }
         if (M::r32(a + 0x58)) continue;
         const uint32_t mat = M::r32(M::r32(lod + 0xE4) + i * 64u);
         const uint32_t r = mat ? proxy(mat, 0) : 0;
         M::w32(a + 0x58, r);
-        M::w32(b + 0x58, M::r32(0x019BD6DC) ? r : (mat ? proxy(mat, 1) : 0));
+        M::w32(b + 0x58, M::r32(0x019BD8DC) ? r : (mat ? proxy(mat, 1) : 0));
     }
     ctx->gpr[1] = sp;
     M::w32(p + 0x148, frame);

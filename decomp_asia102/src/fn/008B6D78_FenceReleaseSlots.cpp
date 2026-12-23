@@ -25,9 +25,9 @@ template <class M> void d3_FenceReleaseSlots(ppu_context* ctx)
     };
     const int64_t fence = (int64_t)(uint64_t)M::r32(b + 0xFA4);
     const uint32_t dev = M::r32(0x0199E594);
-    if (ahead(fence, (int64_t)M::r64(0x01A2A150))) {
+    if (ahead(fence, (int64_t)M::r64(0x01A2A350))) {
         const uint64_t cur = M::r32(M::r32(dev + 0x50));
-        M::w64(0x01A2A150, cur);
+        M::w64(0x01A2A350, cur);
         if (ahead(fence, (int64_t)cur)) {
             if (!wait) {
                 ctx->gpr[3] = 0;

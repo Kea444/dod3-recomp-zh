@@ -11,8 +11,8 @@ D3_LIFTED_DECL(000179BC);
 namespace {
 enum : uint32_t {
     kReady = 0x01990CB8,        // not 0: the name table has been made
-    kCrc = 0x019C7CE0,          // 256 words
-    kHash = 0x019C81F4,         // 4096 lists; an entry: +0 index * 2 + (1 if wide letters), +4 next, +8 the text
+    kCrc = 0x019C7EE0,          // 256 words
+    kHash = 0x019C83F4,         // 4096 lists; an entry: +0 index * 2 + (1 if wide letters), +4 next, +8 the text
     kUpper = 0x0199E958,        // 256 bytes
     kMost = 96,
 };

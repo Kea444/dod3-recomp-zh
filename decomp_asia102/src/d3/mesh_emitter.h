@@ -9,9 +9,9 @@ namespace w3am {
 using d3em::bit;
 
 enum : uint32_t {
-    kBoxConst = 0x0072BD60,     // 1, 262144, -262144, 0.5, 2 pi, 1 / (2 pi)
-    kMinusZero = 0x01A57100,
-    kTickConst = 0x00238400,    // the least square of a length, 0, 0.5, 1
+    kBoxConst = 0x0072BE20,     // 1, 262144, -262144, 0.5, 2 pi, 1 / (2 pi)
+    kMinusZero = 0x01A57300,
+    kTickConst = 0x00238500,    // the least square of a length, 0, 0.5, 1
 };
 
 // FBox::TransformBy (001045A0) for a valid box, as in 00725B78_UpdateBoundingBox.cpp
@@ -215,17 +215,17 @@ template <class M> inline void mesh_tick(ppu_context* ctx, uint32_t inst, double
     };
     uint32_t code = slot_code<M>(M::r32(inst), 0x24);
     double delay;
-    if (code == 0x00724C48) delay = time_setup<M>(ctx, inst, dt, lod);
+    if (code == 0x00724D08) delay = time_setup<M>(ctx, inst, dt, lod);
     else {
         call(code);
         delay = ctx->fpr[1];
     }
     code = slot_code<M>(M::r32(inst), 0x88);
     ctx->gpr[3] = inst;
-    if (code == 0x007290E0) D3_CALL(M, ctx, 007291A0);
+    if (code == 0x007291A0) D3_CALL(M, ctx, 007291A0);
     else d3_icall<M>(ctx, code);
     code = slot_code<M>(M::r32(inst), 0x28);
-    if (code == 0x00724F98) d3_wf<M>(inst + 0xDC, spawn<M>(ctx, inst, dt, lod, (uint32_t)suppress != 0, first != 0));
+    if (code == 0x00725058) d3_wf<M>(inst + 0xDC, spawn<M>(ctx, inst, dt, lod, (uint32_t)suppress != 0, first != 0));
     else {
         ctx->gpr[6] = suppress;
         ctx->gpr[7] = first;
@@ -236,11 +236,11 @@ template <class M> inline void mesh_tick(ppu_context* ctx, uint32_t inst, double
     ctx->gpr[5] = 1202;
     ctx->gpr[3] = inst;
     ctx->fpr[1] = dt;
-    if (code == 0x00726540) D3_CALL(M, ctx, 00726600);
+    if (code == 0x00726600) D3_CALL(M, ctx, 00726600);
     else d3_icall<M>(ctx, code);
     M::w32(inst + 0x144, M::r32(M::r32(lod + 0x44) + 0x44));
     code = slot_code<M>(M::r32(inst), 0x2C);
-    if (code == 0x0072505C) {
+    if (code == 0x0072511C) {
         const uint32_t type = M::r32(lod + 0x54);
         ctx->gpr[1] = sp - 0x80;
         const uint32_t m = cast_type_data<M>(ctx, type);
@@ -248,13 +248,13 @@ template <class M> inline void mesh_tick(ppu_context* ctx, uint32_t inst, double
         ctx->gpr[1] = sp;
     } else call(code);
     code = slot_code<M>(M::r32(inst), 0x30);
-    if (code == 0x007250C4) {
+    if (code == 0x00725184) {
         ctx->gpr[1] = sp - 0xB0;
         update_modules<M>(ctx, inst, dt, lod, 30, 0x128);
         ctx->gpr[1] = sp;
     } else call(code);
     code = slot_code<M>(M::r32(inst), 0x34);
-    if (code == 0x007252FC) {
+    if (code == 0x007253BC) {
         const uint32_t type = M::r32(lod + 0x54);
         ctx->gpr[1] = sp - 0x90;
         const uint32_t m = cast_type_data<M>(ctx, type);
@@ -268,10 +268,10 @@ template <class M> inline void mesh_tick(ppu_context* ctx, uint32_t inst, double
         code = slot_code<M>(M::r32(inst), 0x68);
         ctx->gpr[3] = inst;
         ctx->fpr[1] = dt;
-        if (code == 0x00726DE8) D3_CALL(M, ctx, 00726EA8);
+        if (code == 0x00726EA8) D3_CALL(M, ctx, 00726EA8);
         else d3_icall<M>(ctx, code);
         code = slot_code<M>(M::r32(inst), 0x48);
-        if (code == 0x0072BD78) update_box<M>(inst, (float)dt);
+        if (code == 0x0072BE38) update_box<M>(inst, (float)dt);
         else {
             ctx->gpr[3] = inst;
             ctx->fpr[1] = dt;
@@ -279,7 +279,7 @@ template <class M> inline void mesh_tick(ppu_context* ctx, uint32_t inst, double
         }
     }
     code = slot_code<M>(M::r32(inst), 0x38);
-    if (code == 0x0072539C) final_update<M>(ctx, inst, dt, lod);
+    if (code == 0x0072545C) final_update<M>(ctx, inst, dt, lod);
     else call(code);
     const float t = (float)((double)d3_rf<M>(inst + 0xE4) + delay);
     const uint32_t turns = M::r32(inst + 0x150);

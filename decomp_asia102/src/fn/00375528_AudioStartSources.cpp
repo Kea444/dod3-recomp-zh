@@ -41,7 +41,7 @@ template <class M> void d3_AudioStartSources(ppu_context* ctx)
     ctx->gpr[1] = fr;
     for (uint32_t i = first; (int32_t)i < (int32_t)M::r32(list + 4); i++) {
         const uint32_t wi = M::r32(M::r32(list) + i * 4u);
-        if (!force && (!(M::r32(M::r32(wi + 8) + 0x78) >> 29 & 1) || (M::r32(0x01A15C40) & 1))) continue;
+        if (!force && (!(M::r32(M::r32(wi + 8) + 0x78) >> 29 & 1) || (M::r32(0x01A15E40) & 1))) continue;
         uint32_t src = 0;
         const uint32_t size = M::r32(d + 0xD8);
         if (size) {

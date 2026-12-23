@@ -13,8 +13,8 @@ template <class M> void d3_SHBasis(ppu_context* ctx)
     static const uint8_t kL[32] = {0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 2};
     static const uint8_t kM[32] = {255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 0, 1, 255, 255, 255, 254, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 2};
     uint8_t l[32], m[32];
-    M::rd(0x019BD90C, l, 32);
-    M::rd(0x019BD930, m, 32);
+    M::rd(0x019BDB0C, l, 32);
+    M::rd(0x019BDB30, m, 32);
     if (memcmp(l, kL, 32) || memcmp(m, kM, 32)) return D3_LIFTED(M, ctx, 0001B490);
     const uint32_t out = (uint32_t)ctx->gpr[3], v = (uint32_t)ctx->gpr[4];
     const uint64_t sp = ctx->gpr[1];

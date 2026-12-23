@@ -1,6 +1,6 @@
 // D3FN 01493968 ExecGetAxis ret=r3,f1 depth=2
 // USqex03GameInput::execGetAxis (input, stack, result): the byte parameter evaluated as the original does it, through
-// GNatives (0x019BF2F0: { function, this adjust } by opcode; an odd function value is a virtual slot + 1 of the stack's
+// GNatives (0x019BF4F0: { function, this adjust } by opcode; an odd function value is a virtual slot + 1 of the stack's
 // object) into a byte in the frame at 0x70; the code pointer (0x18) past the parameter end; then *result = the axis
 // value at 0x290 + 4 * axis for axis 0..3, else the constant at 0008B6F0.
 #include "cpu/decomp.h"
@@ -14,8 +14,8 @@ template <class M> void d3_ExecGetAxis(ppu_context* ctx)
     const uint32_t code = M::r32(st + 0x18);
     M::w32(st + 0x18, code + 1);
     const uint32_t op = M::r8(code);
-    uint32_t fn = M::r32(0x019BF2F0 + op * 8u);
-    const uint32_t obj = M::r32(st + 0x14) + M::r32(0x019BF2F4 + op * 8u);
+    uint32_t fn = M::r32(0x019BF4F0 + op * 8u);
+    const uint32_t obj = M::r32(st + 0x14) + M::r32(0x019BF4F4 + op * 8u);
     if (fn & 1) fn = M::r32(M::r32(obj) + fn - 1);
     ctx->gpr[1] = sp;
     ctx->gpr[3] = obj;

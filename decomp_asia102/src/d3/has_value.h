@@ -7,8 +7,8 @@
 namespace d3hv {
 
 enum : uint32_t {
-    kVtBool = 0x01636BA0, kVtComponent = 0x01637080, kVtInterface = 0x016373C0, kVtStr = 0x01637700, kVtArray = 0x016378A0,
-    kVtMap = 0x01637A40, kVtDelegate = 0x01637D80,
+    kVtBool = 0x01634420, kVtComponent = 0x01634900, kVtInterface = 0x01634C40, kVtStr = 0x01634F80, kVtArray = 0x01635120,
+    kVtMap = 0x016352C0, kVtDelegate = 0x01635600,
     pPropertyLink = 0x58,         // UProperty: the next property of the struct,
     sPropertyLink = 0x60,         // UStruct: the first
     kZero = 0x0008B6F0,           // 0.0f, beside the code

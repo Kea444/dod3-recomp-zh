@@ -13,8 +13,8 @@ D3_LIFTED_DECL(0004F930);
 namespace {
 enum : uint32_t {
     kReady = 0x01990CB8,       // FName's table is made
-    kCrc = 0x019C7CE0,         // 256 words
-    kBuckets = 0x019C81F4,     // 4096 chains of entries { index * 2 + wide, next, text }
+    kCrc = 0x019C7EE0,         // 256 words
+    kBuckets = 0x019C83F4,     // 4096 chains of entries { index * 2 + wide, next, text }
     kLower = 0x0199E958,       // 256 bytes
 };
 

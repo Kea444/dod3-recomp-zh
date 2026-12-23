@@ -31,8 +31,8 @@ static inline float d3_inv_sqrt(float x, float half, float one)
 }
 
 /* GMath's sines, 16384 a turn. */
-template <class M> static inline float d3_sine(uint32_t angle) { return d3_rf<M>(0x019AD65C + (angle & 0xFFFC)); }
-template <class M> static inline float d3_cosine(uint32_t angle) { return d3_rf<M>(0x019AD65C + ((angle + 16384) & 0xFFFC)); }
+template <class M> static inline float d3_sine(uint32_t angle) { return d3_rf<M>(0x019AD85C + (angle & 0xFFFC)); }
+template <class M> static inline float d3_cosine(uint32_t angle) { return d3_rf<M>(0x019AD85C + ((angle + 16384) & 0xFFFC)); }
 
 /* A turn's matrix, but yz and zx still lack their minus sign. */
 struct D3Turn {
@@ -84,7 +84,7 @@ template <class M> static inline V4 d3_matrix_quat(const float n[3][3], float ha
 {
     bool there = false;
     for (int i = 0; i < 9; i++) there |= __builtin_fabsf(n[i / 3][i % 3]) >= least;
-    if (!there) return (V4){d3_rf<M>(0x01A0C4B0), d3_rf<M>(0x01A0C4B4), d3_rf<M>(0x01A0C4B8), d3_rf<M>(0x01A0C4BC)};
+    if (!there) return (V4){d3_rf<M>(0x01A0C6B0), d3_rf<M>(0x01A0C6B4), d3_rf<M>(0x01A0C6B8), d3_rf<M>(0x01A0C6BC)};
     const float trace = n[0][0] + n[1][1] + n[2][2];
     float q[4];
     if (trace > 0.0f) {
@@ -98,7 +98,7 @@ template <class M> static inline V4 d3_matrix_quat(const float n[3][3], float ha
     } else {
         uint32_t i = n[1][1] > n[0][0] ? 1 : 0;
         if (n[2][2] > n[i][i]) i = 2;
-        const uint32_t j = M::r32(0x01634A30 + i * 4), k = M::r32(0x01634A30 + j * 4);
+        const uint32_t j = M::r32(0x016322B0 + i * 4), k = M::r32(0x016322B0 + j * 4);
         const float y = d3_inv_sqrt(n[i][i] - n[j][j] - n[k][k] + one, half, one), by = y * half;
         float r = 1.0f / y;
         for (int a = 0; a < 3; a++) r = r * d3_nmsub(r, y, two);

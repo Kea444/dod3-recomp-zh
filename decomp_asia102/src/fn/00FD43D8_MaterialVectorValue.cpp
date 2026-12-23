@@ -23,7 +23,7 @@ template <class M> void d3_MaterialVectorValue(ppu_context* ctx)
     const uint32_t r = (uint32_t)ctx->gpr[3];
     if (r && M::r32(r + 0x68)) {
         ctx->gpr[1] = entry;
-        if (name != M::r64(0x001837C8)) {
+        if (name != M::r64(0x001838C8)) {
             ctx->gpr[3] = 0;
             return;
         }

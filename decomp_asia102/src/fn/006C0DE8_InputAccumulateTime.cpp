@@ -11,7 +11,7 @@ template <class M> void d3_InputAccumulateTime(ppu_context* ctx)
 {
     const uint32_t s = (uint32_t)ctx->gpr[3], acc = (uint32_t)ctx->gpr[4];
     const double step = ctx->fpr[1];
-    if (step != (double)d3_rf<M>(0x006C0D18)) {
+    if (step != (double)d3_rf<M>(0x006C0DD8)) {
         const uint32_t code = M::r32(M::r32(M::r32(s) + 0x15C));
         const uint64_t sp = ctx->gpr[1];
         ctx->gpr[1] = sp - 0x90;
@@ -22,7 +22,7 @@ template <class M> void d3_InputAccumulateTime(ppu_context* ctx)
         ctx->gpr[1] = sp;
         const uint32_t w = M::r32(s + 0x118);
         if ((int32_t)ctx->gpr[3]) M::w32(s + 0x118, w | 0x80000000u);
-        else if (M::r64(s + 0x11C) != M::r64(0x006C0D20)) M::w32(s + 0x118, w & 0x7FFFFFFFu);
+        else if (M::r64(s + 0x11C) != M::r64(0x006C0DE0)) M::w32(s + 0x118, w & 0x7FFFFFFFu);
     }
     const double t = ppud::adds((double)d3_rf<M>(acc), step);
     M::w32(s + 0x11C, 84);

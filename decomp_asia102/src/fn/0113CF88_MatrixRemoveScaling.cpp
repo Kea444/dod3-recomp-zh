@@ -50,7 +50,7 @@ template <class M> void d3_MatrixRemoveScaling(ppu_context* ctx)
 {
     const uint32_t m = (uint32_t)ctx->gpr[3];
     const double tol = ctx->fpr[1];
-    const double one = (double)d3_rf<M>(0x001D9DA8), half = (double)d3_rf<M>(0x001D9DAC);
+    const double one = (double)d3_rf<M>(0x001D9EA8), half = (double)d3_rf<M>(0x001D9EAC);
     double e[3][3], scale[3];
     for (uint32_t r = 0; r < 3; r++)
         for (uint32_t c = 0; c < 3; c++) e[r][c] = (double)d3_rf<M>(m + r * 16 + c * 4);

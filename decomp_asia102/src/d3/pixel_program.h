@@ -24,13 +24,13 @@
 
 namespace d3px {
 enum : uint32_t {
-    kDirty = 0x01A2A7E0,
-    kShader = 0x01A2A680,       // +0x20 the program, packed or not, +0x24 what is unpacked of the file, +0x2C the header,
+    kDirty = 0x01A2A9E0,
+    kShader = 0x01A2A880,       // +0x20 the program, packed or not, +0x24 what is unpacked of the file, +0x2C the header,
                                 // +0x34 a byte for each constant: how many places it goes to, +0x38 the places (u16)
     kDevice = 0x0199E594,       // +0x248 the ring
-    kConstants = 0x01A53C00,    // 16 bytes each
-    kDepthOut = 0x01A2A5D8,
-    kGamma = 0x01A2A61C, kOther = 0x01A2A620, kUsed = 0x01A2A5B0, kUnits = 0x01A2A5DC, kUnitBit = 0x01988378,
+    kConstants = 0x01A53E00,    // 16 bytes each
+    kDepthOut = 0x01A2A7D8,
+    kGamma = 0x01A2A81C, kOther = 0x01A2A820, kUsed = 0x01A2A7B0, kUnits = 0x01A2A7DC, kUnitBit = 0x01988378,
     // the header: +0 control, +4, u16 +8, +0xA, +0xC, +0xE registers, +0x10 bytes stored, +0x12 units used,
     // +0x16 constants, +0x1A bytes unpacked (0: not packed)
 };

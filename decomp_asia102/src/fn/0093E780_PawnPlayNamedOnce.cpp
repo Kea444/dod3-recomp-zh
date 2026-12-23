@@ -14,7 +14,7 @@ template <class M> void d3_PawnPlayNamedOnce(ppu_context* ctx)
     }
     const uint64_t sp = ctx->gpr[1];
     ctx->gpr[1] = sp - 0x80;
-    ctx->gpr[4] = M::r64(0x01A82A90);
+    ctx->gpr[4] = M::r64(0x01A82C90);
     ctx->gpr[5] = 0;
     D3_CALL(M, ctx, 000C8ED4);
     const uint32_t code = M::r32(M::r32(M::r32(p) + 0x100));

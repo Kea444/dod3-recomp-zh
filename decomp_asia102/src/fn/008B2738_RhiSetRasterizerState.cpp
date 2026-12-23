@@ -13,13 +13,13 @@ template <class M> void d3_RhiSetRasterizerState(ppu_context* ctx)
     using namespace ppud;
     const uint32_t s = (uint32_t)ctx->gpr[3];
     const uint32_t c = M::r32(gcm::kContext), cur = M::r32(c + gcm::kCurrent);
-    const double lim = (double)d3_rf<M>(0x008B266C);
+    const double lim = (double)d3_rf<M>(0x008B272C);
     const double f18 = (double)d3_rf<M>(s + 0x18), f14 = (double)d3_rf<M>(s + 0x14);
     const bool bias = fabs(f18) > lim || !(fabs(f14) < lim || fabs(f14) == lim);
     if (!gcm::room<M>(c, cur, bias ? 52 : 40)) return D3_LIFTED(M, ctx, 008B2738);
     const uint32_t cull = M::r32(s + 0xC), fill = M::r16(s + 0x10), mode = M::r16(s + 8);
-    M::w32(0x01A2A7D8, cull);
-    M::w16(0x01A2A7DC, (uint16_t)fill);
+    M::w32(0x01A2A9D8, cull);
+    M::w16(0x01A2A9DC, (uint16_t)fill);
     M::w32(cur, 0x0004183Cu);
     M::w32(cur + 4, cull);
     M::w32(cur + 8, 0x00041834u);
@@ -30,7 +30,7 @@ template <class M> void d3_RhiSetRasterizerState(ppu_context* ctx)
     M::w32(cur + 28, mode);
     uint32_t at = cur + 32;
     if (bias) {
-        const double units = muls(adds(f14, (double)d3_rf<M>(0x01A12AF8)), (double)d3_rf<M>(0x008B2670));
+        const double units = muls(adds(f14, (double)d3_rf<M>(0x01A12CF8)), (double)d3_rf<M>(0x008B2730));
         M::w32(at, 0x00080A78u);
         d3_wf<M>(at + 4, (float)f18);
         d3_wf<M>(at + 8, (float)units);

@@ -14,11 +14,11 @@ struct D3QuatK {
     template <class M> static D3QuatK get()
     {
         D3QuatK k;
-        k.conj = v4_ld<M>(0x01A1CE00);
-        k.sx = v4_ld<M>(0x01A1CE10);
-        k.sy = v4_ld<M>(0x01A1CE20);
-        k.sz = v4_ld<M>(0x01A1CE30);
-        k.w = (V4u)v4_ld<M>(0x01A57110);
+        k.conj = v4_ld<M>(0x01A1D000);
+        k.sx = v4_ld<M>(0x01A1D010);
+        k.sy = v4_ld<M>(0x01A1D020);
+        k.sz = v4_ld<M>(0x01A1D030);
+        k.w = (V4u)v4_ld<M>(0x01A57310);
         return k;
     }
 };

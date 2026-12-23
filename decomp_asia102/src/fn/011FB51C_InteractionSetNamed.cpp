@@ -18,7 +18,7 @@ template <class M> void d3_InteractionSetNamed(ppu_context* ctx)
     const uint32_t fr = (uint32_t)(sp - 0x80);
     d3_wf<M>(fr + 0x70, (float)ctx->fpr[1]);
     ctx->gpr[1] = fr;
-    ctx->gpr[4] = M::r64(0x01A16C14);
+    ctx->gpr[4] = M::r64(0x01A16E14);
     ctx->gpr[5] = 0;
     D3_CALL(M, ctx, 000C8ED4);
     const uint32_t code = M::r32(M::r32(M::r32(s) + 0x100));

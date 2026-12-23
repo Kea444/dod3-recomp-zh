@@ -15,9 +15,9 @@ namespace d3act {
 
 enum : uint32_t {
     kWorld = 0x0199B880,
-    kFnNothing = 0x00018EF0, kFnActorPendingKill = 0x00F5FD34, kFnObjectPendingKill = 0x00EF9200,
-    kFnActorTick = 0x003D2140, kFnPawnTick = 0x005275D4, kFnTickAuthoritative = 0x003D30B8, kFnTickSpecial = 0x003D3248,
-    kFnProcessState = 0x004DA6FC, kFnProcessState2 = 0x0084D380, kFnPawnAfterComponent = 0x0099E838, kFnProcessEvent = 0x000D0160,
+    kFnNothing = 0x00018EF0, kFnActorPendingKill = 0x00F5DBC4, kFnObjectPendingKill = 0x00EF7090,
+    kFnActorTick = 0x003D2240, kFnPawnTick = 0x005276B4, kFnTickAuthoritative = 0x003D31B8, kFnTickSpecial = 0x003D3348,
+    kFnProcessState = 0x004DA7DC, kFnProcessState2 = 0x0084D440, kFnPawnAfterComponent = 0x0099DB78, kFnProcessEvent = 0x000D0160,
 };
 
 template <class M> inline void prefetch(uint32_t ea)
@@ -74,9 +74,9 @@ template <class M> inline void vcall(ppu_context* ctx, uint64_t r1, uint32_t cod
 template <class M> inline void call_component_tick(ppu_context* ctx, uint32_t code)
 {
     switch (code) {
-    case 0x0054A090: D3_CALL(M, ctx, 0054A170); return;    // USkeletalMeshComponent
-    case 0x00784070: D3_CALL(M, ctx, 00784130); return;    // UParticleSystemComponent
-    case 0x001C5280: D3_CALL(M, ctx, 001C5380); return;    // the light environment
+    case 0x0054A170: D3_CALL(M, ctx, 0054A170); return;    // USkeletalMeshComponent
+    case 0x00784130: D3_CALL(M, ctx, 00784130); return;    // UParticleSystemComponent
+    case 0x001C5380: D3_CALL(M, ctx, 001C5380); return;    // the light environment
     }
     d3_icall<M>(ctx, code);
 }
@@ -221,7 +221,7 @@ template <class M> inline void tick_script(ppu_context* ctx, uint64_t fr, uint32
     const uint32_t state = M::r32(a + 0x14);
     if (!state || (M::r32(state + 0x2C) & 0x00020000u)) {       // the probe bit of Tick
         d3_wf<M>((uint32_t)fr + 0x70, (float)dt);
-        process_event<M>(ctx, fr, a, 0x01A16C14, (uint32_t)fr + 0x70);
+        process_event<M>(ctx, fr, a, 0x01A16E14, (uint32_t)fr + 0x70);
     }
     const uint32_t code = slot_code<M>(a, 0x108);
     bool idle = false;
@@ -249,10 +249,10 @@ template <class M> inline void tick_authoritative(ppu_context* ctx, uint64_t sp,
     tick_script<M>(ctx, fr, a, dt);
     const double life = d3_rf<M>(a + 0xD8);
     const uint32_t flags = M::r32(a + 0xAC), physics = M::r8(a + 0x90), role = M::r8(a + 0x92), vt = M::r32(a);
-    if (!(life == (double)d3_rf<M>(0x003B9B20))) {
+    if (!(life == (double)d3_rf<M>(0x003B9C20))) {
         const float left = (float)(life - dt);
         d3_wf<M>(a + 0xD8, left);
-        if (!(left > d3_rf<M>(0x003B9B24))) {
+        if (!(left > d3_rf<M>(0x003B9C24))) {
             ctx->gpr[1] = fr;
             ctx->gpr[3] = M::r32(kWorld);
             ctx->gpr[4] = a;
@@ -307,7 +307,7 @@ template <class M> inline void actor_tick(ppu_context* ctx, uint64_t sp, uint32_
         vcall<M>(ctx, fr, special);
     }
     if (__builtin_expect(!(M::r32(a + 0xB4) & 0x01000000u), 1)) return;
-    process_event<M>(ctx, fr, a, 0x01A1668C, 0);
+    process_event<M>(ctx, fr, a, 0x01A1688C, 0);
     ctx->gpr[6] = M::r32(a + 0xAC) >> 20 & 1u;
     ctx->gpr[1] = fr;
     ctx->gpr[3] = a;

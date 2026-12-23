@@ -13,11 +13,11 @@ template <class M> void d3_ExecIsConsoleBuild(ppu_context* ctx)
     const uint32_t sp = (uint32_t)(entry - 0x90);
     M::w8(sp + 0x70, 0);
     const uint32_t code = M::r32(st + 0x18);
-    M::w32(0x019AD608, M::r32(0x019AD608) & ~2u);
+    M::w32(0x019AD808, M::r32(0x019AD808) & ~2u);
     M::w32(st + 0x18, code + 1);
     const uint32_t op = M::r8(code);
-    uint32_t fn = M::r32(0x019BF2F0 + op * 8u);
-    const uint32_t obj = M::r32(st + 0x14) + M::r32(0x019BF2F4 + op * 8u);
+    uint32_t fn = M::r32(0x019BF4F0 + op * 8u);
+    const uint32_t obj = M::r32(st + 0x14) + M::r32(0x019BF4F4 + op * 8u);
     if (fn & 1) fn = M::r32(M::r32(obj) + fn - 1);
     ctx->gpr[1] = sp;
     ctx->gpr[3] = obj;

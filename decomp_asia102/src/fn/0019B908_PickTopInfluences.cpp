@@ -12,7 +12,7 @@ template <class M> void d3_PickTopInfluences(ppu_context* ctx)
     using P = fp::Ppc;
     const uint32_t src = (uint32_t)ctx->gpr[3], ids = (uint32_t)ctx->gpr[4], ws = (uint32_t)ctx->gpr[5];
     uint32_t max = (uint32_t)ctx->gpr[6];
-    const uint32_t k = 0x0019B7F4;
+    const uint32_t k = 0x0019B8F4;
     const auto weight = [&](uint32_t i) { return d3_rf<M>(M::r32(src + 0xC) + i * 4u); };
     const auto id_of = [&](uint32_t it) { return it ? M::r32(it + 0xA8) : 0u; };
     M::w32(ids, 0);

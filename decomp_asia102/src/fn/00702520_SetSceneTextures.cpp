@@ -9,7 +9,7 @@ template <class M> void d3_SetSceneTextures(ppu_context* ctx)
 {
     const uint32_t p = (uint32_t)ctx->gpr[3], view = (uint32_t)ctx->gpr[4], shader = (uint32_t)ctx->gpr[5];
     const uint32_t filter = (uint32_t)ctx->gpr[6], colour = (uint32_t)ctx->gpr[7], depth = (uint32_t)ctx->gpr[8];
-    const uint32_t states[5] = { scene_textures::kState, 0x01AD8778, 0x01AE9FD0, 0x01AE9FF0, 0x01AEA010 };
+    const uint32_t states[5] = { scene_textures::kState, 0x01AD88F8, 0x01AEA150, 0x01AEA170, 0x01AEA190 };
     const uint32_t state = states[filter <= 4 ? filter : 0];
     if (!scene_textures::simple<M>(p) || (M::r16(p + 2) && !M::r8(state + 0x18))) return D3_LIFTED(M, ctx, 00702520);
     const uint32_t rhi = shader ? M::r32(shader + 0x30) : 0;

@@ -95,7 +95,7 @@ template <class M> void d3_SkinUpdate(ppu_context* ctx)
             const uint32_t n = M::r32(old + kDynMorphs + 4);
             if (M::r32(dyn + kDynMorphs + 4) == n) {
                 const uint32_t a = M::r32(old + kDynMorphs), b = M::r32(dyn + kDynMorphs);
-                const float near = d3_rf<M>(0x004864E0);
+                const float near = d3_rf<M>(0x004865C0);
                 uint32_t i = 0;
                 for (; (int32_t)i < (int32_t)n; i++) {
                     if (M::r32(a + i * 8) != M::r32(b + i * 8)) break;

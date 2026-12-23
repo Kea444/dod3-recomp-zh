@@ -51,13 +51,13 @@ template <class M> struct Body {
     uint32_t code(uint32_t slot) { return M::r32(M::r32(vt + slot)); }
     bool quick(uint32_t actor)                      // readBodyFlag is two loads
     {
-        if (flag_known < 0) flag_known = code(0x170) == 0x00B683C8;
+        if (flag_known < 0) flag_known = code(0x170) == 0x00B66248;
         const uint32_t inner = flag_known ? M::r32(actor + 0x20) : 0;
         if (!inner) return false;
         const uint32_t v = M::r32(inner);
         if (v != inner_vt) {
             inner_vt = v;
-            inner_known = M::r32(M::r32(v + 0x78)) == 0x00C751F8;
+            inner_known = M::r32(M::r32(v + 0x78)) == 0x00C73078;
         }
         return inner_known;
     }
@@ -70,7 +70,7 @@ template <class M> struct Body {
     }
     bool dynamic(uint32_t actor)
     {
-        if (dynamic_known < 0) dynamic_known = code(0x78) == 0x00B680D0;
+        if (dynamic_known < 0) dynamic_known = code(0x78) == 0x00B65F50;
         return dynamic_known ? M::r32(actor + 0x20) != 0 : call(actor, 0x78, 0) != 0;
     }
     bool flag(uint32_t actor, uint32_t bits)
@@ -84,7 +84,7 @@ template <class M> struct Body {
 template <class M> inline M44 body_matrix(uint32_t atom, uint32_t to_world)
 {
     const V4 q = v4_ld<M>(atom), t = v4_ld<M>(atom + 16);
-    const V4u wm = (V4u)v4_ld<M>(0x01A57110);
+    const V4u wm = (V4u)v4_ld<M>(0x01A57310);
     const V4 s = V4_SPLAT(t, 3), w = V4_SPLAT(q, 3);
     const V4 q2 = s * (q + q);
     const V4 sq = q * q2;                                                   // xX yY zZ
@@ -93,7 +93,7 @@ template <class M> inline M44 body_matrix(uint32_t atom, uint32_t to_world)
     const V4 d = v4_andc(s - (V4_SHUF(sq, sq, 1, 0, 0, 0) + V4_SHUF(sq, sq, 2, 2, 1, 0)), wm);
     const V4 p = a + b, m = a - b;
     const V4 r0 = {d[0], p[0], m[2], d[3]}, r1 = {m[0], d[1], p[1], d[3]}, r2 = {p[2], m[1], d[2], d[3]};
-    const V4 r3 = v4_sel(t, v4_ld<M>(0x015FBED0), wm);
+    const V4 r3 = v4_sel(t, v4_ld<M>(0x015F99B0), wm);
     const V4 w0 = v4_ld<M>(to_world), w1 = v4_ld<M>(to_world + 16), w2 = v4_ld<M>(to_world + 32), w3 = v4_ld<M>(to_world + 48);
     const auto row = [&](V4 r) {
         return v4_madd(V4_SPLAT(r, 3), w3, v4_madd(V4_SPLAT(r, 2), w2, v4_madd(V4_SPLAT(r, 1), w1, V4_SPLAT(r, 0) * w0)));
@@ -103,7 +103,7 @@ template <class M> inline M44 body_matrix(uint32_t atom, uint32_t to_world)
     const V4 ab = V4_SHUF(o.r[0], o.r[1], 0, 4, 1, 5), ab2 = V4_SHUF(o.r[0], o.r[1], 2, 6, 2, 6);
     const V4 x = V4_SHUF(ab, o.r[2], 0, 1, 4, 4), y = V4_SHUF(ab, o.r[2], 2, 3, 5, 5), z = V4_SHUF(ab2, o.r[2], 0, 1, 6, 6);
     const V4 len = v4_madd(z, z, v4_madd(x, x, y * y));
-    const V4 one = v4_ldsplat<M>(0x0068CF68), half = v4_ldsplat<M>(0x0068CF6C), tiny = v4_ldsplat<M>(0x0068CF64);
+    const V4 one = v4_ldsplat<M>(0x0068D028), half = v4_ldsplat<M>(0x0068D02C), tiny = v4_ldsplat<M>(0x0068D024);
     V4 e = v4_rsqrt(len);
     for (int i = 0; i < 3; i++) e = v4_madd(v4_nmsub(len * e, e, one), half * e, e);
     e = v4_sel(one, e, (V4u)(len - tiny >= (V4){0, 0, 0, 0}));
@@ -235,7 +235,7 @@ template <class M> void d3_UpdateRBBones(ppu_context* ctx)
         const bool follows = body.flag(actor, 128) || update_all;
         const M44 m = body_matrix<M>(M::r32(self + kSpaceBases) + (uint32_t)bone * 32, to_world);
         if (follows) {
-            const float scale = d3_rf<M>(0x005E67E0);
+            const float scale = d3_rf<M>(0x005E68A0);
             float p[12];                    // the physics engine's: by columns, then the place
             for (int c = 0; c < 3; c++)
                 for (int r = 0; r < 3; r++) p[c * 3 + r] = m.r[r][c];
@@ -249,7 +249,7 @@ template <class M> void d3_UpdateRBBones(ppu_context* ctx)
             d = -__builtin_fmaf(p[2] * p[4], p[6], -d);
             d = -__builtin_fmaf(p[1] * p[3], p[8], -d);
             d = -__builtin_fmaf(p[0] * p[5], p[7], -d);
-            const float tiny = d3_rf<M>(0x0068CF64);
+            const float tiny = d3_rf<M>(0x0068D024);
             if (d > tiny) {
                 bool moved = false;
                 for (int k = 0; k < 12 && !moved; k++) moved = __builtin_fabsf(p[k] - d3_rf<M>(now_at + k * 4)) > tiny;
@@ -268,7 +268,7 @@ template <class M> void d3_UpdateRBBones(ppu_context* ctx)
         if (springs >> 25 & 1)
             if (const uint32_t owner = M::r32(self + kOwner))
                 if (const uint32_t base = M::r32(owner + 0x9C))
-                    if (const uint32_t at = M::r32(base + 0x188)) to = times_inverse<M>(m, at + 0x90, v4_ldsplat<M>(0x0068CF68));
+                    if (const uint32_t at = M::r32(base + 0x188)) to = times_inverse<M>(m, at + 0x90, v4_ldsplat<M>(0x0068D028));
         for (int r = 0; r < 4; r++) v4_st<M>(spring_at + r * 16, to.r[r]);
         ctx->gpr[3] = inst;
         ctx->gpr[4] = spring_at;

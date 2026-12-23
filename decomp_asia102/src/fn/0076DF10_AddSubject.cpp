@@ -126,7 +126,7 @@ template <class M> void d3_AddSubject(ppu_context* ctx)
             const int32_t count = (int32_t)M::r32(info + 0x14);
             for (int32_t i = 0; i < count; i++) {
                 const uint32_t mesh = M::r32(list + i * 4);
-                const float near_at = d3_rf<M>(mesh + 0x104), all = d3_rf<M>(0x01A12D90), all2 = all * all;
+                const float near_at = d3_rf<M>(mesh + 0x104), all = d3_rf<M>(0x01A12F90), all2 = all * all;
                 const float begin = near_at * (M::r8(mesh + 0xFC) ? all2 : d3_rf<M>(0x00089B94)), until = d3_rf<M>(mesh + 0x108) * all2;
                 if (!(M::r32(mesh + 0xD8) >> 28 & 1) || begin > far2 || !(until > far2)) continue;
                 meshes = true;

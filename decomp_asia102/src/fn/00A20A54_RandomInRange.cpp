@@ -12,12 +12,12 @@ template <class M> void d3_RandomInRange(ppu_context* ctx)
     const int32_t lo = (int32_t)ctx->gpr[4], hi = (int32_t)ctx->gpr[5];
     int32_t r = lo;
     if (hi > 0) {
-        const uint32_t seed = M::r32(0x019BD6A0) * 0x0BB38435u + 0x3619636Bu;
+        const uint32_t seed = M::r32(0x019BD8A0) * 0x0BB38435u + 0x3619636Bu;
         const uint32_t bits = (seed & 0x007FFFFFu) | 0x3F800000u;
         float u;
         memcpy(&u, &bits, 4);
         const double flo = single((double)(int64_t)lo), fhi = single((double)(int64_t)hi);
-        M::w32(0x019BD6A0, seed);
+        M::w32(0x019BD8A0, seed);
         const double t = single((double)f2i64((double)u));
         r = f2i32(madds(subs(fhi, flo), subs((double)u, t), flo));
     }

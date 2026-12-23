@@ -41,21 +41,21 @@ static inline bool d3_negative(float x)
 template <class M> static inline float d3_sin(float x)
 {
     const bool neg = d3_negative(x);
-    const float y = (neg ? -x : x) * d3_rf<M>(0x00EDCC58);
+    const float y = (neg ? -x : x) * d3_rf<M>(0x00EDAAE8);
     const int32_t n = (int32_t)y;
     float r = y - (float)n;
-    if (n & 1) r = d3_rf<M>(0x00EDCC5C) - r;
-    float s = (n + 1) & 2 ? d3_trig_even<M>(0x00EDCC60, r) : d3_trig_odd<M>(0x00EDCC70, r);
+    if (n & 1) r = d3_rf<M>(0x00EDAAEC) - r;
+    float s = (n + 1) & 2 ? d3_trig_even<M>(0x00EDAAF0, r) : d3_trig_odd<M>(0x00EDAB00, r);
     if ((n & 7) > 3) s = -s;
     return neg ? -s : s;
 }
 template <class M> static inline float d3_cos(float x)
 {
-    const float y = (d3_negative(x) ? -x : x) * d3_rf<M>(0x00EDCD80);
+    const float y = (d3_negative(x) ? -x : x) * d3_rf<M>(0x00EDAC10);
     const int32_t n = (int32_t)y;
     float r = y - (float)n;
-    if (n & 1) r = d3_rf<M>(0x00EDCD84) - r;
-    const float c = (n + 1) & 2 ? d3_trig_odd<M>(0x00EDCD88, r) : d3_trig_even<M>(0x00EDCD98, r);
+    if (n & 1) r = d3_rf<M>(0x00EDAC14) - r;
+    const float c = (n + 1) & 2 ? d3_trig_odd<M>(0x00EDAC18, r) : d3_trig_even<M>(0x00EDAC28, r);
     return ((n + 2) & 7) > 3 ? -c : c;
 }
 
@@ -64,9 +64,9 @@ template <class M> static inline V4 d3_from_rgbe(uint32_t ea)
 {
     const uint32_t c = M::r32(ea);
     const uint32_t e = c >> 24;
-    if (!e) return (V4){d3_rf<M>(0x01A0C2F8), d3_rf<M>(0x01A0C2FC), d3_rf<M>(0x01A0C300), d3_rf<M>(0x01A0C304)};
+    if (!e) return (V4){d3_rf<M>(0x01A0C4F8), d3_rf<M>(0x01A0C4FC), d3_rf<M>(0x01A0C500), d3_rf<M>(0x01A0C504)};
     double base, pow2;
-    const uint64_t b = M::r64(0x00103010), p = (uint64_t)(e - 128 + 1023) << 52;
+    const uint64_t b = M::r64(0x00103160), p = (uint64_t)(e - 128 + 1023) << 52;
     memcpy(&base, &b, 8);
     memcpy(&pow2, &p, 8);
     const float s = (float)(base * pow2);
@@ -81,8 +81,8 @@ template <class M> static inline void d3_sh_basis(ppu_context* ctx, float x, flo
         0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 2,
         255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 0, 1, 255, 255, 255, 254, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 2};
     uint8_t tables[64];
-    M::rd(0x019BD90C, tables, 32);
-    M::rd(0x019BD930, tables + 32, 32);
+    M::rd(0x019BDB0C, tables, 32);
+    M::rd(0x019BDB30, tables + 32, 32);
     if (memcmp(tables, kTables, 64)) {
         const uint64_t sp = ctx->gpr[1];
         const uint32_t a = (uint32_t)sp - 0x100;
@@ -98,7 +98,7 @@ template <class M> static inline void d3_sh_basis(ppu_context* ctx, float x, flo
         return;
     }
     float b[9];
-    for (int i = 0; i < 9; i++) b[i] = d3_rf<M>(0x019BD8E4 + i * 4);
+    for (int i = 0; i < 9; i++) b[i] = d3_rf<M>(0x019BDAE4 + i * 4);
     double eps, turn;
     uint64_t u = M::r64(0x0001B3F8);
     memcpy(&eps, &u, 8);
@@ -116,8 +116,8 @@ template <class M> static inline void d3_sh_basis(ppu_context* ctx, float x, flo
         for (int m = 0; m < 2; m++) {
             const float at = (float)((double)((float)(m + 1) * phi) * turn);
             const int32_t n = at >= 2147483648.0f ? 0x7FFFFFFF : at >= -2147483648.0f ? (int32_t)at : INT32_MIN;
-            s[m] = d3_rf<M>(0x019AD65C + ((uint32_t)(n >> 2) & 0x3FFF) * 4);
-            c[m] = d3_rf<M>(0x019AD65C + ((uint32_t)((int32_t)((uint32_t)n + 16384u) >> 2) & 0x3FFF) * 4);
+            s[m] = d3_rf<M>(0x019AD85C + ((uint32_t)(n >> 2) & 0x3FFF) * 4);
+            c[m] = d3_rf<M>(0x019AD85C + ((uint32_t)((int32_t)((uint32_t)n + 16384u) >> 2) & 0x3FFF) * 4);
         }
         b[1] *= s[0];
         b[3] *= c[0];
@@ -143,7 +143,7 @@ template <class M> static inline void d3_sh_basis(ppu_context* ctx, float x, flo
 template <class M> static inline void d3_light_sample(ppu_context* ctx, uint32_t sample, uint32_t flag, uint32_t info, V4 out[9])
 {
     const uint32_t dirs = M::r32(sample + 0x10);
-    const float k = d3_rf<M>(0x00170300), pi = d3_rf<M>(0x00170304), two = d3_rf<M>(0x00170308);
+    const float k = d3_rf<M>(0x00170400), pi = d3_rf<M>(0x00170404), two = d3_rf<M>(0x00170408);
     const float t1 = (float)(dirs >> 24) * k * pi, p1 = d3v::fma1((float)(dirs >> 16 & 255) * k * two, pi, -pi);
     const float t2 = (float)(dirs >> 8 & 255) * k * pi, p2 = d3v::fma1((float)(dirs & 255) * k * two, pi, -pi);
     const float s1 = d3_sin<M>(t1), s2 = d3_sin<M>(t2);
@@ -155,7 +155,7 @@ template <class M> static inline void d3_light_sample(ppu_context* ctx, uint32_t
         const uint32_t which = M::r8(sample + 0x20) ? 8 : 0;
         a = d3_rf<M>(info + 1580 + which);
         b = d3_rf<M>(info + 1584 + which);
-    } else a = b = d3_rf<M>(0x0017030C);
+    } else a = b = d3_rf<M>(0x0017040C);
     V4 sh[3];
     const V4 ab = v4_splat(a * b);
     d3_sh_basis<M>(ctx, x1, y1, z1, sh);
@@ -175,7 +175,7 @@ template <class M> static inline void d3_light_sample(ppu_context* ctx, uint32_t
     float inv = 1.0f / b;                       /* vrefp, then three steps of vnmsubfp: one rounding */
     for (int i = 0; i < 3; i++) inv = inv * -__builtin_fmaf(inv, b, -two);
     const V4 d3 = v4_splat(inv) * (c3 * v4_splat(a));
-    if (M::r8(0x01A0FD40) == 0) {               /* FSHVector::AmbientFunction's static, not made yet */
+    if (M::r8(0x01A0FF40) == 0) {               /* FSHVector::AmbientFunction's static, not made yet */
         const uint64_t sp = ctx->gpr[1];
         ctx->gpr[1] = sp - 0x100;
         ctx->gpr[3] = (uint32_t)ctx->gpr[1] + 0x80;
@@ -183,7 +183,7 @@ template <class M> static inline void d3_light_sample(ppu_context* ctx, uint32_t
         ctx->gpr[1] = sp;
     }
     for (int i = 0; i < 3; i++) {
-        const V4 am = v4_ld<M>(0x01A0FD50 + i * 16);
+        const V4 am = v4_ld<M>(0x01A0FF50 + i * 16);
         out[i] = v4_fix(out[i] + am * V4_SPLAT(d3, 0));
         out[3 + i] = v4_fix(out[3 + i] + am * V4_SPLAT(d3, 1));
         out[6 + i] = v4_fix(out[6 + i] + am * V4_SPLAT(d3, 2));

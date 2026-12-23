@@ -9,11 +9,11 @@ template <class M> void d3_SlotOrDummy2(ppu_context* ctx)
         ctx->gpr[3] = (uint32_t)((uint32_t)ctx->gpr[3] + ((uint32_t)i << 4) + 304);
         return;
     }
-    if (!M::r8(0x01A25EF0)) {
-        M::w32(0x01A25EF8, 0);
-        M::w8(0x01A25EF0, 1);
+    if (!M::r8(0x01A260F0)) {
+        M::w32(0x01A260F8, 0);
+        M::w8(0x01A260F0, 1);
     }
-    ctx->gpr[3] = 0x01A25EF8;
+    ctx->gpr[3] = 0x01A260F8;
 }
 template void d3_SlotOrDummy2<MemDirect>(ppu_context*);
 template void d3_SlotOrDummy2<MemOverlay>(ppu_context*);

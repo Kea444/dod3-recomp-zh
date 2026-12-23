@@ -35,8 +35,8 @@ template <class M> float faded(ppu_context* ctx, int32_t at, int32_t none, int32
     if (at > all) return one;
     if (at <= none) return zero;
     const float step = one / (float)(double)(int32_t)((uint32_t)all - (uint32_t)none);
-    const float low = power<M>(ctx, step, d3_rf<M>(0x01A1317C));
-    const float high = power<M>(ctx, (float)(double)(int32_t)((uint32_t)at - (uint32_t)none) * step, d3_rf<M>(0x01A1317C));
+    const float low = power<M>(ctx, step, d3_rf<M>(0x01A1337C));
+    const float high = power<M>(ctx, (float)(double)(int32_t)((uint32_t)at - (uint32_t)none) * step, d3_rf<M>(0x01A1337C));
     return (high - low) / (one - low);
 }
 
@@ -46,7 +46,7 @@ template <class M> void unite(Bounds& b, uint32_t other)
 {
     float o[7], mid[3], size[3];
     for (int i = 0; i < 7; i++) o[i] = d3_rf<M>(other + i * 4);
-    const float half = d3_rf<M>(0x0025ACA0);
+    const float half = d3_rf<M>(0x0025ADA0);
     for (int i = 0; i < 3; i++) {
         const float a0 = b.v[i] - b.v[3 + i], a1 = b.v[i] + b.v[3 + i], c0 = o[i] - o[3 + i], c1 = o[i] + o[3 + i];
         float lo = pick(a0 - a1, a1, a0), hi = pick(a0 - a1, a0, a1);
@@ -123,14 +123,14 @@ template <class M> void d3_ObjectShadow(ppu_context* ctx)
 
     // Its size on the screen, the size of the shadow, how far it is faded.
     int32_t smallest = (int32_t)M::r32(light + 0x15C), largest = (int32_t)M::r32(light + 0x160);
-    const int32_t want = (int32_t)M::r32(0x01A1311C);
-    if (smallest <= 0) smallest = (int32_t)M::r32(0x01A13114);
+    const int32_t want = (int32_t)M::r32(0x01A1331C);
+    if (smallest <= 0) smallest = (int32_t)M::r32(0x01A13314);
     if (largest <= 0) largest = want;
     const uint32_t wide = (uint32_t)held(want, (int32_t)M::r32(0x01991258)) - 10, high = (uint32_t)held(want, (int32_t)M::r32(0x0199125C)) - 10;
     const uint32_t cap = least((uint32_t)largest - 10, wide), cap_high = least((uint32_t)largest - 10, high);
     int32_t all = (int32_t)M::r32(light + 0x164);
-    if (all <= 0) all = (int32_t)M::r32(0x01A13174);
-    const float zero = d3_rf<M>(0x00771D68), one = d3_rf<M>(0x00771D6C), half = d3_rf<M>(0x00771D70);
+    if (all <= 0) all = (int32_t)M::r32(0x01A13374);
+    const float zero = d3_rf<M>(0x00771E28), one = d3_rf<M>(0x00771E2C), half = d3_rf<M>(0x00771E30);
     const uint32_t object = M::r32(info + 0x34);
     float closest = zero, strongest = zero, strongest2 = zero, alpha[2] = { zero, zero }, alpha2[2] = { zero, zero };
     uint32_t chosen = 0;
@@ -141,14 +141,14 @@ template <class M> void d3_ObjectShadow(ppu_context* ctx)
         const float s0 = d3_rf<M>(view + 0x40) * half * p0, s1 = d3_rf<M>(view + 0x44) * half * p1;
         const float closeness = pick(h0 - h1, h0, h1) * b.v[6] / deep, on_screen = pick(s0 - s1, s0, s1) * b.v[6] / deep;
         closest = pick(closest - closeness, closest, closeness);
-        const int32_t size = whole((double)(on_screen * d3_rf<M>(0x01A13124)));
+        const int32_t size = whole((double)(on_screen * d3_rf<M>(0x01A13324)));
         const uint32_t lowest = least(wide, (uint32_t)smallest);
         chosen = most(chosen, lowest > (uint32_t)size ? lowest : least(cap, (uint32_t)size));
         alpha[v] = alpha2[v] = one;
         if (object >> 9 & 1) {
             alpha[v] = faded<M>(ctx, size, smallest, all, one, zero);
-            const int32_t size2 = whole((double)((float)(double)(uint32_t)size * d3_rf<M>(0x01A13128)));
-            alpha2[v] = faded<M>(ctx, size2, (int32_t)M::r32(0x01A13118), (int32_t)M::r32(0x01A13178), one, zero);
+            const int32_t size2 = whole((double)((float)(double)(uint32_t)size * d3_rf<M>(0x01A13328)));
+            alpha2[v] = faded<M>(ctx, size2, (int32_t)M::r32(0x01A13318), (int32_t)M::r32(0x01A13378), one, zero);
         }
         strongest = pick(strongest - alpha[v], strongest, alpha[v]);
         strongest2 = pick(strongest2 - alpha2[v], strongest2, alpha2[v]);
@@ -158,7 +158,7 @@ template <class M> void d3_ObjectShadow(ppu_context* ctx)
 
     // Is there a shadow on what does not move, too?
     bool still = false;
-    if ((M::r32(light + 0x144) >> 23 & 1) && !M::r32(0x019BD78C) && (object >> 23 & 1) && seen)
+    if ((M::r32(light + 0x144) >> 23 & 1) && !M::r32(0x019BD98C) && (object >> 23 & 1) && seen)
         still = !dominant(M::r8(light + 0x158)) || ((object >> 19 & 1) && (object >> 27 & 1));
     Bounds wider = b;
     if (still && M::r32(0x0199BE94)) {
@@ -168,7 +168,7 @@ template <class M> void d3_ObjectShadow(ppu_context* ctx)
     }
     for (int i = 0; i < 7; i++) d3_wf<M>(f + 0x23C + i * 4, wider.v[i]);
 
-    const float weak = d3_rf<M>(0x00771D74);
+    const float weak = d3_rf<M>(0x00771E34);
     bool made = strongest > weak || (still && strongest2 > weak);
     if (made) {
         ctx->gpr[3] = light, ctx->gpr[4] = frame + 0x23C, ctx->gpr[5] = frame + 0x90;
@@ -185,10 +185,10 @@ template <class M> void d3_ObjectShadow(ppu_context* ctx)
     const float over = d3_rf<M>(light + 0x184), now = d3_rf<M>(self + 0x30);
     const float since = now - d3_rf<M>(info + 0xD0), gone = now - d3_rf<M>(info + 0xD4);
     double tiny;
-    const uint64_t bits = M::r64(0x00771D78);
+    const uint64_t bits = M::r64(0x00771E38);
     memcpy(&tiny, &bits, 8);
     if (!((double)over <= tiny)) {
-        const float most_sharp = d3_rf<M>(0x00771D80), curve = d3_rf<M>(light + 0x188), e = pick(most_sharp - curve, most_sharp, curve);
+        const float most_sharp = d3_rf<M>(0x00771E40), curve = d3_rf<M>(light + 0x188), e = pick(most_sharp - curve, most_sharp, curve);
         if (seen) {
             const float was = d3_rf<M>(it + 4);
             fade = held01(fma1(power<M>(ctx, pick(over - gone, gone, over) / over, one / e), one - was, was), one, zero);
@@ -238,7 +238,7 @@ template <class M> void d3_ObjectShadow(ppu_context* ctx)
             const uint32_t view = M::r32(other + 0x58);
             const float dx = d3_rf<M>(other + 0x4A4) - x, dy = d3_rf<M>(other + 0x4A8) - y, dz = d3_rf<M>(other + 0x4AC) - z;
             const float vx = d3_rf<M>(view + 0x370) - x, vy = d3_rf<M>(view + 0x374) - y, vz = d3_rf<M>(view + 0x378) - z;
-            float room = d3_rf<M>(other + 0x4B0) - r, reach = d3_rf<M>(f + 484) - d3_rf<M>(0x00771D84) - r;
+            float room = d3_rf<M>(other + 0x4B0) - r, reach = d3_rf<M>(f + 484) - d3_rf<M>(0x00771E44) - r;
             room = pick(room, room, zero), reach = pick(reach, reach, zero);
             if (fma1(dz, dz, fma1(dx, dx, dy * dy)) >= room * room || fma1(vz, vz, fma1(vx, vx, vy * vy)) >= reach * reach) continue;
             if (kept) break;
@@ -248,7 +248,7 @@ template <class M> void d3_ObjectShadow(ppu_context* ctx)
     }
 
     // The shadow on what does not move: the one kept from an earlier frame, or a new one.
-    const float factor = d3_rf<M>(0x01A13128), chosen_f = (float)(double)chosen;
+    const float factor = d3_rf<M>(0x01A13328), chosen_f = (float)(double)chosen;
     const uint32_t w_ = half_power((uint32_t)whole((double)(chosen_f * factor)));
     uint32_t h_ = half_power((uint32_t)whole((double)(chosen_f * factor / d3_rf<M>(f + 0x1A8))));
     h_ = least((uint32_t)whole((double)(factor * (float)(double)cap_high)), h_);

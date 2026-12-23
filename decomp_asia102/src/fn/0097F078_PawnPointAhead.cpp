@@ -13,7 +13,7 @@ template <class M> void d3_PawnPointAhead(ppu_context* ctx)
     const uint32_t s = (uint32_t)ctx->gpr[3], out = (uint32_t)ctx->gpr[4];
     const double dist = ctx->fpr[1];
     const auto f = [](uint32_t at) { return (double)d3_rf<M>(at); };
-    const double c0 = f(0x003AFC70);
+    const double c0 = f(0x003AFD70);
     ctx->gpr[3] = 0;
     if (dist < c0 || dist == c0) return;
     uint32_t t = M::r32(s + 0x13C8);
@@ -34,9 +34,9 @@ template <class M> void d3_PawnPointAhead(ppu_context* ctx)
     }
     double x = f(dir), y = f(dir + 4), z = f(dir + 8);
     const double len2 = madds(z, z, madds(x, x, muls(y, y)));
-    if (!(len2 < f(0x003AFC74) || len2 == f(0x003AFC74))) {
+    if (!(len2 < f(0x003AFD74) || len2 == f(0x003AFD74))) {
         if (z != c0) {
-            const double inv = rsqrt_newton::three(len2, f(0x003AFC78), f(0x003AFC7C));
+            const double inv = rsqrt_newton::three(len2, f(0x003AFD78), f(0x003AFD7C));
             x = muls(x, inv);
             y = muls(y, inv);
             z = muls(z, inv);

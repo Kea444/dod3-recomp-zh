@@ -10,7 +10,7 @@ using w3ad::bit;
 using w3ad::Frame;
 using w3ad::slot_code;
 
-enum : uint32_t { kPools = 0x01A24E8C };
+enum : uint32_t { kPools = 0x01A2508C };
 
 template <class M> inline void give_back(ppu_context* ctx, uint32_t p, uint32_t factory_at)
 {
@@ -66,8 +66,8 @@ template <class M> inline void release(ppu_context* ctx, uint32_t proxy)
         const uint32_t e = M::r32(M::r32(d + 4) + i * 4);
         if (!e) continue;
         const uint32_t code = slot_code<M>(e, 0x14);
-        if (code == 0x00708A1C) give_back<M>(ctx, e, 0x120);
-        else if (code == 0x00709EB4) give_back<M>(ctx, e, 0x130);
+        if (code == 0x00708ADC) give_back<M>(ctx, e, 0x120);
+        else if (code == 0x00709F74) give_back<M>(ctx, e, 0x130);
         else if (code != 0x00049D20) call_emitter<M>(ctx, code, e, proxy);
         d = M::r32(proxy + 0xA4);
     }
@@ -82,10 +82,10 @@ template <class M> inline void create(ppu_context* ctx, uint32_t proxy)
         const uint32_t e = M::r32(M::r32(d + 4) + i * 4);
         if (!e) continue;
         const uint32_t code = slot_code<M>(e, 0x10);
-        if (code == 0x007089A8) take_one<M>(ctx, e, 0x120);
-        else if (code == 0x00709E40) take_one<M>(ctx, e, 0x130);
-        else if (code == 0x0070ADD8 && !M::r32(e + 0x15C)) {
-            if (M::r32(0x01A12AE4))
+        if (code == 0x00708A68) take_one<M>(ctx, e, 0x120);
+        else if (code == 0x00709F00) take_one<M>(ctx, e, 0x130);
+        else if (code == 0x0070AE98 && !M::r32(e + 0x15C)) {
+            if (M::r32(0x01A12CE4))
                 if (const uint32_t mesh = M::r32(e + 0x14C)) M::w32(e + 0x15C, M::r32(M::r32(M::r32(M::r32(mesh + 0x3C)) + 0xE4)));
         } else call_emitter<M>(ctx, code, e, proxy);
         d = M::r32(proxy + 0xA4);
@@ -98,7 +98,7 @@ template <class M> inline void update(ppu_context* ctx, uint32_t command)
     Frame f(ctx, 0x80);
     const uint32_t proxy = M::r32(command + 4), data = M::r32(command + 8);
     uint32_t code = slot_code<M>(proxy, 0x74);
-    if (code == 0x00720FDC) release<M>(ctx, proxy);
+    if (code == 0x0072109C) release<M>(ctx, proxy);
     else {
         ctx->gpr[3] = proxy;
         d3_icall<M>(ctx, code);
@@ -106,7 +106,7 @@ template <class M> inline void update(ppu_context* ctx, uint32_t command)
     const uint32_t old = M::r32(proxy + 0xA4);
     if (old != data && old) {
         code = slot_code<M>(old, 4);
-        if (code == 0x0136CEBC) w3af::delete_data<M>(ctx, old);
+        if (code == 0x0136AD4C) w3af::delete_data<M>(ctx, old);
         else {
             ctx->gpr[3] = old;
             d3_icall<M>(ctx, code);
@@ -114,7 +114,7 @@ template <class M> inline void update(ppu_context* ctx, uint32_t command)
     }
     code = slot_code<M>(proxy, 0x38);
     M::w32(proxy + 0xA4, data);
-    if (code == 0x00720F2C) create<M>(ctx, proxy);
+    if (code == 0x00720FEC) create<M>(ctx, proxy);
     else {
         ctx->gpr[3] = proxy;
         d3_icall<M>(ctx, code);

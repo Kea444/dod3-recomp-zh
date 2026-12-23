@@ -33,7 +33,7 @@ template <class M> void d3_OctreeFilter(ppu_context* ctx)
         const uint32_t children = M::r32(node + 0xC);
         if (!children || child < 0) break;
         if (top) size = d3_rf<M>(bounds + 12);
-        size = size * d3_rf<M>(0x0025ACA0);
+        size = size * d3_rf<M>(0x0025ADA0);
         cx = d3v::fma1(child & 4 ? 1.0f : -1.0f, size, cx);
         cy = d3v::fma1(child & 2 ? 1.0f : -1.0f, size, cy);
         cz = d3v::fma1(child & 1 ? 1.0f : -1.0f, size, cz);

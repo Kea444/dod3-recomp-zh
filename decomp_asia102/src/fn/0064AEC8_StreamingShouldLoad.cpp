@@ -1,5 +1,5 @@
 // D3FN 0064AEC8 StreamingShouldLoad ret=r3 depth=2
-// ULevelStreamingAlwaysLoaded slot 0x124: bit 0x1000000 of its 0xAC when 005E55A8 (0199B880's word, 0) finds a thing
+// ULevelStreamingAlwaysLoaded slot 0x124: bit 0x00FFDE90 of its 0xAC when 005E55A8 (0199B880's word, 0) finds a thing
 // whose 0x434 -> 0x290 is set; else 1.
 #include "cpu/decomp.h"
 #include "d3/world_info.h"

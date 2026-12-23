@@ -18,8 +18,8 @@ template <class M> void d3_StickDirections(ppu_context* ctx)
     const auto sel = [](double t, double a, double b) { return t >= 0.0 ? a : b; };
     const uint32_t p = M::r32(s + 0x340);
     if (p && (M::r32(p + 0x480) >> 18 & 1)) {
-        const double zero = f(0x009D5B68), lo = f(0x009D5B78), hi = f(0x009D5B7C);
-        const uint64_t db = M::r64(0x009D5B70);
+        const double zero = f(0x009D4EA8), lo = f(0x009D4EB8), hi = f(0x009D4EBC);
+        const uint64_t db = M::r64(0x009D4EB0);
         double scale;
         memcpy(&scale, &db, 8);
         static const uint32_t kAxis[4][2] = { { 0x14C, 0x290 }, { 0x144, 0x294 }, { 0x148, 0x298 }, { 0x154, 0x29C } };
@@ -51,10 +51,10 @@ template <class M> void d3_StickDirections(ppu_context* ctx)
     d3_wf<M>(s + 0x29C, (float)ry);
     d3_wf<M>(s + 0x2DC, (float)right);
     d3_wf<M>(s + 0x2D8, (float)left);
-    const double one = f(0x009D5B7C);
+    const double one = f(0x009D4EBC);
     if (!(left < one || left == one)) M::w32(s + 0x2D8, 0x3F800000u);
     if (right > one) M::w32(s + 0x2DC, 0x3F800000u);
-    const double t1 = f(0x009D5B80), t2 = f(0x009D5B84);
+    const double t1 = f(0x009D4EC0), t2 = f(0x009D4EC4);
     M::w8(s + 0x270, ly < t1 ? 0 : 1);
     M::w8(s + 0x271, ly > t2 ? 0 : 1);
     M::w8(s + 0x272, lx > t2 ? 0 : 1);

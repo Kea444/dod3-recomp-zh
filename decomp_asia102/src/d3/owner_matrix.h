@@ -4,7 +4,7 @@
 #include "cpu/decomp.h"
 
 namespace d3em {
-enum : uint32_t { kSine = 0x019AD65C };     // 16384 floats
+enum : uint32_t { kSine = 0x019AD85C };     // 16384 floats
 
 inline float nmsub(float a, float c, float b)        // vnmsubfp: the rounded a*c - b with its sign turned
 {

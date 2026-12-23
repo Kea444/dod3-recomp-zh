@@ -16,7 +16,7 @@ template <class M> void d3_AddOrUpdatePoint(ppu_context* ctx)
     const uint32_t arr = (uint32_t)ctx->gpr[3], pt = (uint32_t)ctx->gpr[4], key = (uint32_t)ctx->gpr[8];
     const double a = ctx->fpr[1], b = ctx->fpr[2], c = ctx->fpr[3], d = ctx->fpr[4];
     const auto f = [](uint32_t at) { return (double)d3_rf<M>(at); };
-    const double near_p = f(0x002A6774), near_v = f(0x002A6778), k3 = f(0x002A677C);
+    const double near_p = f(0x002A6874), near_v = f(0x002A6878), k3 = f(0x002A687C);
     const double cdiff = fabs(subs(c, k3));
     double last = cdiff;    // what f1 holds
     const auto far_ = [&last](double x, double lim) {

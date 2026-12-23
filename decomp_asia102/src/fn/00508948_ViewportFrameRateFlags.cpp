@@ -27,13 +27,13 @@ template <class M> void d3_ViewportFrameRateFlags(ppu_context* ctx)
     uint32_t g = M::r32(0x01999164);
     ctx->gpr[3] = g;   // the original's r3 when it leaves here; set to 005E55A8's object below otherwise
     if (!M::r32(g + 0x4B0)) return;
-    uint32_t x = M::r32(0x01A12A74);
-    const uint32_t c = M::r32(0x01A12A80), b = M::r32(0x01A101A4);
+    uint32_t x = M::r32(0x01A12C74);
+    const uint32_t c = M::r32(0x01A12C80), b = M::r32(0x01A103A4);
     if (!(c < x)) x = c;
     const uint32_t big = x < b ? b : x;
-    double t = single((double)(int64_t)big * d(0x019AD610));
-    if (!(in < d(0x00508850) || in == d(0x00508850))) t = sel(subs(t, in), t, in);
-    const double c8 = f(0x00508858), c12 = f(0x0050885C), c16 = f(0x00508860), c20 = f(0x00508864);
+    double t = single((double)(int64_t)big * d(0x019AD810));
+    if (!(in < d(0x00508930) || in == d(0x00508930))) t = sel(subs(t, in), t, in);
+    const double c8 = f(0x00508938), c12 = f(0x0050893C), c16 = f(0x00508940), c20 = f(0x00508944);
     const double rate = sel(c8 - t, c8, divs(c12, t));
     bool player_free = false;
     if ((int32_t)M::r32(g + 0x4B8) > 0) {
@@ -51,7 +51,7 @@ template <class M> void d3_ViewportFrameRateFlags(ppu_context* ctx)
     const uint32_t o = (uint32_t)ctx->gpr[3];
     const auto below = [&](double lim) {
         if (rate > lim || rate == lim) return 0u;
-        return M::r32(0x019BD670) == 0 && M::r32(0x019BD764) == 0 && !player_free ? 1u : 0u;
+        return M::r32(0x019BD870) == 0 && M::r32(0x019BD964) == 0 && !player_free ? 1u : 0u;
     };
     g = M::r32(0x01999164);
     double v = f(M::r32(g + 0x4B0) + 0x40);

@@ -11,7 +11,7 @@ template <class M> void d3_ProxyVectorValue(ppu_context* ctx)
     const uint32_t p = (uint32_t)ctx->gpr[3], out = (uint32_t)ctx->gpr[5];
     const uint64_t name = ctx->gpr[4];
     for (uint32_t k = 0; k < 5; k++) {
-        if (name != M::r64(0x013694F0 + k * 8u)) continue;
+        if (name != M::r64(0x01367380 + k * 8u)) continue;
         const uint32_t from = p + 0x5C + k * 16u;
         float last = 0.0f;
         for (uint32_t j = 0; j < 16; j += 4) {

@@ -2,7 +2,7 @@
 // UE3's Sort (first, count) (1 caller) over pointers: an explicit stack of ranges, ranges of up to 8 by repeated
 // maximum selection, longer ones partitioned about their middle element (swapped to the front), the smaller side pushed
 // and the larger looped on, every exchange as the original makes it. Compare(x, y) is positive when y is special (no
-// 0x4DC, flag 0x4000000 of 0x4E0, its 8 -> 0x158 byte 3), else y's area less x's (0x4BC * 0x4C0, 32-bit products).
+// 0x4DC, flag 0x04000000 of 0x4E0, its 8 -> 0x158 byte 3), else y's area less x's (0x4BC * 0x4C0, 32-bit products).
 // The original copies a 256-byte zero stack (01A27820) into its frame first; the stack lives on the host here, as
 // nothing outside the frame sees it.
 #include "cpu/decomp.h"

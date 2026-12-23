@@ -73,7 +73,7 @@ template <class M>
 inline bool light_shared(ppu_context* ctx, uint64_t frame, uint32_t self, uint32_t vparams, uint32_t pparams, uint32_t vs, uint32_t ps,
                          uint32_t factory, uint32_t view)
 {
-    enum : uint32_t { kGuard = 0x01AD87F0, kState = 0x01AD87EC, kFloats = 0x0008D210 };
+    enum : uint32_t { kGuard = 0x01AD8970, kState = 0x01AD896C, kFloats = 0x0008D210 };
     if (!pparams || !vparams || (M::r16(pparams + 0x22) && !M::r8(kGuard))) return false;
     const uint32_t f = (uint32_t)frame;
     if (factory) base_pass::streams<M>(ctx, frame - 0x80, factory);
@@ -105,10 +105,10 @@ inline bool light_shared(ppu_context* ctx, uint64_t frame, uint32_t self, uint32
         mark = false;
     }
     bool shafts = false;
-    if (((M::r32(M::r32(view) + 0x18) | 1) & 8) && M::r32(0x01A13108) && M::r32(0x01A1313C) &&
+    if (((M::r32(M::r32(view) + 0x18) | 1) & 8) && M::r32(0x01A13308) && M::r32(0x01A1333C) &&
         ((M::r32(view + 0x524) >> 30 & 1) || !(M::r32(M::r32(self) + 0x144) >> 29 & 1))) {
         ctx->gpr[4] = f + 0xC0;
-        shafts = virt<M>(ctx, frame, M::r32(self), 0x68) && !(M::r32(self + 4) >> 31) && M::r32(0x01A24C90);
+        shafts = virt<M>(ctx, frame, M::r32(self), 0x68) && !(M::r32(self + 4) >> 31) && M::r32(0x01A24E90);
     }
     mark |= flag4<M>(pparams + 0x14, shafts);
     if (shafts && M::r16(pparams + 0x1A)) {
@@ -124,9 +124,9 @@ inline bool light_shared(ppu_context* ctx, uint64_t frame, uint32_t self, uint32
     const uint32_t rhi = M::r32(ps + 0x30);
     if (M::r16(pparams + 0x22)) {
         uint32_t tex;
-        if (M::r32(self + 4) >> 31) tex = M::r32(0x01A24AB8);
-        else if (M::r32(0x01A24C8C)) tex = M::r32(0x01A247F0 + (beyond<M>(view + 0x50C, id) ? 23 * 16 : 22 * 16) + 296);
-        else tex = M::r32(M::r32(0x01A1CBD0) + 20);
+        if (M::r32(self + 4) >> 31) tex = M::r32(0x01A24CB8);
+        else if (M::r32(0x01A24E8C)) tex = M::r32(0x01A249F0 + (beyond<M>(view + 0x50C, id) ? 23 * 16 : 22 * 16) + 296);
+        else tex = M::r32(M::r32(0x01A1CDD0) + 20);
         fade_sampler::set<M>(ctx, frame, rhi, M::r16(pparams + 0x20), M::r32(kState), tex, d3_rf<M>(kFloats), d3_rf<M>(kFloats + 4),
                              d3_rf<M>(kFloats + 4), 0);
     }
@@ -162,7 +162,7 @@ struct ShadowMap {
         kVertex = 120, kFog = 220, kScreen = 176,
         kPixel = 184, kColour = 0x180, kTwoSided = 0x178,
         kMode = 0x28, kBits = 0x2C, kColours = 0x2C, kFrame = 0x110, kStreams = 1,
-        kOff = 0x001B3914, kOn = 0x001B3910,
+        kOff = 0x001B3A14, kOn = 0x001B3A10,
     };
     template <class M> static void light(ppu_context* ctx, uint64_t frame, uint32_t policy, uint32_t view, uint32_t info, uint32_t vp, uint32_t pp, uint32_t vs, uint32_t ps, uint32_t element)
     {
@@ -193,7 +193,7 @@ struct SkyLight {
         kVertex = 112, kFog = 212, kScreen = 168,
         kPixel = 168, kColour = 0x170, kTwoSided = 0x168,
         kMode = 0x28, kBits = 0x2C, kColours = 0x2C, kFrame = 0x100, kStreams = 0,
-        kOff = 0x001B3914, kOn = 0x001B3910,
+        kOff = 0x001B3A14, kOn = 0x001B3A10,
     };
     /* 0033A5F4; 002684E0: nine numbers for each colour, turned round into seven rows of four */
     template <class M> static void light(ppu_context* ctx, uint64_t frame, uint32_t policy, uint32_t view, uint32_t info, uint32_t, uint32_t pp, uint32_t, uint32_t ps, uint32_t element)
@@ -293,7 +293,7 @@ template <class M, class P> inline void set_shared(ppu_context* ctx, uint32_t po
         if (zero) use = 0;
     }
     if (use >= 1 && use <= 8) base_pass::blend_for<M>(ctx, frame, use, bits);
-    else if (use != mode) base_pass::blend<M>(ctx, frame, 0x01AD8818, 0x0165BD34, 0x01AD8830);
+    else if (use != mode) base_pass::blend<M>(ctx, frame, 0x01AD8998, 0x016595B4, 0x01AD89B0);
 
     if (P::kStreams) base_pass::streams<M>(ctx, frame, factory);
     P::template shared<M>(ctx, frame, policy, view);
@@ -315,7 +315,7 @@ template <class M> inline void factory_mesh(ppu_context* ctx, uint64_t frame, ui
     ctx->gpr[5] = mesh;
     ctx->gpr[6] = index;
     ctx->gpr[7] = view;
-    if (code == 0x00251938) D3_CALL(M, ctx, 00251A38);
+    if (code == 0x00251A38) D3_CALL(M, ctx, 00251A38);
     else d3_icall<M>(ctx, code);
 }
 
@@ -347,7 +347,7 @@ inline void draw_pass(ppu_context* ctx, uint64_t frame, uint32_t policy, uint32_
     P::template light<M>(ctx, frame, policy, view, info, vs ? vs + 108 : 0, !plain && ps ? ps + 108 : 0, vs, ps, element);
     ps = M::r32(policy + 0x1C);
     if (M::r32(policy + P::kColours) >> 31) {
-        enum : uint32_t { kBlack = 0x01A0C2F8 };        /* 0, 0, 0, 1 */
+        enum : uint32_t { kBlack = 0x01A0C4F8 };        /* 0, 0, 0, 1 */
         bool mark = pxc::set<M>(ps + P::kColour, 16, info ? info + 0x98 : (uint32_t)kBlack);
         mark |= pxc::set<M>(ps + P::kColour + 4, 16, info ? info + 0xA8 : (uint32_t)kBlack);
         if (mark) pxc::mark<M>();
@@ -434,7 +434,7 @@ template <class M, class P> inline void draw_element(ppu_context* ctx, uint32_t 
  * the light { light, bit 31: ... }, three words for its light): makes the policy on the stack and draws the mesh. */
 template <class M> inline void draw_sky_lit(ppu_context* ctx, uint32_t d, uint32_t x, uint32_t y, uint32_t words)
 {
-    enum : uint32_t { kVertexType = 0x01AE5938, kPixelTypeColour = 0x01AE5D28, kPixelType = 0x01AE5C80 };
+    enum : uint32_t { kVertexType = 0x01AE5AB8, kPixelTypeColour = 0x01AE5EA8, kPixelType = 0x01AE5E00 };
     const uint64_t sp = ctx->gpr[1], frame = sp - 0x1B0;
     const uint32_t f = (uint32_t)frame, policy = f + 0xCC;
     ctx->gpr[1] = frame;

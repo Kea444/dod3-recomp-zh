@@ -17,9 +17,9 @@ using d3em::slot_code;
 
 enum : uint32_t {
     kEngine = 0x0199B880,           // a pointer
-    kTickTime = 0x00784040,         // floats: 0, 1
-    kDetail = 0x01A12D8C,
-    kPending = 0x01A24DC0,          // a set of components
+    kTickTime = 0x00784100,         // floats: 0, 1
+    kDetail = 0x01A12F8C,
+    kPending = 0x01A24FC0,          // a set of components
 };
 
 // A result that is no number, as the PPC makes it: the first operand that is none, else the positive default (x86's is
@@ -29,7 +29,7 @@ inline float ppc_nan(float a, float b)
     uint32_t u = 0x7FC00000;
     if (a != a) memcpy(&u, &a, 4);
     else if (b != b) memcpy(&u, &b, 4);
-    u |= 0x00400000;
+    u |= 0x00400100;
     float r;
     memcpy(&r, &u, 4);
     return r;
@@ -151,8 +151,8 @@ template <class M> void d3_ParticleComponentTick(ppu_context* ctx)
         }
         ctx->gpr[3] = comp;
         D3_CALL(M, ctx, 0074E760);
-        if (M::r32(0x019BD6BC) || !comp) {
-            ctx->gpr[3] = M::r32(0x019BD6BC);
+        if (M::r32(0x019BD8BC) || !comp) {
+            ctx->gpr[3] = M::r32(0x019BD8BC);
             return;
         }
         return add_pending<M>(ctx, comp, frame + 0xB8, frame + 0xC4);
@@ -163,7 +163,7 @@ template <class M> void d3_ParticleComponentTick(ppu_context* ctx)
         float hide = d3_rf<M>(comp + 0x258);
         const float of_template = d3_rf<M>(tmpl + 0xAC);
         hide = hide - of_template >= 0.0f ? hide : of_template;
-        if (!(hide <= zero) && !(d3_rf<M>(comp + 0x264) <= hide) && M::r32(0x019BD6DC)) {
+        if (!(hide <= zero) && !(d3_rf<M>(comp + 0x264) <= hide) && M::r32(0x019BD8DC)) {
             ctx->gpr[3] = M::r32(kEngine);
             D3_CALL(M, ctx, 00645320);
             const double now = ctx->fpr[1];
@@ -177,7 +177,7 @@ template <class M> void d3_ParticleComponentTick(ppu_context* ctx)
             }
         }
         const float since = (float)((double)d3_rf<M>(comp + 0x28C) + given);
-        const uint32_t lods = M::r32(0x019BD6DC);
+        const uint32_t lods = M::r32(0x019BD8DC);
         d3_wf<M>(comp + 0x28C, since);
         if (lods == 1 && M::r32(0x0199BEA8) == 1) {
             if (!(since <= d3_rf<M>(tmpl + 0x74))) {
@@ -260,7 +260,7 @@ template <class M> void d3_ParticleComponentTick(ppu_context* ctx)
         const uint32_t vtable = M::r32(inst);
         const uint64_t suppress = bit(M::r32(comp + 0x224), 29);
         const uint32_t code = slot_code<M>(vtable, 0x20);
-        if (code == 0x00724A50) d3em::emitter_tick<M>(ctx, inst, (double)dt, suppress);
+        if (code == 0x00724B10) d3em::emitter_tick<M>(ctx, inst, (double)dt, suppress);
         else {
             ctx->gpr[3] = inst;
             ctx->gpr[5] = suppress;
@@ -274,7 +274,7 @@ template <class M> void d3_ParticleComponentTick(ppu_context* ctx)
         const uint32_t vtable = M::r32(inst);
         const uint64_t suppress = bit(M::r32(comp + 0x224), 29);
         const uint32_t code = slot_code<M>(vtable, 0xC4);
-        if (code == 0x0072960C && (int32_t)M::r32(M::r32(inst + kInstLod) + 0x94) <= 0) continue;        // no event modules
+        if (code == 0x007296CC && (int32_t)M::r32(M::r32(inst + kInstLod) + 0x94) <= 0) continue;        // no event modules
         ctx->gpr[3] = inst;
         ctx->gpr[5] = suppress;
         ctx->fpr[1] = dt;
@@ -295,10 +295,10 @@ template <class M> void d3_ParticleComponentTick(ppu_context* ctx)
                 tell = (uint32_t)ctx->gpr[3] == 0;
             }
             if (tell) {
-                const uint32_t name = M::r32(0x01A16664);
+                const uint32_t name = M::r32(0x01A16864);
                 M::w32(frame + 0xB4, comp);
                 vtable = M::r32(comp);
-                const uint32_t number = M::r32(0x01A16668);
+                const uint32_t number = M::r32(0x01A16868);
                 const uint32_t code = slot_code<M>(vtable, 0x104);
                 ctx->gpr[3] = comp;
                 ctx->gpr[4] = (uint64_t)name << 32 | number;
@@ -335,7 +335,7 @@ template <class M> void d3_ParticleComponentTick(ppu_context* ctx)
             if (!takes_part(inst)) continue;
             const uint32_t code = slot_code<M>(M::r32(inst), 0x44);
             uint32_t from = inst + kInstBox;
-            if (code != 0x00725A64) {
+            if (code != 0x00725B24) {
                 from = frame + 0x19C;
                 ctx->gpr[3] = from;
                 ctx->gpr[4] = inst;
@@ -383,8 +383,8 @@ template <class M> void d3_ParticleComponentTick(ppu_context* ctx)
         D3_CALL(M, ctx, 00750BE0);
         flags = M::r32(comp + 0x224);
     }
-    if (bit(flags, 19) || M::r32(0x019BD6BC) || !comp) {
-        ctx->gpr[3] = bit(flags, 19) ? 1 : M::r32(0x019BD6BC);
+    if (bit(flags, 19) || M::r32(0x019BD8BC) || !comp) {
+        ctx->gpr[3] = bit(flags, 19) ? 1 : M::r32(0x019BD8BC);
         return;
     }
     add_pending<M>(ctx, comp, frame + 0xB0, frame + 0xBC);

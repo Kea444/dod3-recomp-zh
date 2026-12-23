@@ -21,13 +21,13 @@ template <class M> void d3_PhysicsAssetBox(ppu_context* ctx)
         for (int i = 0; i < 3; i++) s[i] = s[i] * (d3_rf<M>(owner + 0x70 + (uint32_t)i * 4) * o);
     }
     Box all = {{0, 0, 0, 0}, {0, 0, 0, 0}, false};
-    const float near_enough = d3_rf<M>(0x006756F8);
+    const float near_enough = d3_rf<M>(0x006757B8);
     if (!(fabsf(s[0] - s[1]) >= near_enough) && !(fabsf(s[1] - s[2]) >= near_enough)) {
         if (M::r32(comp + 0x3A8) >> 27 & 1) return D3_LIFTED(M, ctx, 006757C8);
         const int32_t count = (int32_t)M::r32(asset + 0x88);
         if (count > 0) {
             const uint32_t list = M::r32(asset + 0x84), bodies = M::r32(asset + 0x3C);
-            const V4 one = v4_ldsplat<M>(0x00675700), tiny = v4_ldsplat<M>(0x006756FC), half = v4_ldsplat<M>(0x00675704);
+            const V4 one = v4_ldsplat<M>(0x006757C0), tiny = v4_ldsplat<M>(0x006757BC), half = v4_ldsplat<M>(0x006757C4);
             M44 world;
             V4u wm = {0, 0, 0, 0};
             uint32_t mesh = 0;
@@ -64,11 +64,11 @@ template <class M> void d3_PhysicsAssetBox(ppu_context* ctx)
                         if (!have_world) {
                             have_world = true;
                             for (uint32_t r = 0; r < 4; r++) world.r[r] = v4_ld<M>(comp + 0x90 + r * 16);
-                            wm = (V4u)v4_ld<M>(0x01A57110);
+                            wm = (V4u)v4_ld<M>(0x01A57310);
                         }
                         m = bone_matrix<M>(atom[i], world, wm);
                     } else {
-                        for (uint32_t r = 0; r < 4; r++) m.r[r] = v4_ld<M>(0x01A0C4C0 + r * 16);
+                        for (uint32_t r = 0; r < 4; r++) m.r[r] = v4_ld<M>(0x01A0C6C0 + r * 16);
                     }
                     if (fabsf(det3(m)) <= near_enough) continue;
                     unit_axes(m, one, tiny, half);

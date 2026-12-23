@@ -16,7 +16,7 @@ template <class M> inline void copy(uint32_t to, uint32_t from) { M::w32(to, M::
 template <class M> void d3_TrailFillVertices(ppu_context* ctx)
 {
     const uint32_t self = (uint32_t)ctx->gpr[3], desc = (uint32_t)ctx->gpr[4];
-    const uint32_t kc = 0x0071F728;                           // 1, 0, 2, 3, -2
+    const uint32_t kc = 0x0071F7E8;                           // 1, 0, 2, 3, -2
     const float one = d3_rf<M>(kc);
     const int32_t half = (int32_t)M::r32(desc + 4) / 2;
     const float step = one / (float)(double)(int64_t)half;

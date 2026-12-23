@@ -92,7 +92,7 @@ template <class M> void d3_ShadowView(ppu_context* ctx)
 
     // The corners, seen from the light: 4 * (the smaller x?) + 2 * (y?) + (z?).
     const V4 lo = {ox - ex, oy - ey, oz - ez, 0}, hi = {ox + ex, oy + ey, oz + ez, 0};
-    const float f0 = d3_rf<M>(0x00768480), one = d3_rf<M>(0x00768484);
+    const float f0 = d3_rf<M>(0x00768540), one = d3_rf<M>(0x00768544);
     const float fx = d3_rf<M>(proj), fy = d3_rf<M>(proj + 4), fz = d3_rf<M>(proj + 8), fw = d3_rf<M>(proj + 12);
     const Matrix l = get<M>(light);
     d3v::V3 dir = d3v::rd3<M>(axis);
@@ -121,12 +121,12 @@ template <class M> void d3_ShadowView(ppu_context* ctx)
             memcpy(out[j], &a, 16), memcpy(out[j] + 4, &b, 16);
         }
     }
-    d3v::safe_normal(one, d3_rf<M>(0x00768488), d3_rf<M>(0x0076848C), d3_rf<M>(0x00768490), dir);
+    d3v::safe_normal(one, d3_rf<M>(0x00768548), d3_rf<M>(0x0076854C), d3_rf<M>(0x00768550), dir);
 
     // The tightest rectangle.
     const Constants k = constants<M>();
     const float d[3] = { dir.x, dir.y, dir.z };
-    const bool middle = M::r32(0x01A13140) == 0;
+    const bool middle = M::r32(0x01A13340) == 0;
     Best t = { k.big, 0, 0, {}, {}, 0, 0, false };
     {
         V8 x, y, z;
@@ -151,7 +151,7 @@ template <class M> void d3_ShadowView(ppu_context* ctx)
         ctx->gpr[3] = 0;
         return;
     }
-    const V4 z = v4_ld<M>(0x01A57100);
+    const V4 z = v4_ld<M>(0x01A57300);
     for (int i = 0; i < 4; i++) fit.r[i] = v4_fix(fit.r[i]);
     Matrix c;
     for (int i = 0; i < 4; i++) c.r[i] = row(l.r[i], fit, z);
@@ -159,13 +159,13 @@ template <class M> void d3_ShadowView(ppu_context* ctx)
     // The depths of the subject's box there, and the matrices that take them to 0..1.
     V4 low, high;
     turn(lo, hi, c, z, low, high);
-    const float two = d3_rf<M>(0x00768498), limit = d3_rf<M>(0x00768494), deepest = high[2];
+    const float two = d3_rf<M>(0x00768558), limit = d3_rf<M>(0x00768554), deepest = high[2];
     const float start = nearest - low[2] >= 0.0f ? nearest : low[2];
     const float end0 = start + reach, end = end0 - limit >= 0.0f ? limit : end0;
     const float s = __builtin_fmaf(fz, deepest, fw), s_end = __builtin_fmaf(fz, end, fw);
     V4 base[4];
     {
-        V4 a = v4_ld<M>(0x007684A0), b = v4_ld<M>(0x007684C0);
+        V4 a = v4_ld<M>(0x00768560), b = v4_ld<M>(0x00768580);
         a[3] = fx, b[3] = fy;
         for (int i = 0; i < 4; i++) base[i] = v4_madd(V4_SPLAT(c.r[i], 1), b, v4_madd(V4_SPLAT(c.r[i], 0), a, z));
     }

@@ -11,7 +11,7 @@ template <class M> void d3_PawnApproachValue(ppu_context* ctx)
     using P = fp::Ppc;
     // r3 stays the pawn (slot 0x5E8's r3 after it is called); f1 is the old value when it becomes the target, the new
     // one when it moves, the timer as read (or as counted down) when close, else what slot 0x5E8 leaves
-    const uint32_t p = (uint32_t)ctx->gpr[3], k = 0x0093803C;
+    const uint32_t p = (uint32_t)ctx->gpr[3], k = 0x00937364;
     const float target = d3_rf<M>(p + 0x1090), cur = d3_rf<M>(p + 0x108C);
     const float diff = fabsf(P::sub(target, cur));
     if (diff > d3_rf<M>(k) || diff == d3_rf<M>(k)) {

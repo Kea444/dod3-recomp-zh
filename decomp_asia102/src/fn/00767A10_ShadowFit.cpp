@@ -18,7 +18,7 @@ template <class M> void d3_ShadowFit(ppu_context* ctx)
     const int32_t np = (int32_t)M::r32(hull + 0x64), ne = (int32_t)M::r32(pairs + 0x34);
     if (ne <= 0) {
         ctx->gpr[3] = 0;
-        ctx->fpr[1] = d3_rf<M>(0x007678C0);
+        ctx->fpr[1] = d3_rf<M>(0x00767980);
         return;
     }
     if (np > 64) {
@@ -30,7 +30,7 @@ template <class M> void d3_ShadowFit(ppu_context* ctx)
     float px[64], py[64], pz[64];
     for (int32_t i = 0; i < np; i++)
         px[i] = d3_rf<M>(points + i * 12), py[i] = d3_rf<M>(points + i * 12 + 4), pz[i] = d3_rf<M>(points + i * 12 + 8);
-    const bool middle = M::r32(0x01A13140) == 0;
+    const bool middle = M::r32(0x01A13340) == 0;
     Best t = { k.big, 0, 0, {}, {}, 0, 0, false };
     for (int32_t first = 0; first < ne; first += 8) {
         const int n = ne - first < 8 ? ne - first : 8;

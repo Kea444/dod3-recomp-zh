@@ -9,9 +9,9 @@ namespace {
 enum : uint32_t {
     kFill = 0x0199E71C,
     kCull = 0x0199E728,
-    kCulls = 0x01A2A7D8,        // is anything culled; then (16 bits) which side
-    kBias = 0x01A12AF8,         // added to every depth bias
-    kSmall = 0x008B266C,        // in the code: the smallest bias that counts, and what it is multiplied with
+    kCulls = 0x01A2A9D8,        // is anything culled; then (16 bits) which side
+    kBias = 0x01A12CF8,         // added to every depth bias
+    kSmall = 0x008B272C,        // in the code: the smallest bias that counts, and what it is multiplied with
 };
 }  // namespace
 

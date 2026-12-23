@@ -15,7 +15,7 @@ template <class M> inline float msub(float a, float c, float b) { return (float)
 
 template <class M> inline void element(ppu_context* ctx, uint32_t self, uint32_t shader_obj, uint32_t mesh, uint32_t index, uint32_t view)
 {
-    enum : uint32_t { kConst = 0x00FC62C0 };            /* in the code: 1, -1, 0 */
+    enum : uint32_t { kConst = 0x00FC4150 };            /* in the code: 1, -1, 0 */
     const uint64_t frame = ctx->gpr[1] - 0x130;
     const uint32_t f = (uint32_t)frame;
     const uint32_t list = M::r32(mesh + 0xB0), factory = M::r32(mesh + 0xF0);
@@ -51,7 +51,7 @@ template <class M> inline void element(ppu_context* ctx, uint32_t self, uint32_t
     }
 }
 
-enum : uint32_t { kOldBones = 0x01A24810 + 0xA8 };      /* set: the bones of earlier frames are kept (never, it seems) */
+enum : uint32_t { kOldBones = 0x01A24A10 + 0xA8 };      /* set: the bones of earlier frames are kept (never, it seems) */
 
 /* False: they are, and nothing is done yet. */
 template <class M> inline bool bones(ppu_context* ctx, uint32_t self, uint32_t shader_obj, uint32_t factory)

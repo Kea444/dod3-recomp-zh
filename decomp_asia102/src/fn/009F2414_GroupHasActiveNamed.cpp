@@ -14,7 +14,7 @@ template <class M> void d3_GroupHasActiveNamed(ppu_context* ctx)
     const uint32_t fr = (uint32_t)(sp - 0x90);
     ctx->gpr[1] = fr;
     ctx->gpr[3] = fr + 0x70;
-    ctx->gpr[4] = 0x0159F9E0;
+    ctx->gpr[4] = 0x0159D4C0;
     ctx->gpr[5] = 1;
     D3_CALL(M, ctx, 0007F0EC);
     ctx->gpr[1] = sp;

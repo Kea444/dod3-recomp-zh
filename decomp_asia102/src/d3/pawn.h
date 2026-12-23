@@ -14,9 +14,9 @@ namespace d3pawn {
 enum : uint32_t {
     kGWorld = 0x0199B880,
     kSkelMeshClass = 0x0199B05C,      // USkeletalMeshComponent's class
-    kGamePawnClass = 0x019A72B8,      // ASqex03GamePawn's
-    kInstallationClass = 0x019A7880,  // ASqex03GameInstallation's
-    kSin = 0x019AD65C,                // GMath's sine table, 16384 floats
+    kGamePawnClass = 0x019A7278,      // ASqex03GamePawn's
+    kInstallationClass = 0x019A7840,  // ASqex03GameInstallation's
+    kSin = 0x019AD85C,                // GMath's sine table, 16384 floats
     kZeroF = 0x0008B6F0,
 };
 
@@ -65,15 +65,15 @@ template <class M> inline V4 bone_place(uint32_t mesh, uint32_t bone)
         if (bone < M::r32(mesh + 0x2A4)) {
             const uint32_t b = M::r32(M::r32(mesh + 0x2A0) + bone * 4);
             if (b != 0xFFFFFFFFu && (int32_t)b < (int32_t)M::r32(parent + 0x254)) atom = M::r32(parent + 0x250) + b * 32;
-            else return v4_ld<M>(0x01A0C4F0);
-        } else return v4_ld<M>(0x01A0C4F0);
+            else return v4_ld<M>(0x01A0C6F0);
+        } else return v4_ld<M>(0x01A0C6F0);
     } else {
         const uint32_t n = M::r32(mesh + 0x254);
-        if (n == 0 || bone >= n) return v4_ld<M>(0x01A0C4F0);      // the matrix without a bone
+        if (n == 0 || bone >= n) return v4_ld<M>(0x01A0C6F0);      // the matrix without a bone
         atom = M::r32(mesh + 0x250) + bone * 32;
     }
-    const V4 zero = v4_ld<M>(0x01A57100);
-    const V4 t = v4_sel(v4_ld<M>(atom + 16), v4_ld<M>(0x015FBED0), (V4u)v4_ld<M>(0x01A57110));
+    const V4 zero = v4_ld<M>(0x01A57300);
+    const V4 t = v4_sel(v4_ld<M>(atom + 16), v4_ld<M>(0x015F99B0), (V4u)v4_ld<M>(0x01A57310));
     V4 r = v4_madd(V4_SPLAT(t, 0), v4_ld<M>(mesh + 0x90), zero);
     r = v4_madd(V4_SPLAT(t, 1), v4_ld<M>(mesh + 0xA0), r);
     r = v4_madd(V4_SPLAT(t, 2), v4_ld<M>(mesh + 0xB0), r);
@@ -95,7 +95,7 @@ template <class M> inline d3v::V3 part_place(uint32_t p, uint32_t k)
     const auto sine = [](uint32_t a) { return d3_rf<M>(kSin + (a & 0xFFFC)); };
     const float sr = sine(roll), cp = sine(pitch + 16384), sp = sine(pitch), cr = sine(roll + 16384), sy = sine(yaw), cy = sine(yaw + 16384);
     const float spsr = sp * sr, crsp = cr * sp;
-    const float bx = d3_rf<M>(0x01A0C494), by = d3_rf<M>(0x01A0C498), bz = d3_rf<M>(0x01A0C49C);
+    const float bx = d3_rf<M>(0x01A0C694), by = d3_rf<M>(0x01A0C698), bz = d3_rf<M>(0x01A0C69C);
     const float x0 = fma1(ox, cp * cy, bx), y0 = fma1(ox, cp * sy, by), z0 = fma1(ox, sp, -(cp * sr * oy));
     const float zx = -fma1(crsp, cy, sr * sy), zy = fma1(cy, sr, -(crsp * sy));
     const float x1 = fma1(oz, zx, x0), y1 = fma1(oz, zy, y0), z1 = fma1(oz, cp * cr, z0);

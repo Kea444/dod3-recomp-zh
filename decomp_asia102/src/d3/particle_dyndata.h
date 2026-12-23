@@ -401,9 +401,9 @@ template <class M> inline bool mesh_replay(ppu_context* ctx, uint32_t inst, uint
 template <class M> inline bool fill_replay(ppu_context* ctx, uint32_t inst, uint32_t out)
 {
     const uint32_t code = slot_code<M>(inst, 0xD8);
-    if (code == 0x0072A588) return sprite_replay<M>(ctx, inst, out);
-    if (code == 0x0072AD50) return subuv_replay<M>(ctx, inst, out);
-    if (code == 0x0072CA68) return mesh_replay<M>(ctx, inst, out);
+    if (code == 0x0072A648) return sprite_replay<M>(ctx, inst, out);
+    if (code == 0x0072AE10) return subuv_replay<M>(ctx, inst, out);
+    if (code == 0x0072CB28) return mesh_replay<M>(ctx, inst, out);
     ctx->gpr[3] = inst;
     ctx->gpr[4] = out;
     d3_icall<M>(ctx, code);
@@ -426,7 +426,7 @@ template <class M> inline bool required(uint32_t inst, uint32_t lod)
 template <class M> inline bool is_required(ppu_context* ctx, uint32_t inst, uint32_t lod)
 {
     const uint32_t code = slot_code<M>(inst, 0xA4);
-    if (code == 0x00729584) return required<M>(inst, lod);
+    if (code == 0x00729644) return required<M>(inst, lod);
     ctx->gpr[3] = inst;
     ctx->gpr[4] = lod;
     d3_icall<M>(ctx, code);
@@ -450,14 +450,14 @@ template <class M> inline uint32_t sprite_data(ppu_context* ctx, uint32_t inst, 
     if (!is_required<M>(ctx, inst, lod)) return 0;
     const uint32_t p = app_malloc<M>(ctx, subuv ? 308 : 292);
     if (p) {
-        M::w32(p, subuv ? 0x016D0228 : 0x016D01C8);
+        M::w32(p, subuv ? 0x016CDAA8 : 0x016CDA48);
         M::w32(p + 4, M::r32(p + 4) & 0x7FFFFFFF);
         copy<M, 4>(p + 8, M::r32(lod + 0x44) + 0xB4);
         M::fill(p + 0xC, 0, 0xC);
         M::fill(p + 0x58, 0, 0x14);
         M::w32(p + 0x6C, M::r32(p + 0x6C) & 0x7FFFFFFF);
         M::w32(p + 0x7C, 0);
-        M::w32(p + 0x80, subuv ? 0x016D0218 : 0x016D01B8);
+        M::w32(p + 0x80, subuv ? 0x016CDA98 : 0x016CDA38);
         M::fill(p + 0x84, 0, 0x2C);
         for (int i = 0; i < 3; i++) M::w32(p + 0xB0 + 4 * i, 0x3F800000);
         M::fill(p + 0xBC, 0, 0x19);
@@ -491,7 +491,7 @@ template <class M> inline uint32_t sprite_data(ppu_context* ctx, uint32_t inst, 
 enum : uint32_t {
     kMeshTypeClass = 0x0199C0C8,        // UParticleModuleTypeDataMesh's class, 0 until it is made
     kMeshPhysXClass = 0x0199C0D0,       // UParticleModuleTypeDataMeshPhysX's
-    kAxisNumbers = 0x0070A898,          // doubles 0, 1, -1
+    kAxisNumbers = 0x0070A958,          // doubles 0, 1, -1
 };
 template <class M> inline bool is_a(uint32_t object, uint32_t cls)
 {
@@ -503,13 +503,13 @@ template <class M> inline bool is_a(uint32_t object, uint32_t cls)
 // 0070A070, r1 as its caller has it
 template <class M> inline void make_mesh_data(ppu_context* ctx, uint32_t p, uint32_t req)
 {
-    M::w32(p, 0x016D0328);
+    M::w32(p, 0x016CDBA8);
     M::w32(p + 4, M::r32(p + 4) & 0x7FFFFFFF);
     copy<M, 4>(p + 8, req + 0xB4);
     M::fill(p + 0xC, 0, 0xC);
     M::fill(p + 0x58, 0, 0x14);
     M::w32(p + 0x6C, M::r32(p + 0x6C) & 0x7FFFFFFF);
-    M::w32(p + 0x7C, 0x016D02A4);
+    M::w32(p + 0x7C, 0x016CDB24);
     M::fill(p + 0x80, 0, 0x2C);
     for (int i = 0; i < 3; i++) M::w32(p + 0xAC + 4 * i, 0x3F800000);
     M::fill(p + 0xB8, 0, 0x19);
@@ -535,7 +535,7 @@ template <class M> inline void make_mesh_data(ppu_context* ctx, uint32_t p, uint
     const uint32_t info = M::r32(M::r32(M::r32(M::r32(0x0199B880) + 0x50) + 0x3C));
     if (!info) return;
     const uint32_t flags = M::r32(info + 0x330);
-    if ((bit(flags, 22) || bit(flags, 21)) && M::r32(0x01A12DC4)) M::w32(p + 0x168, M::r32(p + 0x168) & ~0x40000000u);
+    if ((bit(flags, 22) || bit(flags, 21)) && M::r32(0x01A12FC4)) M::w32(p + 0x168, M::r32(p + 0x168) & ~0x40000000u);
 }
 
 // 0070A590, r1 as its caller has it: the materials of a mesh's parts, into the array at `out`, and each once into the
@@ -669,9 +669,9 @@ template <class M> inline uint32_t mesh_data(ppu_context* ctx, uint32_t inst, ui
 template <class M> inline uint32_t dynamic_data(ppu_context* ctx, uint32_t inst, uint64_t sel)
 {
     const uint32_t code = slot_code<M>(inst, 0xA8);
-    if (code == 0x00729F18) return sprite_data<M>(ctx, inst, sel, false);
-    if (code == 0x0072A858) return sprite_data<M>(ctx, inst, sel, true);
-    if (code == 0x0072C558) return mesh_data<M>(ctx, inst, sel);
+    if (code == 0x00729FD8) return sprite_data<M>(ctx, inst, sel, false);
+    if (code == 0x0072A918) return sprite_data<M>(ctx, inst, sel, true);
+    if (code == 0x0072C618) return mesh_data<M>(ctx, inst, sel);
     ctx->gpr[3] = inst;
     ctx->gpr[4] = sel;
     d3_icall<M>(ctx, code);
@@ -691,7 +691,7 @@ template <class M> inline uint32_t create_data(ppu_context* ctx, uint32_t comp)
 {
     Frame frame(ctx, 0xE0);
     const uint32_t p = app_malloc<M>(ctx, 44);
-    M::w32(p, 0x016D0548);
+    M::w32(p, 0x016CDDC8);
     M::fill(p + 4, 0, 0x10);
     if (const uint32_t tmpl = M::r32(comp + 0x1D8)) {
         const float x = d3_rf<M>(tmpl + 0xB8), y = d3_rf<M>(tmpl + 0xBC), z = d3_rf<M>(tmpl + 0xC0);
@@ -800,7 +800,7 @@ template <class M> inline void pending(ppu_context* ctx, uint32_t set)
                 }
                 if (bit(flags, 24)) {
                     const uint32_t code = slot_code<M>(comp, 0x2EC);
-                    if (code == 0x00783ABC) update_data<M>(ctx, comp, proxy);
+                    if (code == 0x00783B7C) update_data<M>(ctx, comp, proxy);
                     else {
                         ctx->gpr[3] = comp;
                         ctx->gpr[4] = proxy;

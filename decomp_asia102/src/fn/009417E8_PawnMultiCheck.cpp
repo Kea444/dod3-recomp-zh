@@ -9,7 +9,7 @@
 
 template <class M> void d3_PawnMultiCheck(ppu_context* ctx)
 {
-    enum : uint32_t { kK = 0x009424B0, kWorld = 0x0199B880, kHit = 76 };
+    enum : uint32_t { kK = 0x009417D0, kWorld = 0x0199B880, kHit = 76 };
     const uint64_t self = ctx->gpr[3], source = ctx->gpr[9], last = ctx->gpr[10];
     const uint32_t stack = (uint32_t)ctx->gpr[4], end = (uint32_t)ctx->gpr[5], start = (uint32_t)ctx->gpr[6];
     const uint64_t extent = ctx->gpr[7], flags64 = ctx->gpr[8];
@@ -75,7 +75,7 @@ template <class M> void d3_PawnMultiCheck(ppu_context* ctx)
             ctx->gpr[3] = hits;
             ctx->gpr[4] = n;
             ctx->gpr[5] = kHit;
-            ctx->gpr[6] = 0x01946C20;                   // by time; of two alike, the one that starts inside
+            ctx->gpr[6] = 0x01946C18;                   // by time; of two alike, the one that starts inside
             D3_CALL(M, ctx, 000600E4);
         }
         const uint32_t size = n * kHit;

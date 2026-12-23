@@ -11,8 +11,8 @@ D3_LIFTED_DECL(00605068);
 
 namespace {
 enum : uint32_t {
-    kSide = 0x00604F98,         // in the code, never written: what the facing constant is, flipped or not
-    kFloats = 0x003A9A80,       // 0, 1, 1e-8, 0.5
+    kSide = 0x00605058,         // in the code, never written: what the facing constant is, flipped or not
+    kFloats = 0x003A9B80,       // 0, 1, 1e-8, 0.5
     kDepth = 0x00089B90,        // two floats, the second 1: the range of the screen to world constants
     kScreen = 0x01A248C8,       // the scene's buffer: width, height
 };

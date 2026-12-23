@@ -13,7 +13,7 @@ template <class M> void d3_ScaleViewportRect(ppu_context* ctx)
     const uint32_t s = (uint32_t)ctx->gpr[3], px = (uint32_t)ctx->gpr[4], py = (uint32_t)ctx->gpr[5];
     const uint32_t pw = (uint32_t)ctx->gpr[6], ph = (uint32_t)ctx->gpr[7];
     const double x = ctx->fpr[1], y = ctx->fpr[2], w = ctx->fpr[3], h = ctx->fpr[4];
-    const uint32_t k = 0x002CD44C;
+    const uint32_t k = 0x002CD54C;
     const auto kf = [&](uint32_t off) { return (double)d3_rf<M>(k + off); };
     bool scale = M::r32(s + 0x35C) != 0;
     if (scale) {
@@ -27,7 +27,7 @@ template <class M> void d3_ScaleViewportRect(ppu_context* ctx)
         M::w32(py, (uint32_t)f2i32(y));
         return;
     }
-    const double s1 = muls((double)d3_rf<M>(0x01A130E0), kf(4));
+    const double s1 = muls((double)d3_rf<M>(0x01A132E0), kf(4));
     const double hi = kf(0xC), lo = kf(8);
     const double c = s1 - lo >= 0.0 ? (s1 - hi >= 0.0 ? hi : s1) : lo;
     const double nw = divs(w, c), nh = divs(h, c);

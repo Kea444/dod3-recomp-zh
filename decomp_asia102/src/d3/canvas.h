@@ -31,10 +31,10 @@
 namespace canvas {
 
 enum : uint32_t {
-    kCrcTable = 0x019C7CE0,
-    kTriangles = 0x016C70B0, kTiles = 0x016C70E8,      // vtables of the two kinds of item
+    kCrcTable = 0x019C7EE0,
+    kTriangles = 0x016C4930, kTiles = 0x016C4968,      // vtables of the two kinds of item
     kThis = 0x00018EF0, kNull = 0x000C4800,            // "return this", "return 0"
-    kWidth = 0x0108A9EC, kHeight = 0x0108AA10,         // a 2D texture's size
+    kWidth = 0x0108887C, kHeight = 0x010888A0,         // a 2D texture's size
 };
 
 inline float fma1(float a, float c, float b) { return (float)__builtin_fma((double)a, (double)c, (double)b); }
@@ -238,7 +238,7 @@ template <class M> inline void pop_transform(ppu_context* ctx, uint32_t sp, uint
 }
 
 // The rotation matrix of a rotator, rows 0 to 2.
-template <class M> inline float trig(uint32_t angle) { return d3_rf<M>(0x019AD65C + (angle & 0xFFFC)); }
+template <class M> inline float trig(uint32_t angle) { return d3_rf<M>(0x019AD85C + (angle & 0xFFFC)); }
 template <class M> inline void rotation(uint32_t pitch, uint32_t yaw, uint32_t roll, V4* row)
 {
     const float sr = trig<M>(roll), sp = trig<M>(pitch), sy = trig<M>(yaw), cr = trig<M>(roll + 0x4000), cp = trig<M>(pitch + 0x4000),
@@ -257,7 +257,7 @@ template <class M> inline void about_point(V4* r, float ax, float ay, uint32_t p
     const float o = d3_rf<M>(one);
     V4 rot[4], a[4], t[4];
     rotation<M>(pitch, yaw, roll, rot);
-    rot[3] = (V4){ d3_rf<M>(0x01A0C494), d3_rf<M>(0x01A0C498), d3_rf<M>(0x01A0C49C), o };
+    rot[3] = (V4){ d3_rf<M>(0x01A0C694), d3_rf<M>(0x01A0C698), d3_rf<M>(0x01A0C69C), o };
     a[0] = (V4){ o, 0.0f, 0.0f, 0.0f };
     a[1] = (V4){ 0.0f, o, 0.0f, 0.0f };
     a[2] = (V4){ 0.0f, 0.0f, o, 0.0f };
@@ -534,11 +534,11 @@ template <class M> inline void add_quad(ppu_context* ctx, uint32_t sp, uint32_t 
         return (double)bright - (double)one >= 0.0 ? s : t;
     };
     const Colour c = { lit(in.r), lit(in.g), lit(in.b), in.a * d3_rf<M>(el) };
-    if (!tex) tex = M::r32(0x01A1CBD0);
+    if (!tex) tex = M::r32(0x01A1CDD0);
     const DepthField none = { 0 };
     const uint32_t b = triangle_batch<M>(ctx, f, el, 1, 0, tex, blend, none), va = b + 0xA0;
     const int32_t first = (int32_t)M::r32(b + 0x170);
-    const uint32_t proxy = M::r32(el + 0x18), hit = (proxy ? M::r32(proxy + 0x10) : 0xFFFFFFFFu) & 0xFFFFFF;
+    const uint32_t proxy = M::r32(el + 0x18), hit = (proxy ? M::r32(proxy + 0x10) : 0xFFFFFFFFu) & 0x00FFDE8F;
     const float x0 = q.x * q.w, y0 = q.y * q.w, x1 = (q.sx + q.x) * q.w, y1 = (q.sy + q.y) * q.w;
     int32_t i[4] = { first, first + 1, first + 2, first + 3 };
     uint32_t at[4];
@@ -607,21 +607,21 @@ template <class M> inline void turned_tile(ppu_context* ctx, uint32_t sp, uint32
     const uint32_t f = sp - 0x230;
     const float px = d3_rf<M>(cv + 0x40) + d3_rf<M>(cv + 0x50), py = d3_rf<M>(cv + 0x44) + d3_rf<M>(cv + 0x54);
     V4 m[4], t[4], a[4];
-    const float one = d3_rf<M>(0x0063E384);
-    about_point<M>(m, ax * sx, ay * sy, pitch, yaw, roll, 0x0063E384, 0x0063E3C0);
+    const float one = d3_rf<M>(0x0063E444);
+    about_point<M>(m, ax * sx, ay * sy, pitch, yaw, roll, 0x0063E444, 0x0063E480);
     a[0] = (V4){ one, 0.0f, 0.0f, 0.0f };
     a[1] = (V4){ 0.0f, one, 0.0f, 0.0f };
     a[2] = (V4){ 0.0f, 0.0f, one, 0.0f };
     a[3] = (V4){ -px, -py, -0.0f, one };
     mul44(t, a, m);
-    const V4 b[4] = { v4_ld<M>(0x0063E3C0), v4_ld<M>(0x0063E3D0), v4_ld<M>(0x0063E3E0),
-                      V4_SHUF(((V4){ px, py, 0.0f, 0.0f }), v4_ld<M>(0x0063E3F0), 0, 1, 6, 7) };
+    const V4 b[4] = { v4_ld<M>(0x0063E480), v4_ld<M>(0x0063E490), v4_ld<M>(0x0063E4A0),
+                      V4_SHUF(((V4){ px, py, 0.0f, 0.0f }), v4_ld<M>(0x0063E4B0), 0, 1, 6, 7) };
     mul44(m, t, b);
     push_transform<M>(ctx, f, M::r32(cv + 0x70), m);
     const float w = d3_rf<M>(cv + 0x58);
     const uint32_t k = M::r32(cv + 0x60);
     const Colour c = { d3_rf<M>(0x019907D4 + (k >> 16 & 255) * 4), d3_rf<M>(0x019907D4 + (k >> 8 & 255) * 4), d3_rf<M>(0x019907D4 + (k & 255) * 4),
-                       (float)(k >> 24) * d3_rf<M>(0x001027B8) };
+                       (float)(k >> 24) * d3_rf<M>(0x00102908) };
     texture_tile<M>(ctx, f, cv, tex, px, py, w, sx, sy, u, v, su, sv, &c, 0, 2);
     pop_transform<M>(ctx, f, M::r32(cv + 0x70));
 }
@@ -670,7 +670,7 @@ template <class M> inline void add_material_tile(ppu_context* ctx, uint32_t sp, 
 
 // FName(L"fDisplayBrightness", FNAME_Add): the number in the table of names.
 inline constexpr char kBrightness[] = "fDisplayBrightness";
-inline constexpr uint32_t kBrightnessText = 0x015E336C;
+inline constexpr uint32_t kBrightnessText = 0x015E0E4C;
 constexpr uint32_t brightness_hash()
 {
     uint32_t h = 0;
@@ -690,7 +690,7 @@ template <class M> inline uint64_t brightness_name(ppu_context* ctx, uint32_t sp
     }
     if (usual && M::r32(0x01990CB8)) {
         constexpr uint32_t h = brightness_hash();
-        for (uint32_t e = M::r32(0x019C81F4 + (h & 0xFFF) * 4); e; e = M::r32(e + 4)) {
+        for (uint32_t e = M::r32(0x019C83F4 + (h & 0xFFF) * 4); e; e = M::r32(e + 4)) {
             const uint32_t id = M::r32(e);
             if (id & 1) continue;
             uint32_t i = 0;
@@ -726,7 +726,7 @@ template <class M> inline void material_tile(ppu_context* ctx, uint32_t sp, uint
         uint32_t cls = M::r32(0x01991074);
         if (!cls) {
             ctx->gpr[1] = f;
-            ctx->gpr[3] = 0x01634960;
+            ctx->gpr[3] = 0x016321E0;
             D3_CALL(M, ctx, 00171858);
             M::w32(0x01991074, (uint32_t)ctx->gpr[3]);
             ctx->gpr[1] = f;
@@ -769,10 +769,10 @@ template <class M> inline void turned_material_tile(ppu_context* ctx, uint32_t s
     ctx->gpr[3] = mat;
     d3_icall<M>(ctx, M::r32(M::r32(M::r32(mat) + 0x16C)));
     V4 t[4], m[4];
-    about_point<M>(t, ax * sx, ay * sy, pitch, yaw, roll, 0x0063EC34, 0x0063EC70);
-    const float one = d3_rf<M>(0x0063EC34), zero = d3_rf<M>(0x0063EC30);
+    about_point<M>(t, ax * sx, ay * sy, pitch, yaw, roll, 0x0063ECF4, 0x0063ED30);
+    const float one = d3_rf<M>(0x0063ECF4), zero = d3_rf<M>(0x0063ECF0);
     const float px = d3_rf<M>(cv + 0x40) + d3_rf<M>(cv + 0x50), py = d3_rf<M>(cv + 0x44) + d3_rf<M>(cv + 0x54);
-    const V4 b[4] = { v4_ld<M>(0x0063EC70), v4_ld<M>(0x0063EC80), v4_ld<M>(0x0063EC90), (V4){ px, py, d3_rf<M>(cv + 0x58), one } };
+    const V4 b[4] = { v4_ld<M>(0x0063ED30), v4_ld<M>(0x0063ED40), v4_ld<M>(0x0063ED50), (V4){ px, py, d3_rf<M>(cv + 0x58), one } };
     mul44(m, t, b);
     su = (double)zero - (double)su >= 0.0 ? one : su;
     sv = (double)zero - (double)sv >= 0.0 ? one : sv;

@@ -6,7 +6,7 @@
 
 template <class M> void d3_RequestDefaultView2(ppu_context* ctx)
 {
-    if (!M::r32(0x01A12AB8)) return;
+    if (!M::r32(0x01A12CB8)) return;
     const uint64_t sp = ctx->gpr[1];
     const uint32_t fr = (uint32_t)(sp - 0x90);
     static const uint32_t kBlock[6] = { 0, 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, 0 };

@@ -15,9 +15,9 @@
 
 namespace base_pass {
 enum : uint32_t {
-    kColourBlack = 0x01A0C2F8,  /* 0, 0, 0, 1 */
-    kNear = 0x012187E0,         /* in the code: the least difference, the policy's depth bias */
-    kVertexType = 0x01AE3910, kPixelTypeColour = 0x01AE3D00, kPixelType = 0x01AE3C58,
+    kColourBlack = 0x01A0C4F8,  /* 0, 0, 0, 1 */
+    kNear = 0x01216670,         /* in the code: the least difference, the policy's depth bias */
+    kVertexType = 0x01AE3A90, kPixelTypeColour = 0x01AE3E80, kPixelType = 0x01AE3DD8,
 };
 
 /* Are the light's two colours anything but black? */
@@ -48,13 +48,13 @@ template <class M> inline void factory_mesh(ppu_context* ctx, uint32_t shader_ob
     const uint32_t p = M::r32(shader_obj + 0x64);
     if (!p) return;
     const uint32_t vt = M::r32(p);
-    if (vt == 0x016563C4) return skin_vertex::element<M>(ctx, p, shader_obj, mesh, index, view);
+    if (vt == 0x01653C44) return skin_vertex::element<M>(ctx, p, shader_obj, mesh, index, view);
     ctx->gpr[3] = p;
     ctx->gpr[4] = shader_obj;
     ctx->gpr[5] = mesh;
     ctx->gpr[6] = index;
     ctx->gpr[7] = view;
-    if (vt == 0x0165A1E0) D3_CALL(M, ctx, 00251A38);
+    if (vt == 0x01657A60) D3_CALL(M, ctx, 00251A38);
     else d3_icall<M>(ctx, M::r32(M::r32(vt + 0x14)));
 }
 template <class M> inline void hold(uint32_t object) { if (object) M::w32(object + 4, M::r32(object + 4) + 1); }

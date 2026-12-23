@@ -4,7 +4,7 @@
 #include "cpu/decomp.h"
 
 namespace {
-enum : uint32_t { kTable = 0x019C7CE0 };
+enum : uint32_t { kTable = 0x019C7EE0 };
 }
 
 template <class M> void d3_MemCrc(ppu_context* ctx)

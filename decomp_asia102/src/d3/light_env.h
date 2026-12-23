@@ -67,7 +67,7 @@ template <class M> inline float world_time()
 template <class M> inline void interpolate(uint32_t state, float f1, float f2)
 {
     const float now = world_time<M>();
-    const float small = d3_rf<M>(0x001BC6F0), two = d3_rf<M>(0x001BC6F4), one = d3_rf<M>(0x001BC6F8);
+    const float small = d3_rf<M>(0x001BC7F0), two = d3_rf<M>(0x001BC7F4), one = d3_rf<M>(0x001BC7F8);
     float left = (d3_rf<M>(state + 0x50) + f2) - now;
     if (small - left >= 0.0f) left = small;
     float r = 1.0f / left;
@@ -118,7 +118,7 @@ inline V4 pick(V4 test, V4 yes, V4 no) { return v4_sel(no, yes, (V4u)(test >= (V
 /* FBoxSphereBounds + FBoxSphereBounds, with the engine's order of steps. */
 template <class M> inline Bounds add(const Bounds& p, const Bounds& q)
 {
-    const float half = d3_rf<M>(0x001C2078);
+    const float half = d3_rf<M>(0x001C2178);
     const V4 pmin = p.a - p.b, pmax = p.a + p.b, qmin = q.a - q.b, qmax = q.a + q.b;
     const V4 t = pmin - pmax;
     V4 lo = pick(t, pmax, pmin), hi = pick(t, pmin, pmax);
@@ -156,11 +156,11 @@ template <class M> inline uint32_t adds_to_scene(uint32_t c)
         const uint32_t owner = M::r32(c + 0x4C);
         editor = !owner || !(M::r32(owner + 0xAC) & 0x20000000) || f & 0x02000000;
     }
-    detail = (int32_t)M::r8(c + 0x122) <= (int32_t)M::r32(0x01A12D8C);
-    if (M::r32(0x01A12ADC) == 0 && M::r32(0x019BD78C) == 0) allowed = true;
+    detail = (int32_t)M::r8(c + 0x122) <= (int32_t)M::r32(0x01A12F8C);
+    if (M::r32(0x01A12CDC) == 0 && M::r32(0x019BD98C) == 0) allowed = true;
     else allowed = M::r32(c + 0x12C) >> 4 & 1;
     if (!detail || !allowed) return 0;
-    const uint32_t in_game = M::r32(0x019BD6DC);
+    const uint32_t in_game = M::r32(0x019BD8DC);
     if (in_game ? editor : game) return 1;
     return f >> 4 & 1;
 }
@@ -271,9 +271,9 @@ template <class M> inline bool update_owner(ppu_context* ctx, uint32_t state, ui
         const uint32_t c = M::r32(M::r32(comp + 0x64) + (uint32_t)i * 4);
         if (!c || r3) continue;
         const uint32_t code = M::r32(M::r32(M::r32(comp) + 0x168));
-        if (code == 0x001C5080) {
+        if (code == 0x001C5180) {
             const uint32_t inner = M::r32(M::r32(M::r32(c) + 0x250));
-            if (inner == 0x001951F8) r3 = adds_to_scene<M>(c);
+            if (inner == 0x001952F8) r3 = adds_to_scene<M>(c);
             else {
                 ctx->gpr[3] = c;
                 r3 = call_at<M>(ctx, inner, depth + 0x270 + 0x70);
@@ -321,7 +321,7 @@ inline float absf(float x) { return __builtin_fabsf(x); }
 /* 00F364C8 */
 template <class M> inline float brightness(float r, float g, float b)
 {
-    return d3v::fma1(b, d3_rf<M>(0x00102FF0), d3v::fma1(r, d3_rf<M>(0x00102FE8), g * d3_rf<M>(0x00102FEC)));
+    return d3v::fma1(b, d3_rf<M>(0x00103140), d3v::fma1(r, d3_rf<M>(0x00103138), g * d3_rf<M>(0x0010313C)));
 }
 
 /* 001B6548, CreateEnvironmentLightList: hands the light on to the lights, where it changed enough. False when it did, with
@@ -330,12 +330,12 @@ template <class M> inline bool hand_over(ppu_context* ctx, uint32_t state, uint3
 {
     if (force || M::r32(state + 0x5C0)) return false;                /* a shadow light: none was ever seen */
     const uint32_t comp = M::r32(state), flags = M::r32(comp + 0xC0);
-    if (M::r8(0x01A125B0) == 0) return false;                        /* a constant not set yet */
+    if (M::r8(0x01A127B0) == 0) return false;                        /* a constant not set yet */
 
     /* has the light changed? */
     float d1, d2;
     light_distance<M>(state, &d1, &d2);
-    const float limit = d3_rf<M>(0x01A125B8), little = d3_rf<M>(0x001B6410);
+    const float limit = d3_rf<M>(0x01A127B8), little = d3_rf<M>(0x001B6510);
     if (limit < d1 || limit < d2) return false;
     const float far_at = d3_rf<M>(comp + 0xDC);
     if (absf(factor - d3_rf<M>(state + 0x68)) > far_at * little) return false;
@@ -357,12 +357,12 @@ template <class M> inline bool hand_over(ppu_context* ctx, uint32_t state, uint3
         g = g + sg;
         b = b + sb;
     }
-    const float one = d3_rf<M>(0x001B6400), zero = d3_rf<M>(0x001B6408), half = d3_rf<M>(0x001B640C);
-    d3v::safe_normal(one, d3_rf<M>(0x001B6404), zero, half, dir);
+    const float one = d3_rf<M>(0x001B6500), zero = d3_rf<M>(0x001B6508), half = d3_rf<M>(0x001B650C);
+    d3v::safe_normal(one, d3_rf<M>(0x001B6504), zero, half, dir);
     const d3v::V3 last = {d3_rf<M>(state + 0x590), d3_rf<M>(state + 0x594), d3_rf<M>(state + 0x598)};
     const float along = d3v::fma1(dir.z, last.z, d3v::fma1(dir.x, last.x, dir.y * last.y));
-    if (along < d3_rf<M>(0x001B6414)) return false;
-    const float k0 = d3_rf<M>(0x001B6418), k1 = d3_rf<M>(0x001B641C), k2 = d3_rf<M>(0x001B6420);
+    if (along < d3_rf<M>(0x001B6514)) return false;
+    const float k0 = d3_rf<M>(0x001B6518), k1 = d3_rf<M>(0x001B651C), k2 = d3_rf<M>(0x001B6520);
     const float l1 = d3v::fma1(b, k2, d3v::fma1(r, k0, g * k1));
     const float l2 = d3v::fma1(d3_rf<M>(state + 0x5B8), k2, d3v::fma1(d3_rf<M>(state + 0x5B0), k0, d3_rf<M>(state + 0x5B4) * k1));
     if (absf(l1 - l2) > little) return false;
@@ -396,11 +396,11 @@ template <class M> inline bool hand_over(ppu_context* ctx, uint32_t state, uint3
             if (!c || !(M::r32(c + 0x50) & 0x80000000)) continue;
             const uint32_t proxy = M::r32(c + 0x78);
             if (!proxy) continue;
-            if (M::r32(0x01A12A2C) == 0) {                           /* no render thread */
+            if (M::r32(0x01A12C2C) == 0) {                           /* no render thread */
                 d3_wf<M>(proxy + 0xC0, strength);
                 continue;
             }
-            const uint32_t ring = 0x01A12A10;                        /* a render command: 12 bytes of the ring buffer */
+            const uint32_t ring = 0x01A12C10;                        /* a render command: 12 bytes of the ring buffer */
             ctx->gpr[3] = frame + 1264;
             ctx->gpr[4] = ring;
             ctx->gpr[5] = 12;
@@ -410,7 +410,7 @@ template <class M> inline bool hand_over(ppu_context* ctx, uint32_t state, uint3
             uint32_t which = frame + 1264;
             if (room < 12) {                                         /* the ring's end: fill it, and take the start */
                 if (to) {
-                    M::w32(to, 0x01639F24);
+                    M::w32(to, 0x016377A4);
                     M::w32(to + 4, room);
                 }
                 ctx->gpr[3] = frame + 1264;
@@ -423,7 +423,7 @@ template <class M> inline bool hand_over(ppu_context* ctx, uint32_t state, uint3
                 to = M::r32(which + 4);
             }
             if (to) {
-                M::w32(to, 0x016535B8);
+                M::w32(to, 0x01650E38);
                 M::w32(to + 4, M::r32(c + 0x78));
                 d3_wf<M>(to + 8, strength);
             }
@@ -456,7 +456,7 @@ inline float sh_dot(const V4 a[3], const V4 b[3])
 template <class M> inline void sh_colour(const V4 sh[9], const V4 basis[3], float out[4])
 {
     const float r = sh_dot(sh, basis), g = sh_dot(sh + 3, basis), b = sh_dot(sh + 6, basis);
-    const float k = d3_rf<M>(0x001B3910) / sh_dot(basis, basis), zero = d3_rf<M>(0x001B3914);
+    const float k = d3_rf<M>(0x001B3A10) / sh_dot(basis, basis), zero = d3_rf<M>(0x001B3A14);
     out[0] = d3v::pick(k * r, k * r, zero);
     out[1] = d3v::pick(k * g, k * g, zero);
     out[2] = d3v::pick(k * b, k * b, zero);
@@ -465,16 +465,16 @@ template <class M> inline void sh_colour(const V4 sh[9], const V4 basis[3], floa
 /* 001063D8, FSHVector::AmbientFunction: a static, made the first time */
 template <class M> inline void sh_ambient(ppu_context* ctx, V4 out[3])
 {
-    if (M::r8(0x01A0FD40) == 0) {
+    if (M::r8(0x01A0FF40) == 0) {
         ctx->gpr[3] = (uint32_t)ctx->gpr[1] + 0x80;
         D3_CALL(M, ctx, 001063D8);
     }
-    for (uint32_t i = 0; i < 3; i++) out[i] = v4_ld<M>(0x01A0FD50 + i * 16);
+    for (uint32_t i = 0; i < 3; i++) out[i] = v4_ld<M>(0x01A0FF50 + i * 16);
 }
 /* 00F36610: an FSHVectorRGB's brightness */
 template <class M> inline void sh_luminance(const V4 sh[9], V4 lum[3])
 {
-    const V4 k0 = v4_splat(d3_rf<M>(0x00102FE8)), k1 = v4_splat(d3_rf<M>(0x00102FEC)), k2 = v4_splat(d3_rf<M>(0x00102FF0));
+    const V4 k0 = v4_splat(d3_rf<M>(0x00103138)), k1 = v4_splat(d3_rf<M>(0x0010313C)), k2 = v4_splat(d3_rf<M>(0x00103140));
     for (int i = 0; i < 3; i++) lum[i] = (sh[i] * k0 + sh[3 + i] * k1) + sh[6 + i] * k2;
 }
 /* 001B57D0: takes the strongest direction's light out of sh: where from (dir), its colour. 0: there is none. 1: taken.
@@ -489,10 +489,10 @@ template <class M> inline int sh_take_dominant(ppu_context* ctx, V4 sh[9], float
     dir[2] = z;
     const float m = d3v::fma1(z, z, x * x + y * y);
     if (m != m) return 2;                                                /* NaNs: their signs are the original's to choose */
-    if (m < d3_rf<M>(0x001B5680)) return 0;
-    if (!(m <= d3_rf<M>(0x001B5684))) {
-        if (z == d3_rf<M>(0x001B5688)) return 2;
-        const float half = d3_rf<M>(0x001B568C), one = d3_rf<M>(0x001B5690);
+    if (m < d3_rf<M>(0x001B5780)) return 0;
+    if (!(m <= d3_rf<M>(0x001B5784))) {
+        if (z == d3_rf<M>(0x001B5788)) return 2;
+        const float half = d3_rf<M>(0x001B578C), one = d3_rf<M>(0x001B5790);
         const double e = 1.0 / sqrt((double)m);
         float p = (float)((double)m * e), q = (float)((double)half * e);
         p = (float)-fma((double)p, e, -(double)one);
@@ -534,7 +534,7 @@ template <class M> inline void take_shadow_light(ppu_context* ctx, V4 sh[9], uin
     }
     if (!taken) {
         for (uint32_t i = 0; i < 12; i += 4) d3_wf<M>(to + i, zero);
-        const V4 black = ldu<M>(0x01A0C2F8);
+        const V4 black = ldu<M>(0x01A0C4F8);
         stu<M>(to + 16, black);
         stu<M>(to + 32, black);
         return;
@@ -579,7 +579,7 @@ template <class M> inline void static_lights(ppu_context* ctx, uint32_t state, u
     const uint32_t comp = M::r32(state), only = M::r32(0x01A103F4);
     const bool told = only == 0 || only == comp;
     const uint64_t sp = ctx->gpr[1];
-    if (M::r32(0x01A103C4) && told) {                                /* a debugging list to clear first */
+    if (M::r32(0x01A105C4) && told) {                                /* a debugging list to clear first */
         ctx->gpr[1] = sp - depth;
         ctx->gpr[3] = state;
         D3_CALL(M, ctx, 001BC348);
@@ -616,9 +616,9 @@ inline int32_t to_int(float f)
 /* the engine's SRand: 0 to 1 */
 template <class M> inline float srand_fraction()
 {
-    const uint32_t s = M::r32(0x019BD6A0) * 0x0BB38435u + 0x3619636Bu;
-    M::w32(0x019BD6A0, s);
-    const uint32_t u = (s & 0x007FFFFF) | 0x3F800000;
+    const uint32_t s = M::r32(0x019BD8A0) * 0x0BB38435u + 0x3619636Bu;
+    M::w32(0x019BD8A0, s);
+    const uint32_t u = (s & 0x008000BF) | 0x3F800000;
     float f;
     memcpy(&f, &u, 4);
     return f - (float)(int64_t)f;
@@ -629,10 +629,10 @@ template <class M> inline float srand_fraction()
 template <class M> inline bool environment(ppu_context* ctx, uint32_t state, uint32_t light)
 {
     const uint32_t comp = M::r32(state), flags = M::r32(comp + 0xC0);
-    if (M::r32(0x01A103D0) || M::r32(0x01A103E4) || M::r32(0x01A103C4) || M::r32(0x01A103E0)) return false;  /* debugging */
+    if (M::r32(0x01A103D0) || M::r32(0x01A103E4) || M::r32(0x01A105C4) || M::r32(0x01A103E0)) return false;  /* debugging */
     const bool own = M::r32(comp + 0x110) != 0;                          /* lights of its own only */
     const uint32_t world = M::r32(0x0199B880);
-    const float one = d3_rf<M>(0x001BDE00), zero = d3_rf<M>(0x001BDE04);
+    const float one = d3_rf<M>(0x001BDF00), zero = d3_rf<M>(0x001BDF04);
     const uint64_t sp = ctx->gpr[1];
     const uint32_t frame = (uint32_t)sp - 0x1730, all = frame + 2496;
 
@@ -721,7 +721,7 @@ template <class M> inline bool environment(ppu_context* ctx, uint32_t state, uin
         for (int i = 0; i < 9; i++) to[i] = to[i] + baked[i];
         if (M::r32(0x01A103E8)) for (int i = 0; i < 9; i++) sum[i] = sum[i] + baked[i];
         else {                                                           /* only its mean */
-            const float mean = d3_rf<M>(0x01A0C5C0);
+            const float mean = d3_rf<M>(0x01A0C7C0);
             for (int c = 0; c < 3; c++) {
                 const V4 k = v4_splat(baked[c * 3][0] * mean);
                 for (int i = 0; i < 3; i++) sum[c * 3 + i] = sum[c * 3 + i] + ambient[i] * k;
@@ -729,13 +729,13 @@ template <class M> inline bool environment(ppu_context* ctx, uint32_t state, uin
         }
     }
     /* the component's own ambient light, and its light from one direction */
-    const float faint = d3_rf<M>(0x001BDE34);
+    const float faint = d3_rf<M>(0x001BDF34);
     for (uint32_t c = 0; c < 3; c++) {
         const V4 k = v4_splat(d3_rf<M>(comp + 0xA8 + c * 4) * faint);
         for (uint32_t i = 0; i < 3; i++) v4_st<M>(state + 800 + (c * 3 + i) * 16, v4_fix(to[c * 3 + i] + ambient[i] * k));
     }
     d3v::V3 from = {d3_rf<M>(comp + 0x9C), d3_rf<M>(comp + 0xA0), d3_rf<M>(comp + 0xA4)};
-    d3v::safe_normal(one, d3_rf<M>(0x001BDE3C), zero, d3_rf<M>(0x001BDE38), from);
+    d3v::safe_normal(one, d3_rf<M>(0x001BDF3C), zero, d3_rf<M>(0x001BDF38), from);
     V4 basis[3];
     d3_sh_basis<M>(ctx, from.x, from.y, from.z, basis);
     for (uint32_t c = 0; c < 3; c++) {
@@ -757,13 +757,13 @@ template <class M> inline void tick(ppu_context* ctx, uint32_t state, float dt)
     uint32_t comp = M::r32(state);
     bool whole = bits >> 31;
     if (bits & 0x40000000) {
-        const uint64_t frames = M::r64(0x019BD720);
-        const uint64_t tenth = (uint64_t)((unsigned __int128)M::r64(0x0159FA20) * frames >> 64) >> 3;
+        const uint64_t frames = M::r64(0x019BD920);
+        const uint64_t tenth = (uint64_t)((unsigned __int128)M::r64(0x0159D500) * frames >> 64) >> 3;
         const uint64_t digit = frames - tenth * 10;
         ctx->gpr[1] = sp - 0x130;
         D3_CALL(M, ctx, 00E97AE4);
         ctx->gpr[1] = sp;
-        const float chance = (float)(int32_t)ctx->gpr[3] * d3_rf<M>(0x001C3038) * d3_rf<M>(0x001C303C);
+        const float chance = (float)(int32_t)ctx->gpr[3] * d3_rf<M>(0x001C3138) * d3_rf<M>(0x001C313C);
         if ((int64_t)digit == (int64_t)to_int(chance)) whole = true;
     }
     auto owner = [&]() -> uint32_t {
@@ -814,7 +814,7 @@ template <class M> inline void tick(ppu_context* ctx, uint32_t state, float dt)
     };
     uint32_t light;
     float factor;
-    if (whole || M::r32(comp + 0xC0) & 0x00400000) {                                 /* everything, with no change over time */
+    if (whole || M::r32(comp + 0xC0) & 0x00400100) {                                 /* everything, with no change over time */
         owner();
         find_dominant(0x80, &light, &factor);
         renew(light);
@@ -825,14 +825,14 @@ template <class M> inline void tick(ppu_context* ctx, uint32_t state, float dt)
         M::w32(state + 0x5C4, M::r32(state + 0x5C4) & 0x3FFFFFFF);
         return;
     }
-    float drawn = d3_rf<M>(0x001C3040);
+    float drawn = d3_rf<M>(0x001C3140);
     for (int32_t i = 0; i < (int32_t)M::r32(comp + 0x68); i++) {
         const uint32_t c = M::r32(M::r32(comp + 0x64) + (uint32_t)i * 4);
         if (!c) continue;
         const float t = d3_rf<M>(c + 0x1D0);
         if (!(t <= drawn)) drawn = t;
     }
-    const float one = d3_rf<M>(0x001C3044);
+    const float one = d3_rf<M>(0x001C3144);
     const bool seen = !(world_time<M>() - drawn >= one);
     factor = d3_rf<M>(state + 0x68);
     const float ax = d3_rf<M>(state + 4), ay = d3_rf<M>(state + 8), az = d3_rf<M>(state + 0xC);
@@ -846,9 +846,9 @@ template <class M> inline void tick(ppu_context* ctx, uint32_t state, float dt)
         };
         if (moved()) find_dominant(0x70, &light, &factor);
         float size = d3_rf<M>(state + 0x1C);
-        float d2 = d3_rf<M>(0x001C3048);
-        if (M::r32(0x019BD6DC)) {
-            d2 = d3_rf<M>(0x001C304C);
+        float d2 = d3_rf<M>(0x001C3148);
+        if (M::r32(0x019BD8DC)) {
+            d2 = d3_rf<M>(0x001C314C);
             const uint32_t engine = M::r32(0x01999164);
             for (int32_t i = 0; i < (int32_t)M::r32(engine + 0x4B8); i++) {          /* the players' views */
                 const uint32_t p = M::r32(M::r32(engine + 0x4B4) + (uint32_t)i * 4);
@@ -859,13 +859,13 @@ template <class M> inline void tick(ppu_context* ctx, uint32_t state, float dt)
                 d2 = d3v::pick(d2 - m, m, d2);
             }
         }
-        const float tiny = d3_rf<M>(0x001C3054), most = d3_rf<M>(0x001C3058);
+        const float tiny = d3_rf<M>(0x001C3154), most = d3_rf<M>(0x001C3158);
         auto clamp = [&](float v) {                                                  /* the differences are doubles here */
             const double lo = (double)v - (double)one;
             const float u = (double)v - (double)most >= 0.0 ? most : v;
             return lo >= 0.0 ? u : one;
         };
-        size = size * d3_rf<M>(0x001C3050);
+        size = size * d3_rf<M>(0x001C3150);
         size = d3v::pick(tiny - size, tiny, size);
         const float slow = clamp(__builtin_sqrtf(d2) / size);
         comp = M::r32(state);
@@ -879,9 +879,9 @@ template <class M> inline void tick(ppu_context* ctx, uint32_t state, float dt)
             for (uint32_t i = 0; i < 12; i += 4) M::w32(state + 0x5C + i, M::r32(state + 0x20 + i));
             if (moved()) renew(light);
             double k2, k3;
-            uint64_t u = M::r64(0x001C3060);
+            uint64_t u = M::r64(0x001C3160);
             memcpy(&k2, &u, 8);
-            u = M::r64(0x001C3068);
+            u = M::r64(0x001C3168);
             memcpy(&k3, &u, 8);
             d3_wf<M>(state + 0x54, (float)((double)d3_rf<M>(M::r32(state) + 0x74) * fma((double)srand_fraction<M>(), k2, k3)));
             d3_wf<M>(state + 0x58, (float)((double)d3_rf<M>(M::r32(state) + 0x78) * fma((double)srand_fraction<M>(), k2, k3)));

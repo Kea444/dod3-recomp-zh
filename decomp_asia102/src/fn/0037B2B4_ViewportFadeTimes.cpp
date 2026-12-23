@@ -37,13 +37,13 @@ template <class M> void d3_ViewportFadeTimes(ppu_context* ctx)
         ctx->gpr[4] = fd + 80;
         ctx->gpr[5] = 60;
         D3_CALL(M, ctx, 00E9529C);
-        wd(fd + 0x10, rd(0x019BD690));
+        wd(fd + 0x10, rd(0x019BD890));
         ctx->gpr[3] = fd + 144;
         ctx->gpr[4] = 0x01A185C0u + ((uint32_t)M::r8(a + 4) << 6);
         ctx->gpr[5] = 60;
         D3_CALL(M, ctx, 00E9529C);
         ctx->gpr[1] = sp;
-        const double end = dadd(rd(0x019BD690), (double)d3_rf<M>(a + 0xC));
+        const double end = dadd(rd(0x019BD890), (double)d3_rf<M>(a + 0xC));
         d3_wf<M>(fd + 0x98, d3_rf<M>(a + 8));
         wd(fd + 0x90, end);
         const uint32_t k = M::r8(a + 4);
@@ -51,7 +51,7 @@ template <class M> void d3_ViewportFadeTimes(ppu_context* ctx)
         M::w32(fd + 0xC, k);
     }
     if (mode == M::r32(s + 0x258)) return;
-    const double now = rd(0x019BD690);
+    const double now = rd(0x019BD890);
     wd(s + 0x280, now);
     static const uint16_t kEnd[4][3] = { { 0x288, 0x274, 0x18 }, { 0x290, 0x264, 0x08 }, { 0x298, 0x27C, 0x20 }, { 0x2A0, 0x26C, 0x10 } };
     for (const auto& e : kEnd) {

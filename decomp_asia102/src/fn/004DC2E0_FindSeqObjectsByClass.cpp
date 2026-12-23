@@ -15,7 +15,7 @@ enum : uint32_t {
     kObjects = 0xB0, kObjectsNum = 0xB4,     // USequence: its objects,
     kNested = 0xC8, kNestedNum = 0xCC,       //   and those of them that are sequences
     kClass = 0x34, kSuper = 0x40,            // UObject, UStruct
-    kIsGame = 0x019BD6DC,                    // when 0, kNested is not used
+    kIsGame = 0x019BD8DC,                    // when 0, kNested is not used
     kMaxSequences = 512, kAhead = 32,
 };
 

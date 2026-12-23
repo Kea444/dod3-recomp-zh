@@ -45,7 +45,7 @@ template <class M> void d3_InterpCurveFloatEval(ppu_context* ctx)
     }
     const uint32_t o0 = (uint32_t)(i - 1) * 20u, o1 = (uint32_t)i * 20u;
     const double gap = subs(f(pts + o1), f(pts + o0));
-    const uint32_t k = 0x00F3E1E8;
+    const uint32_t k = 0x00F3C078;
     if (gap < f(k) || gap == f(k) || M::r8(pts + o0 + 0x10) == 2) {
         set_index(i - 1);
         ctx->fpr[1] = f(M::r32(c) + o0 + 4);

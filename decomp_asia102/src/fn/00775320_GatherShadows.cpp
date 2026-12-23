@@ -68,7 +68,7 @@ template <class M> void d3_GatherShadows(ppu_context* ctx)
             }
             const uint32_t p = open + (uint32_t)had * 64;
             if (!p) continue;
-            const float inner = size * d3_rf<M>(0x00F29668) * d3_rf<M>(0x00F2966C);
+            const float inner = size * d3_rf<M>(0x00F274F8) * d3_rf<M>(0x00F274FC);
             M::w32(p, to);
             d3_wf<M>(p + 0x10, x), d3_wf<M>(p + 0x14, y), d3_wf<M>(p + 0x18, z), M::w32(p + 0x1C, 0);
             d3_wf<M>(p + 0x20, size), d3_wf<M>(p + 0x24, size), d3_wf<M>(p + 0x28, size), M::w32(p + 0x2C, 0);

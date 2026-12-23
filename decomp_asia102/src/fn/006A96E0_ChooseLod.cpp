@@ -38,7 +38,7 @@ template <class M> void d3_ChooseLod(ppu_context* ctx)
     ctx->gpr[5] = 25;
     D3_CALL(M, ctx, 00E9529C);
     ctx->gpr[1] = entry;
-    float d = d3_rf<M>(0x0016D1F8);
+    float d = d3_rf<M>(0x0016D2F8);
     const auto axis = [&](float v, float lo, float hi, bool first) {
         float t;
         if (!(v >= lo)) t = v - lo;
@@ -56,7 +56,7 @@ template <class M> void d3_ChooseLod(ppu_context* ctx)
         const float scale = d3_rf<M>(s + 0xBC), base = d3_rf<M>(mesh + 0x54), fn = (float)(double)n;
         const float lo = (float)(double)i * scale * base / fn;
         float hi = (float)(double)(i + 1) * scale * base / fn;
-        if (i + 1 == n) hi = d3_rf<M>(0x0016D1FC);
+        if (i + 1 == n) hi = d3_rf<M>(0x0016D2FC);
         const float ls = d3_rf<M>(view + 0x4F0);
         const float dd = d * (ls * ls);
         if (dd < lo * lo) continue;

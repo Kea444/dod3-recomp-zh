@@ -12,7 +12,7 @@ template <class M> inline uint32_t slot(uint32_t self, uint32_t at) { return M::
 template <class M> inline uint32_t get(ppu_context* ctx, uint64_t self, uint32_t size, uint64_t align)
 {
     const uint32_t code = slot<M>((uint32_t)self, 8);
-    if (code == 0x008CD6A0) return heap::malloc_any<M>(ctx, self, size, (uint32_t)align);
+    if (code == 0x008CD760) return heap::malloc_any<M>(ctx, self, size, (uint32_t)align);
     const uint64_t sp = ctx->gpr[1];
     ctx->gpr[1] = sp - 0xA0;
     ctx->gpr[3] = self;
@@ -26,7 +26,7 @@ template <class M> inline uint32_t get(ppu_context* ctx, uint64_t self, uint32_t
 template <class M> inline void give(ppu_context* ctx, uint64_t self, uint32_t mem)
 {
     const uint32_t code = slot<M>((uint32_t)self, 0x10);
-    if (code == 0x008CDA38 && heap::free_any<M>(ctx, mem)) return;
+    if (code == 0x008CDAF8 && heap::free_any<M>(ctx, mem)) return;
     const uint64_t sp = ctx->gpr[1];
     ctx->gpr[1] = sp - 0xA0;
     ctx->gpr[3] = self;

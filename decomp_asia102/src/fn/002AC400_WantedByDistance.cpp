@@ -13,7 +13,7 @@ enum : uint32_t {
     kViews = 0x90,              // TArray of 32 bytes; count at 0x94
     kList = 0xD8,               // TArray of streamed textures, 160 bytes each; count at 0xDC
     kElement = 160,
-    kConst = 0x002AC2EC,        // least radius, 1, 0.5, 3 (as they stand in the executable)
+    kConst = 0x002AC3EC,        // least radius, 1, 0.5, 3 (as they stand in the executable)
 };
 constexpr int kMaxViews = 8;
 
@@ -67,7 +67,7 @@ template <class M> void d3_WantedByDistance(ppu_context* ctx)
         auto look = [&](uint32_t v) {           // the component from view v
             const float vy = d3_rf<M>(v + 4), vx = d3_rf<M>(v), vz = d3_rf<M>(v + 8);
             const float dy = d3_rf<M>(c + 0x14) - vy, dx = d3_rf<M>(c + 0x10) - vx, dz = d3_rf<M>(c + 0x18) - vz;
-            const float least = d3_rf<M>(0x01A15CFC);
+            const float least = d3_rf<M>(0x01A15EFC);
             const float d2 = d3v::fma1(dz, dz, d3v::fma1(dx, dx, dy * dy));
             float d = -d3v::fma1(radius, radius, -d2);
             d = (double)(d - least) >= 0.0 ? d : least;

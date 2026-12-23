@@ -12,10 +12,10 @@
 
 namespace {
 enum : uint32_t {
-    kNatives = 0x019BF2F0,       // { function descriptor, this adjust } by opcode
-    kGProperty = 0x0197FFB4, kGPropAddr = 0x0197FFD4, kGPropObject = 0x0197FFD8, kRuntimeFlags = 0x019AD608,
+    kNatives = 0x019BF4F0,       // { function descriptor, this adjust } by opcode
+    kGProperty = 0x0197FFB4, kGPropAddr = 0x0197FFD4, kGPropObject = 0x0197FFD8, kRuntimeFlags = 0x019AD808,
     kGWorld = 0x0199B880,
-    kShowHidden = 0x019BD6EC,    // when 0, levels with a word at 0x388 are left out
+    kShowHidden = 0x019BD8EC,    // when 0, levels with a word at 0x388 are left out
     kActorClass = 0x01999194, kInterfaceClass = 0x01990BE8,
     fNode = 0x10, fObject = 0x14, fCode = 0x18,
     wLevels = 0x44, wLevelsNum = 0x48, wPersistent = 0x50,
@@ -77,7 +77,7 @@ template <class M> struct ClassTest {
         if (!(M::r32(iface + cClassFlags) & 0x4000)) return false;
         uint32_t base = M::r32(kInterfaceClass);
         if (!base) {                                     // UInterface's class is made
-            ctx->gpr[3] = 0x01584A9C;
+            ctx->gpr[3] = 0x0158257C;
             D3_CALL(M, ctx, 000720A0);
             M::w32(kInterfaceClass, (uint32_t)ctx->gpr[3]);
             D3_CALL(M, ctx, 000702B8);
@@ -251,7 +251,7 @@ template <class M, bool Dynamic> inline void iterate(ppu_context* ctx)
     if (!want) {                                         // AActor's class, which is made when first wanted
         want = M::r32(kActorClass);
         if (!want) {
-            ctx->gpr[3] = 0x01634960;
+            ctx->gpr[3] = 0x016321E0;
             D3_CALL(M, ctx, 00261D28);
             M::w32(kActorClass, (uint32_t)ctx->gpr[3]);
             D3_CALL(M, ctx, 00261C84);

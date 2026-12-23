@@ -10,12 +10,12 @@ template <class M> void d3_ViewTargetSpeed(ppu_context* ctx)
     const uint32_t g = M::r32(0x01999164);
     const uint32_t v = g ? M::r32(g + 0x4B0) : 0;
     if (!v) {
-        ctx->gpr[3] = 0x002BC5A8;
-        ctx->fpr[1] = (double)d3_rf<M>(0x002BC5A8);
+        ctx->gpr[3] = 0x002BC6A8;
+        ctx->fpr[1] = (double)d3_rf<M>(0x002BC6A8);
         return;
     }
     uint32_t from = g;
-    if (!(fabsf(d3_rf<M>(v + 0x44)) > d3_rf<M>(0x002BC5AC))) {
+    if (!(fabsf(d3_rf<M>(v + 0x44)) > d3_rf<M>(0x002BC6AC))) {
         from = M::r32(0x01999164);
         M::w32(v + 0x44, 0x400CCCCDu);
     }

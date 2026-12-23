@@ -28,7 +28,7 @@ template <class M> void d3_StaticFindObjectFast(ppu_context* ctx)
         else {
             ctx->gpr[1] = fr;
             ctx->gpr[3] = fr + slot;
-            ctx->gpr[4] = 0x016349A4;
+            ctx->gpr[4] = 0x01632224;
             ctx->gpr[5] = 0;
             ctx->gpr[6] = 1;
             ctx->gpr[7] = 1;

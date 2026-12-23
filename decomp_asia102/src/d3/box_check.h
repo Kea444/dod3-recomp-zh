@@ -100,7 +100,7 @@ struct Numbers {                                // of 0120B170
     float half, one;
     template <class M> static Numbers get()
     {
-        const uint64_t v = M::r64(0x0120D2D0);
+        const uint64_t v = M::r64(0x0120B160);
         Numbers k;
         memcpy(&k.least, &v, 8);
         k.half = k.one = 0.0f;
@@ -108,8 +108,8 @@ struct Numbers {                                // of 0120B170
     }
     template <class M> void rest()
     {
-        half = d3_rf<M>(0x0120D2D8);
-        one = d3_rf<M>(0x0120D2DC);
+        half = d3_rf<M>(0x0120B168);
+        one = d3_rf<M>(0x0120B16C);
     }
     bool usual() const { return least == 0.0001 && half == 0.5f && one == 1.0f; }
 };
@@ -263,7 +263,7 @@ template <class M> inline int boxes(uint32_t set, const V4* m, const V3& s, cons
     const int32_t count = (int32_t)M::r32(set + 0x10);
     if (count <= 0) return 0;
     const uint32_t data = M::r32(set + 0xC);
-    const float f = s.x * d3_rf<M>(0x0025ACA0);
+    const float f = s.x * d3_rf<M>(0x0025ADA0);
     int hit = 0;
     Numbers num = Numbers::get<M>();
     if (!finite3(m[0]) || !finite3(m[1]) || !finite3(m[2]) || !finite3(m[3]) || num.least != 0.0001) return -1;

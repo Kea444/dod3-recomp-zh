@@ -14,11 +14,11 @@ template <class M> void d3_ScreenSizePair(ppu_context* ctx)
     const uint32_t out = (uint32_t)ctx->gpr[3];
     uint32_t x, y;
     if ((uint32_t)ctx->gpr[5]) {
-        x = capped(0x01A13120, 0x01991260);
-        y = capped(0x01A13120, 0x01991260);
+        x = capped(0x01A13320, 0x01991260);
+        y = capped(0x01A13320, 0x01991260);
     } else {
-        x = capped(0x01A1311C, 0x01991258);
-        y = capped(0x01A1311C, 0x0199125C);
+        x = capped(0x01A1331C, 0x01991258);
+        y = capped(0x01A1331C, 0x0199125C);
     }
     M::w32(out, x);
     M::w32(out + 4, y);

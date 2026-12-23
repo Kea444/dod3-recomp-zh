@@ -11,7 +11,7 @@
 
 namespace shadows {
 
-enum : uint32_t { kStack = 0x01A12A34 };    // the render thread's memory stack: top, end
+enum : uint32_t { kStack = 0x01A12C34 };    // the render thread's memory stack: top, end
 
 // DefaultCalculateSlack (00010390): how many an array with room for max gets when num are needed.
 inline int32_t slack(int32_t num, int32_t max, uint32_t bytes)
@@ -68,7 +68,7 @@ template <class M> bool load(Caster& c, uint32_t s)
     c.groups = planes > 0 ? (planes + 3) / 4 : 0;
     uint32_t p = M::r32(s + 0x260 + 0x100);
     if (!p) p = s + 0x260 + 0x80;
-    const V4u sign = (V4u){} + (c.groups ? M::r32(0x0017E170) : 0);
+    const V4u sign = (V4u){} + (c.groups ? M::r32(0x0017E270) : 0);
     for (int g = 0; g < c.groups; g++, p += 64) {
         c.x[g] = v4_ld<M>(p), c.y[g] = v4_ld<M>(p + 16), c.z[g] = v4_ld<M>(p + 32), c.w[g] = v4_ld<M>(p + 48);
         c.ax[g] = v4_andc(c.x[g], sign), c.ay[g] = v4_andc(c.y[g], sign), c.az[g] = v4_andc(c.z[g], sign);
@@ -100,7 +100,7 @@ template <class M> bool lit_by(ppu_context* ctx, uint64_t sp, uint32_t lc, uint3
     const uint8_t type = M::r8(li + 0x158);
     const bool dominant = type == 3 || type == 5 || type == 7;
     bool known = false;
-    if (!(flags >> 25 & 1) && M::r32(0x01A12DB4) && (M::r32(li + 0x144) >> 19 & 1) &&
+    if (!(flags >> 25 & 1) && M::r32(0x01A12FB4) && (M::r32(li + 0x144) >> 19 & 1) &&
         !(dominant && M::r32(li + 4) == M::r32(prim + 0x84)) && M::r32(li + 0x134) == 0)
         grouped = known = true;
     if (!known && dominant) {

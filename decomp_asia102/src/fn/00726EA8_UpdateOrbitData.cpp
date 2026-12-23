@@ -11,12 +11,12 @@ void func_00726EA8_lifted(ppu_context*);
 
 namespace {
 enum : uint32_t {
-    kTrig = 0x019AD65C,         // GMath.TrigFLOAT, 16384 of them
-    kMinusZero = 0x01A57100,    // a vector of -0
-    kOrigin = 0x01A0C494,       // FVector(0, 0, 0)
-    kSmall = 0x00726910,        // 0.0001
-    kTo360 = 0x00726914,        // 360: turns to degrees
-    kToAngle = 0x001041F4,      // 65536 / 360: degrees to a 16-bit angle
+    kTrig = 0x019AD85C,         // GMath.TrigFLOAT, 16384 of them
+    kMinusZero = 0x01A57300,    // a vector of -0
+    kOrigin = 0x01A0C694,       // FVector(0, 0, 0)
+    kSmall = 0x007269D0,        // 0.0001
+    kTo360 = 0x007269D4,        // 360: turns to degrees
+    kToAngle = 0x00104344,      // 65536 / 360: degrees to a 16-bit angle
     kMaxModules = 16,
 };
 

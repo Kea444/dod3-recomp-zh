@@ -775,7 +775,7 @@ simde_math_quiet(double x) {
     return x;
   }
   simde_memcpy(&tmp, &x, 8);
-  mask = 0x7ff80000;
+  mask = 0x7FF80000;
   mask <<= 32;
   tmp |= mask;
   simde_memcpy(&x, &tmp, 8);

@@ -6,7 +6,7 @@
 
 template <class M> void d3_DofTriovizEnabled(ppu_context* ctx)
 {
-    if (!M::r32(0x01A12DC8)) {
+    if (!M::r32(0x01A12FC8)) {
         ctx->gpr[3] = 0;
         return;
     }

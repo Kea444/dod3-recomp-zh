@@ -5,7 +5,7 @@
 template <class M> void d3_OffsetBoxMeetsVolume(ppu_context* ctx)
 {
     const uint32_t v = (uint32_t)ctx->gpr[3], a = (uint32_t)ctx->gpr[4], b = (uint32_t)ctx->gpr[5], x = (uint32_t)ctx->gpr[6];
-    const uint32_t mask = M::r32(0x0017E170);
+    const uint32_t mask = M::r32(0x0017E270);
     const float o[3] = { d3_rf<M>(a) + d3_rf<M>(b), d3_rf<M>(a + 4) + d3_rf<M>(b + 4), d3_rf<M>(a + 8) + d3_rf<M>(b + 8) };
     const float e[3] = { convex::clear(d3_rf<M>(x), mask), convex::clear(d3_rf<M>(x + 4), mask), convex::clear(d3_rf<M>(x + 8), mask) };
     ctx->gpr[3] = convex::box_meets<M>(v, o, e, mask) ? 1 : 0;

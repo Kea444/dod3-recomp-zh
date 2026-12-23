@@ -4,18 +4,18 @@
 
 namespace draw {
 enum : uint32_t {
-    kDirty = 0x01A2A7E0,            /* 64 bits: 1, 2 vertex streams (2: those stepped per instance), 4 the stencil and
+    kDirty = 0x01A2A9E0,            /* 64 bits: 1, 2 vertex streams (2: those stepped per instance), 4 the stencil and
                                        alpha references, 8 the pixel shader and its constants */
-    kDeclaration = 0x01A2A684,      /* the vertex declaration: 16-byte elements from +8, their count at +0x108 */
+    kDeclaration = 0x01A2A884,      /* the vertex declaration: 16-byte elements from +8, their count at +0x108 */
     kVertexShader = 0x0199E754,     /* +0x38: a byte for each attribute, whether the shader reads it */
-    kStreams = 0x01A2A688,          /* 20 bytes each: buffer, stride, offset, per instance, divider */
-    kBaseVertex = 0x01A2A7CC,
-    kBaseInstance = 0x01A2A7C8,
+    kStreams = 0x01A2A888,          /* 20 bytes each: buffer, stride, offset, per instance, divider */
+    kBaseVertex = 0x01A2A9CC,
+    kBaseInstance = 0x01A2A9C8,
     kUsage = 0x0199E59C,            /* the first attribute of an element's usage */
     kSize = 0x0199E5BC,             /* by element type */
     kType = 0x0199E5F0,
-    kAge = 0x01A2A570,              /* for each attribute: 2 set now, 1 set before and to be taken away, 0 not set */
-    kInstanceBit = 0x015FBDF4,      /* [per instance][attribute]: the bit of the frequency operation mask */
+    kAge = 0x01A2A770,              /* for each attribute: 2 set now, 1 set before and to be taken away, 0 not set */
+    kInstanceBit = 0x015F98D4,      /* [per instance][attribute]: the bit of the frequency operation mask */
 };
 
 /* The vertex streams, for bits 1 and 2 of `dirty`, which are then cleared. False: no room, and nothing is written. */

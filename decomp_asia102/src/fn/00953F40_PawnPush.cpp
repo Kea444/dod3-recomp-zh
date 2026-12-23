@@ -33,14 +33,14 @@ template <class M> bool pushes(ppu_context* ctx, uint32_t p, float* now, bool* h
         }
         return !(M::r32((is_a<M>(p, cls) ? p : 0) + 0x2E58) & 0x20000000);
     }
-    const float until = fma1(d3_rf<M>(p + 0x51C), d3_rf<M>(0x00954958), d3_rf<M>(mesh + 0x1D0));
+    const float until = fma1(d3_rf<M>(p + 0x51C), d3_rf<M>(0x00953C80), d3_rf<M>(mesh + 0x1D0));
     if (!*have_now) {
         *now = d3_rf<M>(world_info<M>() + 0x3C8);
         *have_now = true;
     }
     if (until < *now) return false;
     const uint32_t f = M::r32(p + 0xAC);
-    if ((f & 0xC0000000) == 0xC0000000 || (f & 0x01000000)) return false;
+    if ((f & 0xC0000000) == 0xC0000000 || (f & 0x00FFDE90)) return false;
     const uint32_t s = M::r8(p + 0x10DC);
     return s == 0 || s == 6;
 }
@@ -61,7 +61,7 @@ template <class M> void update_transform(ppu_context* ctx, uint32_t comp)
     }
     M::w32(comp + 0x50, M::r32(comp + 0x50) | 0x20000000);
     const uint32_t f = M::r32(owner + 0xAC);
-    if (((f & 0xC0000000) != 0xC0000000) && !(f & 0x01000000)) return;
+    if (((f & 0xC0000000) != 0xC0000000) && !(f & 0x00FFDE90)) return;
     if (f & 0x08000000) return;
     const uint64_t o = M::r64(owner + 8);
     if ((o & 0x2000000000000000ull) || (o & 0x600)) return;
@@ -146,7 +146,7 @@ template <class M> uint32_t weight(ppu_context* ctx, uint32_t p, uint32_t e)
 {
     const uint32_t d = slot<M>(p, 0xDFC);
     uint32_t v = 0;
-    if (d != 0x019660F8) {                                  // 000C4800: 0
+    if (d != 0x019660C8) {                                  // 000C4800: 0
         ctx->gpr[3] = p;
         vcall<M>(ctx, d);
         v = (uint32_t)ctx->gpr[3];
@@ -159,7 +159,7 @@ template <class M> uint32_t weight(ppu_context* ctx, uint32_t p, uint32_t e)
 template <class M> bool controller_3E0(ppu_context* ctx, uint32_t p)
 {
     const uint32_t c = M::r32(p + 0x460), code = M::r32(slot<M>(c, 0x3E0));
-    if (code == 0x0092230C) {
+    if (code == 0x009219BC) {
         const uint32_t a = M::r32(c + 0x438);
         return a && M::r8(M::r32(M::r32(a + 0x148) + 0x218) + (M::r32(a + 0x40) << 8) + 3) != 0;
     }
@@ -191,11 +191,11 @@ template <class M> void hold_target(ppu_context* ctx, uint32_t p, uint32_t out)
     const float ez = (d3_rf<M>(p + 0x5C) + d3_rf<M>(out + 8)) - d3_rf<M>(p + 0x904);
     float dx = (d3_rf<M>(p + 0x54) + d3_rf<M>(out)) - d3_rf<M>(p + 0x8FC);
     float dy = (d3_rf<M>(p + 0x58) + d3_rf<M>(out + 4)) - d3_rf<M>(p + 0x900);
-    if (fabsf(ez) > d3_rf<M>(0x00954480)) return;
-    const float d2 = fma1(dx, dx, dy * dy), d = (float)sqrt((double)d2), reach = d3_rf<M>(0x00954484);
+    if (fabsf(ez) > d3_rf<M>(0x009537A8)) return;
+    const float d2 = fma1(dx, dx, dy * dy), d = (float)sqrt((double)d2), reach = d3_rf<M>(0x009537AC);
     if (d > reach) return;
     const float far_ = reach - d;
-    if (!(d2 <= d3_rf<M>(0x00954488))) {
+    if (!(d2 <= d3_rf<M>(0x009537B0))) {
         ctx->fpr[1] = dy;
         ctx->fpr[2] = dx;
         D3_CALL(M, ctx, 00A88F64);
@@ -223,7 +223,7 @@ template <class M> void bend_out(uint32_t p, uint32_t out)
     if (!(M::r32(p + 0x7E0) & 0x80000000)) return;
     const uint32_t cfg = M::r32(p + 0x5EC), mode = M::r8(p + 0x5E0);
     const float px = d3_rf<M>(p + 0x54), py = d3_rf<M>(p + 0x58);
-    float r = d3_rf<M>(cfg + 0x188) * d3_rf<M>(mode == 2 || mode == 3 ? 0x00954328 : 0x0095432C);
+    float r = d3_rf<M>(cfg + 0x188) * d3_rf<M>(mode == 2 || mode == 3 ? 0x00953650 : 0x00953654);
     const float ty = d3_rf<M>(p + 0x8F4), y = py + d3_rf<M>(out + 4), x = px + d3_rf<M>(out);
     const float scale = d3_rf<M>(M::r32(p + 0x384) + 0x1B8), tx = d3_rf<M>(p + 0x8F0);
     r = r * scale;
@@ -252,7 +252,7 @@ template <class M> void d3_PawnPush(ppu_context* ctx)
     bool have_now = false;
     if (!pushes<M>(ctx, p, &now, &have_now)) return leave();
     size_parts<M>(ctx, p);
-    const float zero = d3_rf<M>(0x00954BE8);
+    const float zero = d3_rf<M>(0x00953F10);
     uint32_t part = M::r32(p + 0x7C0);
     M::w32(part + 8, 0);
     part = M::r32(p + 0x7C0);
@@ -272,7 +272,7 @@ template <class M> void d3_PawnPush(ppu_context* ctx)
         d3_wf<M>(part + 8, d3_rf<M>(part) - (d3_rf<M>(p + 0x5C) - z));
     }
     const d3v::V3 at = part_place<M>(p, 0);
-    const float half = d3_rf<M>(0x00954BEC);
+    const float half = d3_rf<M>(0x00953F14);
     Cylinder a = { at.x, at.y, at.z };
     cylinder<M>(a, M::r32(p + 0x7C0), half);
     const float mx = d3_rf<M>(out), my = d3_rf<M>(out + 4);
@@ -306,7 +306,7 @@ template <class M> void d3_PawnPush(ppu_context* ctx)
             if (other && other != group) continue;
         }
         if ((flags & 2) && in_list<M>(p, q)) continue;
-        const float least = d3_rf<M>(0x00954BF8);
+        const float least = d3_rf<M>(0x00953F20);
         for (int32_t k = 0; k < (int32_t)M::r32(q + 0x7C4); k++) {
             const uint32_t qp = M::r32(q + 0x7C0) + (uint32_t)k * 32;
             if (d3_rf<M>(qp + 4) < least || d3_rf<M>(qp) < least) continue;
@@ -316,7 +316,7 @@ template <class M> void d3_PawnPush(ppu_context* ctx)
             b.top = b.z + b.h;
             b.bottom = b.z - b.h;
             const float deep = overlap<M>(x, y, a, b);
-            if (deep < d3_rf<M>(0x00954BFC)) continue;
+            if (deep < d3_rf<M>(0x00953F24)) continue;
             if (flagged<M>(p) && flagged<M>(q)) continue;
             const float want = a.r + deep;
             if (q == M::r32(p + 0x13C8)) M::w32(p + 0x12B0, M::r32(p + 0x12B0) | 0x40000);
@@ -339,9 +339,9 @@ template <class M> void d3_PawnPush(ppu_context* ctx)
                 ctx->fpr[2] = x - a.x;
                 D3_CALL(M, ctx, 00A89EFC);
                 ctx->gpr[3] = p;
-                ctx->fpr[2] = (float)((double)(float)(double)(int32_t)M::r32(p + 0x64) * [] { const uint64_t v = M::r64(0x00954C00); double d; memcpy(&d, &v, 8); return d; }());
+                ctx->fpr[2] = (float)((double)(float)(double)(int32_t)M::r32(p + 0x64) * [] { const uint64_t v = M::r64(0x00953F28); double d; memcpy(&d, &v, 8); return d; }());
                 vcall<M>(ctx, slot<M>(p, 0xBC8));
-                const uint64_t v = M::r64(0x00954C08);
+                const uint64_t v = M::r64(0x00953F30);
                 double deg;
                 memcpy(&deg, &v, 8);
                 const float lim = (float)((double)d3_rf<M>(M::r32(p + 0x5EC) + 0x1C8) * deg);
@@ -361,7 +361,7 @@ template <class M> void d3_PawnPush(ppu_context* ctx)
                 if (M::r8(kind + 0x64)) fromx = a.x, fromy = a.y;      // from where it is, not from where it goes
                 float dx = fromx - b.x, dy = fromy - b.y;
                 const float d2 = fma1(zero, zero, fma1(dx, dx, dy * dy));
-                if (!(d2 <= d3_rf<M>(0x00954C10))) {
+                if (!(d2 <= d3_rf<M>(0x00953F38))) {
                     ctx->fpr[1] = dy;
                     ctx->fpr[2] = dx;
                     D3_CALL(M, ctx, 00A88F64);

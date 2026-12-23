@@ -13,7 +13,7 @@ namespace d3oct {
 using d3v::V3;
 using d3v::fma1;
 
-enum : uint32_t { kTag = 0x01990DD8, kZero = 0x00105A10, kHalf = 0x00105A14, kFrame = 0x120 };
+enum : uint32_t { kTag = 0x01990DD8, kZero = 0x00105B60, kHalf = 0x00105B64, kFrame = 0x120 };
 
 struct Centre { float x, y, z, half; };
 

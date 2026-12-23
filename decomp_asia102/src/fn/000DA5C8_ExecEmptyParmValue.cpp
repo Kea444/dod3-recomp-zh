@@ -6,11 +6,11 @@
 
 template <class M> void d3_ExecEmptyParmValue(ppu_context* ctx)
 {
-    const uint32_t f = M::r32(0x019AD608);
+    const uint32_t f = M::r32(0x019AD808);
     M::w32(0x0197FFD8, 0);
     M::w32(0x0197FFD4, 0);
     M::w32(0x0197FFB4, 0);
-    M::w32(0x019AD608, f | 2);
+    M::w32(0x019AD808, f | 2);
     ctx->gpr[3] = 0x019B0000;
 }
 template void d3_ExecEmptyParmValue<MemDirect>(ppu_context*);

@@ -79,7 +79,7 @@ template <class M> void d3_InitShadows(ppu_context* ctx)
                 }
             }
             for (uint32_t a = 0x1D8; a <= 0x1E0; a += 4) M::w32(f + a, 0);
-            if (M::r32(0x01A1313C)) {                                   // shadows of the whole scene, for the first view
+            if (M::r32(0x01A1333C)) {                                   // shadows of the whole scene, for the first view
                 M::w32(f + 0x1F8, 0), M::w32(f + 0x1FC, 0), M::w32(f + 0x200, 0);
                 const int32_t views = (int32_t)M::r32(self + 0x5C);
                 for (int32_t v = 0; v < views && v < 2; v++) {          // the second only adds its 1.0 to the list
@@ -95,7 +95,7 @@ template <class M> void d3_InitShadows(ppu_context* ctx)
                         ctx->gpr[3] = light, ctx->gpr[4] = view, ctx->gpr[5] = (uint64_t)(int64_t)s, ctx->gpr[6] = frame + 112;
                         d3_icall<M>(ctx, M::r32(M::r32(M::r32(light) + 0x44)));
                         if (!(uint32_t)ctx->gpr[3]) continue;
-                        const int32_t want = (int32_t)M::r32(s ? 0x01A1311C : 0x01A13120);
+                        const int32_t want = (int32_t)M::r32(s ? 0x01A1331C : 0x01A13320);
                         const int32_t x = held(want, (int32_t)M::r32(s ? 0x01991258 : 0x01991260)), y = held(want, (int32_t)M::r32(s ? 0x0199125C : 0x01991260));
                         const uint32_t made = stack_bytes<M>(ctx, 1344, 16);
                         if (made) {
@@ -143,7 +143,7 @@ template <class M> void d3_InitShadows(ppu_context* ctx)
 lights_done:
     ctx->gpr[3] = self;
     D3_CALL(M, ctx, 00775BDC);
-    if (M::r32(0x01A24CD4)) M::w32(0x01A24CD4, 0);
+    if (M::r32(0x01A24ED4)) M::w32(0x01A24ED4, 0);
     if (one) {
         ctx->gpr[3] = one;
         D3_CALL(M, ctx, 00010230);

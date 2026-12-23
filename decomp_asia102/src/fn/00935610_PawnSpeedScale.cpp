@@ -7,8 +7,8 @@ template <class M> void d3_PawnSpeedScale(ppu_context* ctx)
 {
     const uint32_t p = (uint32_t)ctx->gpr[3];
     const uint32_t s = M::r32(p + (M::r32(p + 0x60C) << 2) + 0x604);
-    ctx->fpr[1] = (double)(s ? d3_rf<M>(s + 0xC4) * d3_rf<M>(0x009362E4) : d3_rf<M>(0x009362E0));
-    ctx->gpr[3] = 0x009362E0;   // r3: the constants' address, as the original leaves it
+    ctx->fpr[1] = (double)(s ? d3_rf<M>(s + 0xC4) * d3_rf<M>(0x0093560C) : d3_rf<M>(0x00935608));
+    ctx->gpr[3] = 0x00935608;   // r3: the constants' address, as the original leaves it
 }
 template void d3_PawnSpeedScale<MemDirect>(ppu_context*);
 template void d3_PawnSpeedScale<MemOverlay>(ppu_context*);

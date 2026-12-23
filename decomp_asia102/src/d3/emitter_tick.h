@@ -16,7 +16,7 @@ namespace d3em {
 
 enum : uint32_t {
     kTypeDataClass = 0x0199C0B8,        // UParticleModuleTypeDataBase's class, 0 until it is made
-    kZeroTime = 0x0035E6A0,             // a float, and the double at +8: 0
+    kZeroTime = 0x0035E7A0,             // a float, and the double at +8: 0
     kZeroSpawn = 0x0008B6F0,
 };
 inline uint32_t bit(uint32_t v, int n) { return v >> n & 1; }
@@ -204,17 +204,17 @@ template <class M> inline void emitter_tick(ppu_context* ctx, uint32_t inst, dou
     };
     uint32_t code = slot_code<M>(M::r32(inst), 0x24);
     double delay;
-    if (code == 0x00724C48) delay = time_setup<M>(ctx, inst, dt, lod);
+    if (code == 0x00724D08) delay = time_setup<M>(ctx, inst, dt, lod);
     else {
         call(code);
         delay = ctx->fpr[1];
     }
     code = slot_code<M>(M::r32(inst), 0x88);
     ctx->gpr[3] = inst;
-    if (code == 0x007290E0) D3_CALL(M, ctx, 007291A0);
+    if (code == 0x007291A0) D3_CALL(M, ctx, 007291A0);
     else d3_icall<M>(ctx, code);
     code = slot_code<M>(M::r32(inst), 0x28);
-    if (code == 0x00724F98) d3_wf<M>(inst + 0xDC, spawn<M>(ctx, inst, dt, lod, (uint32_t)suppress != 0, first != 0));
+    if (code == 0x00725058) d3_wf<M>(inst + 0xDC, spawn<M>(ctx, inst, dt, lod, (uint32_t)suppress != 0, first != 0));
     else {
         ctx->gpr[6] = suppress;
         ctx->gpr[7] = first;
@@ -225,11 +225,11 @@ template <class M> inline void emitter_tick(ppu_context* ctx, uint32_t inst, dou
     ctx->gpr[5] = 1202;
     ctx->gpr[3] = inst;
     ctx->fpr[1] = dt;
-    if (code == 0x00726540) D3_CALL(M, ctx, 00726600);
+    if (code == 0x00726600) D3_CALL(M, ctx, 00726600);
     else d3_icall<M>(ctx, code);
     M::w32(inst + 0x144, M::r32(M::r32(lod + 0x44) + 0x44));
     code = slot_code<M>(M::r32(inst), 0x2C);
-    if (code == 0x0072505C) {
+    if (code == 0x0072511C) {
         const uint32_t type = M::r32(lod + 0x54);
         ctx->gpr[1] = sp - 0x80;
         const uint32_t m = cast_type_data<M>(ctx, type);
@@ -237,13 +237,13 @@ template <class M> inline void emitter_tick(ppu_context* ctx, uint32_t inst, dou
         ctx->gpr[1] = sp;
     } else call(code);
     code = slot_code<M>(M::r32(inst), 0x30);
-    if (code == 0x007250C4) {
+    if (code == 0x00725184) {
         ctx->gpr[1] = sp - 0xB0;
         update_modules<M>(ctx, inst, dt, lod, 30, 0x128);
         ctx->gpr[1] = sp;
     } else call(code);
     code = slot_code<M>(M::r32(inst), 0x34);
-    if (code == 0x007252FC) {
+    if (code == 0x007253BC) {
         const uint32_t type = M::r32(lod + 0x54);
         ctx->gpr[1] = sp - 0x90;
         const uint32_t m = cast_type_data<M>(ctx, type);
@@ -257,16 +257,16 @@ template <class M> inline void emitter_tick(ppu_context* ctx, uint32_t inst, dou
         code = slot_code<M>(M::r32(inst), 0x68);
         ctx->gpr[3] = inst;
         ctx->fpr[1] = dt;
-        if (code == 0x00726DE8) D3_CALL(M, ctx, 00726EA8);
+        if (code == 0x00726EA8) D3_CALL(M, ctx, 00726EA8);
         else d3_icall<M>(ctx, code);
         code = slot_code<M>(M::r32(inst), 0x48);
         ctx->gpr[3] = inst;
         ctx->fpr[1] = dt;
-        if (code == 0x00725AB8) D3_CALL(M, ctx, 00725B78);
+        if (code == 0x00725B78) D3_CALL(M, ctx, 00725B78);
         else d3_icall<M>(ctx, code);
     }
     code = slot_code<M>(M::r32(inst), 0x38);
-    if (code == 0x0072539C) final_update<M>(ctx, inst, dt, lod);
+    if (code == 0x0072545C) final_update<M>(ctx, inst, dt, lod);
     else call(code);
     const float t = (float)((double)d3_rf<M>(inst + 0xE4) + delay);
     M::w32(inst + 0x120, 1);

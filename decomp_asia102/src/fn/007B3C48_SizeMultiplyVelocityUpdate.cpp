@@ -13,7 +13,7 @@ enum : uint32_t {
     kAxes = 0x60,               // bits 31, 30, 29: x, y, z
     kCapMax = 0x64,
     kCapMin = 0x70,
-    kSeed = 0x019BD6A0,         // the global random numbers' state (appSRand)
+    kSeed = 0x019BD8A0,         // the global random numbers' state (appSRand)
     kMul = 0x0BB38435u,
     kAdd = 0x3619636Bu,
 };

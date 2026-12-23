@@ -164,7 +164,7 @@ template <class M, class C> struct LineWalk {
         if (count <= 0) return false;
         if (!ready) {
             ready = true;
-            constexpr uint32_t k = 0x115AEC8;
+            constexpr uint32_t k = 0x01158D58;
             near_minus = d3_rf<M>(k), near_plus = d3_rf<M>(k + 4), zero = d3_rf<M>(k + 8), one = d3_rf<M>(k + 12);
             tiny = d3_rf<M>(k + 16), half = d3_rf<M>(k + 20);
             c.mesh(&triangles, &vertices, &stride);
@@ -226,7 +226,7 @@ template <class M, class C> struct LineWalk {
             grow = _mm256_set_m128(g, _mm_xor_ps(g, _mm_set1_ps(-0.0f)));
             start = _mm256_set_m128(s4, s4);
             inv = _mm256_set_m128(i4, i4);
-            one_ = d3_rf<M>(0x15FBEDC);
+            one_ = d3_rf<M>(0x015F99BC);
         }
         for (;;) {
             // down from here, the nearer child each time
@@ -367,8 +367,8 @@ template <class M, class C> struct BoxWalk {
         if (!(f >= 0.0f)) return false;
         if (!one_ready) {
             one_ready = true;
-            one = d3_rf<M>(0x3B2820);
-            const __m128 e = _mm_set1_ps(d3_rf<M>(0x3B2824));
+            one = d3_rf<M>(0x003B2920);
+            const __m128 e = _mm_set1_ps(d3_rf<M>(0x003B2924));
             eps = _mm256_set_m128(e, _mm_xor_ps(e, _mm_set1_ps(-0.0f)));
         }
         if (f > one) return false;

@@ -5,7 +5,7 @@
 
 template <class M> void d3_ClassFlagsMatch(ppu_context* ctx)
 {
-    ctx->gpr[3] = ((M::r32(M::r32((uint32_t)ctx->gpr[3]) + 0x18) | 1) & M::r32(0x01A1E310)) ? 1 : 0;
+    ctx->gpr[3] = ((M::r32(M::r32((uint32_t)ctx->gpr[3]) + 0x18) | 1) & M::r32(0x01A1E510)) ? 1 : 0;
 }
 template void d3_ClassFlagsMatch<MemDirect>(ppu_context*);
 template void d3_ClassFlagsMatch<MemOverlay>(ppu_context*);

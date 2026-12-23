@@ -16,7 +16,7 @@
 
 namespace depth_pass {
 enum : uint32_t {
-    kPlainVertex = 0x01AE7030,      /* the plain policy's vertex shader's type */
+    kPlainVertex = 0x01AE71B0,      /* the plain policy's vertex shader's type */
     kBias = 0x0008B6F0,
 };
 
@@ -81,9 +81,9 @@ template <class M> inline void factory_set(ppu_context* ctx, uint64_t frame, uin
     const uint32_t p = M::r32(shader + 0x64);
     if (!p) return;
     const uint32_t vt = M::r32(p);
-    if (vt == 0x0165A1E0) return;
+    if (vt == 0x01657A60) return;
     ctx->gpr[1] = frame;
-    if (vt == 0x016563C4 && skin_vertex::bones<M>(ctx, p, shader, factory)) return;
+    if (vt == 0x01653C44 && skin_vertex::bones<M>(ctx, p, shader, factory)) return;
     ctx->gpr[1] = frame;
     ctx->gpr[3] = p;
     ctx->gpr[4] = shader;

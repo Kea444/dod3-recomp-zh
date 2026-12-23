@@ -13,7 +13,7 @@ template <class M> void d3_DistributionRandomLookup(ppu_context* ctx)
 {
     using namespace ppud;
     const uint32_t t = (uint32_t)ctx->gpr[3], out = (uint32_t)ctx->gpr[5], stream = (uint32_t)ctx->gpr[6];
-    const uint32_t seed_at = stream ? stream : 0x019BD6A0;
+    const uint32_t seed_at = stream ? stream : 0x019BD8A0;
     const uint32_t seed = M::r32(seed_at) * 0x0BB38435u + 0x3619636Bu;
     M::w32(seed_at, seed);
     const uint32_t bits = (seed & 0x007FFFFFu) | 0x3F800000u;

@@ -7,8 +7,8 @@
 
 namespace {
 enum : uint32_t {
-    kConst = 0x00725AA0,        // 262144, -262144, 0, 2 pi, 1 / (2 pi)
-    kMinusZero = 0x01A57100,
+    kConst = 0x00725B60,        // 262144, -262144, 0, 2 pi, 1 / (2 pi)
+    kMinusZero = 0x01A57300,
 };
 
 inline float max3abs(d3p_v4 v)

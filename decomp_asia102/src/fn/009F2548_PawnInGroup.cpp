@@ -9,7 +9,7 @@
 D3_LIFTED_DECL(009F2548);
 
 namespace {
-enum : uint32_t { kNamesReady = 0x01990CB8, kPawnClass = 0x019A72B8 };
+enum : uint32_t { kNamesReady = 0x01990CB8, kPawnClass = 0x019A7278 };
 }
 
 template <class M> void d3_PawnInGroup(ppu_context* ctx)

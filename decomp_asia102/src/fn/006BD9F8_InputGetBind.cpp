@@ -30,8 +30,8 @@ template <class M> void d3_InputGetBind(ppu_context* ctx)
         }
         return false;
     };
-    const bool ctrl = pressed(0x01A17518, 0x01A17520), shift = pressed(0x01A17508, 0x01A17510);
-    const bool alt = pressed(0x01A17528, 0x01A17530);
+    const bool ctrl = pressed(0x01A17718, 0x01A17720), shift = pressed(0x01A17708, 0x01A17710);
+    const bool alt = pressed(0x01A17728, 0x01A17730);
     for (int32_t i = (int32_t)M::r32(in + 0x7C) - 1; i >= 0; i--) {
         const uint32_t b = M::r32(in + 0x78) + (uint32_t)i * 24u;
         r3 = M::r64(key);

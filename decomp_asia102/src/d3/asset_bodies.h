@@ -77,7 +77,7 @@ struct Bones {
     template <class M> void matrix(uint32_t at, V4* m)
     {
         if (!at) {
-            for (int i = 0; i < 4; i++) m[i] = v4_ld<M>(0x01A0C4C0 + 16 * i);
+            for (int i = 0; i < 4; i++) m[i] = v4_ld<M>(0x01A0C6C0 + 16 * i);
             return;
         }
         V4 row[4];

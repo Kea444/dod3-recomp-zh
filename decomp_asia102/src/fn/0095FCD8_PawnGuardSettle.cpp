@@ -1,5 +1,5 @@
 // D3FN 0095FCD8 PawnGuardSettle ret=none unused=f1
-// (pawn, out) (1 caller): with flag 0x400000 of 0x844: when the byte at 0x840 is set, out's 0x88..0x90 take the pawn's
+// (pawn, out) (1 caller): with flag 0x00400100 of 0x844: when the byte at 0x840 is set, out's 0x88..0x90 take the pawn's
 // 0x870..0x878, 0x8A4 its attack entry's (as 0095D3B8) 0x38, out's 0x98 the pawn's 0x8A0, and the timer (0x8B8) is
 // cleared, the constant at 0095FCC8 standing in for it; then the flag is cleared once the timer is below the constant
 // at 0095FCCC, |entry 0x38 - 0x8A4| below the one at 0095FCD0 and |out 0x98 - 0x8A0| below 0095FCCC. Steps as the
@@ -26,11 +26,11 @@ template <class M> void d3_PawnGuardSettle(ppu_context* ctx)
         const float a0 = d3_rf<M>(s + 0x8A0);
         d3_wf<M>(s + 0x8A4, d3_rf<M>(entry() + 0x38));
         d3_wf<M>(o + 0x98, a0);
-        timer = f(0x00960990);
+        timer = f(0x0095FCC8);
         M::w32(s + 0x8B8, 0);
         w = M::r32(s + 0x844);
     }
-    const double c1 = f(0x00960994), c2 = f(0x00960998);
+    const double c1 = f(0x0095FCCC), c2 = f(0x0095FCD0);
     const double d2 = subs(f(o + 0x98), f(s + 0x8A0));
     const double d3 = subs(f(entry() + 0x38), f(s + 0x8A4));
     const auto at_least = [](double x, double k) { return x > k || x == k; };

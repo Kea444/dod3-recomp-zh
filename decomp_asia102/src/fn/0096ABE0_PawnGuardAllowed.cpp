@@ -1,5 +1,5 @@
 // D3FN 0096ABE0 PawnGuardAllowed ret=r3
-// ASqex03GamePawn slot 0x9B4: 1 when (flag 0x1000000 of 0x460 -> 0x4B4 -> 0x40 set, no 0xA70, and the class data's
+// ASqex03GamePawn slot 0x9B4: 1 when (flag 0x00FFDE90 of 0x460 -> 0x4B4 -> 0x40 set, no 0xA70, and the class data's
 // (0x5EC) 0x140 top bit or 0x13C bit 0 set) or (0x5EC -> 0x140 bit 0x40000000 and 0x844 bit 0x1000 set), else 0.
 #include "cpu/decomp.h"
 

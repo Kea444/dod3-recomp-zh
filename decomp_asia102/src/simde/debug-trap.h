@@ -39,9 +39,9 @@
 #  elif defined(__thumb__)
      static inline void simde_trap(void) { __asm__ __volatile__(".inst 0xde01"); }
 #  elif defined(__aarch64__)
-     static inline void simde_trap(void) { __asm__ __volatile__(".inst 0xd4200000"); }
+     static inline void simde_trap(void) { __asm__ __volatile__(".inst 0xD4200000"); }
 #  elif defined(__arm__)
-     static inline void simde_trap(void) { __asm__ __volatile__(".inst 0xe7f001f0"); }
+     static inline void simde_trap(void) { __asm__ __volatile__(".inst 0xE7F001F0"); }
 #  elif defined (__alpha__) && !defined(__osf__)
      static inline void simde_trap(void) { __asm__ __volatile__("bpt"); }
 #  elif defined(_54_)

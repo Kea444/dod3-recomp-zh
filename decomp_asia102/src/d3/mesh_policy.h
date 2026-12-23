@@ -16,8 +16,8 @@
 
 namespace mesh_policy {
 enum : uint32_t {
-    kVtable = 0x016BFE20,
-    kMaterialVtable = 0x0163A2A8,
+    kVtable = 0x016BD6A0,
+    kMaterialVtable = 0x01637B28,
     kOwner = 0xA8,
 };
 

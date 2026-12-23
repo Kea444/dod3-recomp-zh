@@ -52,7 +52,7 @@ template <class M> void d3_AudioDeviceUpdate(ppu_context* ctx)
     ctx->gpr[5] = first;
     ctx->gpr[6] = tick;
     D3_CALL(M, ctx, 00375528);
-    M::w32(0x01A15C44, M::r32(0x01A15C44) & ~3u);
+    M::w32(0x01A15E44, M::r32(0x01A15E44) & ~3u);
     const uint32_t data = M::r32(arr);
     ctx->gpr[3] = data;
     if (data) {

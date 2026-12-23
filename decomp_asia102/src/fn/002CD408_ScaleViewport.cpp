@@ -9,8 +9,8 @@
 
 template <class M> void d3_ScaleViewport(ppu_context* ctx)
 {
-    const uint32_t k = 0x002CD2F4;
-    const float scale = d3_rf<M>(0x01A130E0);
+    const uint32_t k = 0x002CD3F4;
+    const float scale = d3_rf<M>(0x01A132E0);
     if (scale == d3_rf<M>(k) || M::r32((uint32_t)ctx->gpr[3] + 0x420)) return;
     const uint32_t px = (uint32_t)ctx->gpr[4], py = (uint32_t)ctx->gpr[5], pw = (uint32_t)ctx->gpr[6], ph = (uint32_t)ctx->gpr[7];
     const float k1 = d3_rf<M>(k + 4), k2 = d3_rf<M>(k + 8), k3 = d3_rf<M>(k + 0xC);

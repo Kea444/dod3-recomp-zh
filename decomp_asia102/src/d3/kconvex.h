@@ -105,12 +105,12 @@ inline float turned(float r) { return r != r ? r : -r; }
 // 0120B3C0: one separating axis; false when nothing can be hit.
 template <class M> inline bool axis(Sweep& s, Corners& c, uint32_t body, const V3& n)
 {
-    if (!((double)fma1(n.z, n.z, fma1(n.x, n.x, n.y * n.y)) >= rd64<M>(0x0120D508))) return true;
+    if (!((double)fma1(n.z, n.z, fma1(n.x, n.x, n.y * n.y)) >= rd64<M>(0x0120B398))) return true;
     if (!c.loaded) load<M>(c, body);
     const float ay = __builtin_fabsf(d3v::dot(n, s.box[1])), ax = __builtin_fabsf(d3v::dot(n, s.box[0])), az = __builtin_fabsf(d3v::dot(n, s.box[2]));
     const float r = fma1(s.extent.z, az, fma1(s.extent.x, ax, s.extent.y * ay)), from = d3v::dot(n, s.start), to = d3v::dot(n, s.end);
-    float lo = d3_rf<M>(0x0120D514), hi = d3_rf<M>(0x0120D510);
-    const float tiny = d3_rf<M>(0x0120D518);
+    float lo = d3_rf<M>(0x0120B3A4), hi = d3_rf<M>(0x0120B3A0);
+    const float tiny = d3_rf<M>(0x0120B3A8);
     span<M>(c, n, lo, hi);
     lo = lo - r;
     hi = hi + r;
@@ -130,9 +130,9 @@ template <class M> inline bool axis(Sweep& s, Corners& c, uint32_t body, const V
                 s.touch_n = n;
             }
         }
-        if (!((double)far_ >= rd64<M>(0x0120D520))) return !(lo > from) && !(hi < from);
+        if (!((double)far_ >= rd64<M>(0x0120B3B0))) return !(lo > from) && !(hi < from);
     }
-    const float one = d3_rf<M>(0x0120D528), zero = d3_rf<M>(0x0120D51C), inv = one / way;
+    const float one = d3_rf<M>(0x0120B3B8), zero = d3_rf<M>(0x0120B3AC), inv = one / way;
     const float a = (hi - from) * inv, b = (lo - from) * inv;
     float in, out;
     V3 m;
@@ -159,7 +159,7 @@ template <class M> inline bool axis(Sweep& s, Corners& c, uint32_t body, const V
 
 template <class M> inline V3 unit(V3 v)
 {
-    d3v::safe_normal(d3_rf<M>(0x005E8730), d3_rf<M>(0x005E8734), d3_rf<M>(0x005E8718), d3_rf<M>(0x005E8738), v);
+    d3v::safe_normal(d3_rf<M>(0x005E87F0), d3_rf<M>(0x005E87F4), d3_rf<M>(0x005E87D8), d3_rf<M>(0x005E87F8), v);
     return v;
 }
 
@@ -169,11 +169,11 @@ template <class M> inline void convex(uint32_t body, Hit& hit, const V3* box, co
     if (!M::r32(body + 0x1C)) return;
     const int32_t planes = (int32_t)M::r32(body + 0x40);
     if (!planes) return;
-    const float zero = d3_rf<M>(0x005E8718);
+    const float zero = d3_rf<M>(0x005E87D8);
     if (extent.x == zero && extent.y == zero && extent.z == zero) {
         const V3 dir = { end.x - start.x, end.y - start.y, end.z - start.z };
-        float leave = d3_rf<M>(0x005E871C), enter = d3_rf<M>(0x005E8720);
-        const double eps = rd64<M>(0x005E8728);
+        float leave = d3_rf<M>(0x005E87DC), enter = d3_rf<M>(0x005E87E0);
+        const double eps = rd64<M>(0x005E87E8);
         V3 n = { zero, zero, zero };
         const uint32_t p = M::r32(body + 0x3C);
         for (int32_t i = 0; i < planes; i++) {
@@ -249,7 +249,7 @@ template <class M> inline void convex(uint32_t body, Hit& hit, const V3* box, co
         if (yes) {
             hit.time = 0.0f;
             const V3 dir = unit<M>({ end.x - start.x, end.y - start.y, end.z - start.z }), w = unit<M>(t);
-            const float k = d3_rf<M>(0x005E873C);
+            const float k = d3_rf<M>(0x005E87FC);
             hit.n = unit<M>({ turned(fma1(dir.x, k, -w.x)), turned(fma1(dir.y, k, -w.y)), turned(fma1(dir.z, k, -w.z)) });
             return;
         }

@@ -10,7 +10,7 @@ template <class M> void d3_PawnScaleGauge(ppu_context* ctx)
     const uint32_t p = (uint32_t)ctx->gpr[3];
     const uint32_t o = M::r32(p + 0x23E0);
     if (!o) return;
-    const double c = (double)d3_rf<M>(0x00450C60);
+    const double c = (double)d3_rf<M>(0x00450D40);
     const double v = fused((double)d3_rf<M>(p + 0x14D4), c, c, true, true);
     M::w32(o + 0x50, M::r32(o + 0x50) | 0x10000000u);
     const double r = muls((double)d3_rf<M>(M::r32(p + 0x2CC0) + 0x1C0), v);

@@ -8,7 +8,7 @@
 template <class M> void d3_SetConditionalRehashStack(ppu_context* ctx)
 {
     tset::conditional_rehash<M>(ctx, (uint32_t)ctx->gpr[3], (uint32_t)ctx->gpr[4], (uint32_t)ctx->gpr[5] != 0,
-                                [](uint32_t e) { return M::r32(M::r32(e) + 0x118); }, 0xB0, 16, 8, 0xC, 0x01A12A34);
+                                [](uint32_t e) { return M::r32(M::r32(e) + 0x118); }, 0xB0, 16, 8, 0xC, 0x01A12C34);
 }
 template void d3_SetConditionalRehashStack<MemDirect>(ppu_context*);
 template void d3_SetConditionalRehashStack<MemOverlay>(ppu_context*);

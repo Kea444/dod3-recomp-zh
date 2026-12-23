@@ -77,7 +77,7 @@ struct Check {
         const uint32_t e = M::r32(set + 0xC);
         if (!shapes_read) {
             shapes_read = true;
-            f = scale.x * d3_rf<M>(0x0025ACA0);
+            f = scale.x * d3_rf<M>(0x0025ADA0);
             least = Numbers::get<M>().least;
         }
         sh = shape<M>(e, f);
@@ -113,7 +113,7 @@ struct Check {
             turned(sh, g, scale, b.k.nz, a, c);
             if ((bits(gt(len, v4_splat(1e-6f))) & 7) == 7 && finite3(a[0] + a[1] + a[2] + c) && apart(a, c, sh.half, box, vabs(m[3]))) return false;
         }
-        if (!unit_directions<M>(m, 0x00978C20, 0x00978C30, 0x00978C38)) return false;
+        if (!unit_directions<M>(m, 0x00977F50, 0x00977F60, 0x00977F68)) return false;
         const uint32_t set = body + 0x48;
         if (tame) {
             Numbers num;
@@ -230,8 +230,8 @@ template <class M> void d3_PawnBodiesPointCheck(ppu_context* ctx)
         s.z *= f;
     }
     c.scale = s;
-    const float zero = d3_rf<M>(0x00978C24);
-    float best = d3_rf<M>(0x00978C28);
+    const float zero = d3_rf<M>(0x00977F54);
+    float best = d3_rf<M>(0x00977F58);
     M::w32(res + 0x20, 0x3F800000u);
     c.place = c.normal = { 0.0f, 0.0f, 0.0f };
     bool found = false, ready = false;
@@ -271,7 +271,7 @@ template <class M> void d3_PawnBodiesPointCheck(ppu_context* ctx)
             const V3 p = d3v::rd3<M>(c.loc_ea), e = d3v::rd3<M>(c.ext_ea);
             c.box.at = (V4){ p.x, p.y, p.z, 0.0f };
             c.box.size = (V4){ e.x, e.y, e.z, 0.0f };
-            const float near1 = d3_rf<M>(0x00630C40);
+            const float near1 = d3_rf<M>(0x00630D00);
             c.box_ok = finite3(c.box.at) && finite3(c.box.size) && finite3((V4){ s.x, s.y, s.z, 0.0f }) && near1 == 1e-4f;
             c.even = !(__builtin_fabsf(s.x - s.y) >= near1) && !(__builtin_fabsf(s.y - s.z) >= near1);
         }
@@ -290,7 +290,7 @@ template <class M> void d3_PawnBodiesPointCheck(ppu_context* ctx)
                 if (!material) return 0;
                 const uint32_t prop = M::r32(material + 0x9C);
                 if (!prop) return 0;
-                cls = M::r32(0x019A71E4);
+                cls = M::r32(0x019A71A4);
                 if (!cls) {
                     ok = false;
                     return 0;

@@ -8,7 +8,7 @@ template <class M> void d3_RotationTranslationMatrix(ppu_context* ctx)
 {
     using namespace ppud;
     const uint32_t o = (uint32_t)ctx->gpr[3], t = (uint32_t)ctx->gpr[4];
-    const double c = (double)d3_rf<M>(0x005E68C0);
+    const double c = (double)d3_rf<M>(0x005E6980);
     const double tx = muls((double)d3_rf<M>(t + 0x24), c), ty = muls((double)d3_rf<M>(t + 0x28), c);
     const double tz = muls((double)d3_rf<M>(t + 0x2C), c);
     float m[9];

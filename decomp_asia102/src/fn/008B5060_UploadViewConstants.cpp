@@ -25,7 +25,7 @@ template <class M> void d3_UploadViewConstants(ppu_context* ctx)
     static const uint32_t kArgs[3][3] = { { 0, 4, 0 }, { 4, 1, 0x70 }, { 5, 1, 0x80 } };
     ctx->gpr[1] = sp;
     for (const auto& c : kArgs) {
-        ctx->gpr[3] = M::r32(0x01AC3E38);
+        ctx->gpr[3] = M::r32(0x01AC3FB8);
         ctx->gpr[4] = c[0];
         ctx->gpr[5] = c[1];
         ctx->gpr[6] = c[2] ? (uint64_t)sp + c[2] : (uint64_t)s + 0x1D0;
@@ -34,11 +34,11 @@ template <class M> void d3_UploadViewConstants(ppu_context* ctx)
     ctx->gpr[1] = entry;
     uint32_t q[16];
     for (uint32_t k = 0; k < 16; k++) q[k] = M::r32(((s + 0x1D0 + (k >> 2) * 16) & ~15u) + (k & 3) * 4);
-    for (uint32_t k = 0; k < 16; k++) M::w32(0x01A2A630 + 4 * k, q[k]);
-    M::w32(0x01A2A670, M::r32(s + 0x250));
-    M::w32(0x01A2A674, M::r32(s + 0x254));
-    M::w32(0x01A2A678, M::r32(s + 0x258));
-    M::w32(0x01A2A67C, 0x3F800000u);
+    for (uint32_t k = 0; k < 16; k++) M::w32(0x01A2A830 + 4 * k, q[k]);
+    M::w32(0x01A2A870, M::r32(s + 0x250));
+    M::w32(0x01A2A874, M::r32(s + 0x254));
+    M::w32(0x01A2A878, M::r32(s + 0x258));
+    M::w32(0x01A2A87C, 0x3F800000u);
 }
 template void d3_UploadViewConstants<MemDirect>(ppu_context*);
 template void d3_UploadViewConstants<MemOverlay>(ppu_context*);

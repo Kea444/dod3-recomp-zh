@@ -1,5 +1,5 @@
 // D3FN 0051231C PawnAcceptsActor ret=r3 depth=2
-// APawn slot 0x1B4 (pawn, component, actor, flags): without flag 1, 0 unless bit 0x200000 of 0x200 and flag 0x10; then
+// APawn slot 0x1B4 (pawn, component, actor, flags): without flag 1, 0 unless bit 0x00200100 of 0x200 and flag 0x10; then
 // 1 without flag 0x40, else with an actor what 002D7118 (actor, pawn, component) says, else 0.
 // D3ALSO 002D7118
 #include "cpu/decomp.h"

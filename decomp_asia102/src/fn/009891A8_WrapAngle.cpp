@@ -18,7 +18,7 @@ template <class M> inline double dbl(uint32_t ea)
 template <class M> void d3_WrapAngle(ppu_context* ctx)
 {
     double x = ctx->fpr[1];
-    const double hi = dbl<M>(0x00989E60), turn = dbl<M>(0x00989E68), lo = dbl<M>(0x00989E70);
+    const double hi = dbl<M>(0x00989190), turn = dbl<M>(0x00989198), lo = dbl<M>(0x009891A0);
     if (!(x <= hi))
         for (;;) {
             x = (double)(float)(x - turn);
@@ -34,7 +34,7 @@ template <class M> void d3_WrapAngle(ppu_context* ctx)
             if (!(x <= lo)) break;
         }
     ctx->fpr[1] = x;
-    ctx->gpr[3] = 0x00989E60;   // r3 = the constants' address, as the original leaves it
+    ctx->gpr[3] = 0x00989190;   // r3 = the constants' address, as the original leaves it
 }
 template void d3_WrapAngle<MemDirect>(ppu_context*);
 template void d3_WrapAngle<MemOverlay>(ppu_context*);

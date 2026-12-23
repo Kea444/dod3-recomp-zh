@@ -7,11 +7,11 @@ template <class M> void d3_PawnGaugeValue(ppu_context* ctx)
 {
     const uint32_t p = (uint32_t)ctx->gpr[3];
     const uint32_t action = M::r32(p + 0x5EC);
-    const float none = d3_rf<M>(0x001B3910);
+    const float none = d3_rf<M>(0x001B3A10);
     float r = none;
     if (action) {
         const float v = d3_rf<M>(p + 0x2AAC);
-        if (v > d3_rf<M>(0x001B3914)) {
+        if (v > d3_rf<M>(0x001B3A14)) {
             const uint32_t kind = M::r32(action + 0x114);
             ctx->gpr[3] = kind;   // r3: the kind once it is read, else the pawn (as the original leaves it)
             const int32_t k = (int32_t)kind;

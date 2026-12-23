@@ -64,17 +64,17 @@ template <class M> void d3_UpdateAttachments(ppu_context* ctx)
 
         float sx = d3_rf<M>(e + 0x24), sy = d3_rf<M>(e + 0x28), sz = d3_rf<M>(e + 0x2C);
         const bool no_scale = sx == 0 && sy == 0 && sz == 0;
-        if (no_scale) sx = sy = sz = d3_rf<M>(0x005445D0);
+        if (no_scale) sx = sy = sz = d3_rf<M>(0x005446B0);
         D3Turn t;
         t.get<M>(M::r32(e + 0x18), M::r32(e + 0x1C), M::r32(e + 0x20));
         V4 b[4];
         const uint32_t atom = M::r32(self + 0x250) + (uint32_t)bone * 32;
         const V4 bone_q = v4_ld<M>(atom), bone_t = v4_ld<M>(atom + 16);
-        d3_atom_matrix(bone_q, bone_t, v4_ld<M>(0x015FBED0), (V4u)v4_ld<M>(0x01A57110), b);
+        d3_atom_matrix(bone_q, bone_t, v4_ld<M>(0x015F99B0), (V4u)v4_ld<M>(0x01A57310), b);
         const V4 a0 = v4_madd(zero, b[3], v4_madd(v4_splat(sx * t.xz), b[2], v4_madd(v4_splat(t.xy * sx), b[1], v4_splat(t.xx * sx) * b[0])));
         const V4 a1 = v4_madd(zero, b[3], v4_madd(v4_splat(-(t.yz * sy)), b[2], v4_madd(v4_splat(t.yy * sy), b[1], v4_splat(t.yx * sy) * b[0])));
         const V4 a2 = v4_madd(zero, b[3], v4_madd(v4_splat(t.zz * sz), b[2], v4_madd(v4_splat(t.zy * sz), b[1], v4_splat(-(t.zx * sz)) * b[0])));
-        const V4 a3 = v4_madd(v4_ldsplat<M>(0x005445D0), b[3],
+        const V4 a3 = v4_madd(v4_ldsplat<M>(0x005446B0), b[3],
                               v4_madd(v4_ldsplat<M>(e + 0x14), b[2], v4_madd(v4_ldsplat<M>(e + 0x10), b[1], v4_ldsplat<M>(e + 0xC) * b[0])));
         const V4 m0 = v4_ld<M>(self + 0x90), m1 = v4_ld<M>(self + 0xA0), m2 = v4_ld<M>(self + 0xB0), m3 = v4_ld<M>(self + 0xC0);
         const auto row = [&](V4 a) {
@@ -100,7 +100,7 @@ template <class M> void d3_UpdateAttachments(ppu_context* ctx)
         if (comp && M::r32(self + 0x3A8) >> 1 & 1) {        // a skeletal mesh component follows in what it casts
             uint32_t cls = M::r32(0x01990DD4);
             if (!cls) {
-                ctx->gpr[3] = 0x01634960;
+                ctx->gpr[3] = 0x016321E0;
                 D3_CALL(M, ctx, 00166198);
                 M::w32(0x01990DD4, (uint32_t)ctx->gpr[3]);
                 D3_CALL(M, ctx, 001660EC);

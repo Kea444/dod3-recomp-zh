@@ -11,7 +11,7 @@ D3_LIFTED_DECL(00609770);
 
 namespace {
 enum : uint32_t {
-    kPixel = 0x01AE7180, kPixelKeep = 0x01A22EDC, kPixelPlain = 0x01AE7228, kVertex = 0x01AE70D8,     // shader types
+    kPixel = 0x01AE7300, kPixelKeep = 0x01A230DC, kPixelPlain = 0x01AE73A8, kVertex = 0x01AE7258,     // shader types
     kEngine = 0x01999164,
     kBias = 0x0008B6F0,
 };

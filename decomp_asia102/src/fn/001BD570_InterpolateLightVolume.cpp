@@ -48,8 +48,8 @@ template <class M> void d3_InterpolateLightVolume(ppu_context* ctx)
     float total = 0;
     uint32_t info = 0;
     bool asked = false;
-    const V4u wmask = (V4u)v4_ld<M>(0x01A57110);
-    const V4u sign = (V4u)v4_ldsplat<M>(0x0017E170);
+    const V4u wmask = (V4u)v4_ld<M>(0x01A57310);
+    const V4u sign = (V4u)v4_ldsplat<M>(0x0017E270);
 
     // The original's stack holds 99 nodes (7 for each level of at most 14, and 8): more do not fit there either.
     Node stack[128];
@@ -71,7 +71,7 @@ template <class M> void d3_InterpolateLightVolume(ppu_context* ctx)
             n.centre = (V4){d3v::fma1(at.offset, i & 4 ? plus : minus, at.centre[0]),
                             d3v::fma1(at.offset, i & 2 ? plus : minus, at.centre[1]),
                             d3v::fma1(at.offset, i & 1 ? plus : minus, at.centre[2]), 0};
-            n.extent = at.extent * d3_rf<M>(0x00F29668) * d3_rf<M>(0x00F2966C);
+            n.extent = at.extent * d3_rf<M>(0x00F274F8) * d3_rf<M>(0x00F274FC);
             n.offset = at.extent - n.extent;
         }
         // this node's samples
@@ -95,7 +95,7 @@ template <class M> void d3_InterpolateLightVolume(ppu_context* ctx)
                 D3_CALL(M, ctx, 005E55A8);
                 info = (uint32_t)ctx->gpr[3];
             }
-            const float two = d3_rf<M>(0x001BD430), one = d3_rf<M>(0x001BD434);
+            const float two = d3_rf<M>(0x001BD530), one = d3_rf<M>(0x001BD534);
             float w = 1.0f / r2;                        // vrefp, then three steps of vnmsubfp: one rounding
             for (int i = 0; i < 3; i++) w = w * -__builtin_fmaf(w, r2, -two);
             w = w * -__builtin_fmaf(w, d2, -one);

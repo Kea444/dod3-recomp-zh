@@ -1,5 +1,5 @@
 // D3FN 00931B44 PawnSetFlagAndCall ret=none depth=2
-// ASqex03GamePawn slot 0x51C (21 classes) (pawn, on, ..., r9 byte): with on set, flag 0x8000000 of 0xFF0 set and slot
+// ASqex03GamePawn slot 0x51C (21 classes) (pawn, on, ..., r9 byte): with on set, flag 0x08000000 of 0xFF0 set and slot
 // 0x520 called with the registers as the original leaves them (r5 its code, r6 the flags, r9 cut to a byte).
 #include "cpu/decomp.h"
 

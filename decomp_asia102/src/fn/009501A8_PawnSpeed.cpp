@@ -37,7 +37,7 @@ template <class M> void d3_PawnSpeed(ppu_context* ctx)
 
     const uint32_t kind = kind_entry<M>(p);
     float base = d3_rf<M>(kind + 0xC);
-    const float one = d3_rf<M>(0x00950E60);
+    const float one = d3_rf<M>(0x00950188);
     const uint32_t counter = M::r32(p + 0x5D4), d12c = slot<M>(counter, 0x12C);
     double left;
     if (d12c == 0x01963BE0) left = d3_rf<M>(M::r32(counter + 0x3C));                                  // 00A61D54
@@ -46,17 +46,17 @@ template <class M> void d3_PawnSpeed(ppu_context* ctx)
         ask<M>(ctx, counter, d12c);
         left = ctx->fpr[1];
     }
-    const float slowed = (double)d3_rf<M>(0x00950E64) - left >= 0.0 ? one : d3_rf<M>(0x00950E68);
+    const float slowed = (double)d3_rf<M>(0x0095018C) - left >= 0.0 ? one : d3_rf<M>(0x00950190);
     const float of = d3_rf<M>(p + 0x1228), part = d3_rf<M>(p + 0x1224);
-    const uint64_t tiny_bits = M::r64(0x00950E70);
+    const uint64_t tiny_bits = M::r64(0x00950198);
     double tiny;
     memcpy(&tiny, &tiny_bits, 8);
     if (!((double)of <= tiny)) {
         const float t = part / of, from = d3_rf<M>(kind + 0xC);
         base = fma1(d3_rf<M>(kind + 0x10) - from, t, from);
     }
-    const float more = d3_rf<M>(p + 0xFE4), zero = d3_rf<M>(0x00950E6C);
-    const float extra = (double)d3_rf<M>(0x00950E78) - (double)more >= 0.0 ? zero : more;
+    const float more = d3_rf<M>(p + 0xFE4), zero = d3_rf<M>(0x00950194);
+    const float extra = (double)d3_rf<M>(0x009501A0) - (double)more >= 0.0 ? zero : more;
     float chase = one;
     if ((M::r32(M::r32(p + 0x5EC) + 0x140) & 0x80000) && M::r8(p + 0x840) == 2) {
         ctx->gpr[3] = p;
@@ -93,7 +93,7 @@ template <class M> void d3_PawnSpeed(ppu_context* ctx)
     }
     if ((flags & 0x800) && move >= 1 && move <= 7) gone = zero;
     double f5b4;
-    if (d5b4 == 0x01960320 && (M::r8(p + 0x453) != 0 || move != 119)) f5b4 = d3_rf<M>(0x00937868);    // 00936B98
+    if (d5b4 == 0x01960320 && (M::r8(p + 0x453) != 0 || move != 119)) f5b4 = d3_rf<M>(0x00936B90);    // 00936B98
     else {
         ask<M>(ctx, p, d5b4);
         f5b4 = ctx->fpr[1];
@@ -133,8 +133,8 @@ template <class M> void d3_PawnSpeed(ppu_context* ctx)
         k = M::r8(cfg + 0x124);
         if (k >= 15) k = 0;
     }
-    uint32_t fn = M::r32(0x01611ACC + k * 8);
-    const uint32_t self = p + M::r32(0x01611ACC + k * 8 + 4);
+    uint32_t fn = M::r32(0x0160F53C + k * 8);
+    const uint32_t self = p + M::r32(0x0160F53C + k * 8 + 4);
     if (fn & 1) fn = M::r32(M::r32(self) + fn - 1);
     const uint32_t code = M::r32(fn);
     if (code != 0x00018EF0) {                               // which does nothing

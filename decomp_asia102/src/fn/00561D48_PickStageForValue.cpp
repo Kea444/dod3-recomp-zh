@@ -20,7 +20,7 @@ template <class M> void d3_PickStageForValue(ppu_context* ctx)
     ctx->gpr[3] = fr + 0x70;
     D3_CALL(M, ctx, 00607608);
     const auto f = [](uint32_t at) { return (double)d3_rf<M>(at); };
-    const double c0 = f(0x00561C58), c1 = f(0x00561C5C), c2 = f(0x00561C60);
+    const double c0 = f(0x00561D38), c1 = f(0x00561D3C), c2 = f(0x00561D40);
     const double buf = f(fr + 0x7C);
     const double t8 = subs(buf, c0);
     const double a = muls(muls(f(obj + 0x40), c1), f(obj + 0xA0));

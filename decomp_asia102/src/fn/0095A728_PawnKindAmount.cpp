@@ -25,7 +25,7 @@ template <class M> void d3_PawnKindAmount(ppu_context* ctx)
         D3_CALL(M, ctx, 009311CC);
         return muls(a, f((uint32_t)ctx->gpr[3] + fb));
     };
-    double v = f(0x0095B3F0);
+    double v = f(0x0095A718);
     switch (k) {
     case 0:
         if (M::r8(p + 0x453) == 189) {
@@ -45,11 +45,11 @@ template <class M> void d3_PawnKindAmount(ppu_context* ctx)
         if (!(uint32_t)ctx->gpr[3]) v = pair(0x30, 0x2C);
         break;
     }
-    case 6: v = f(0x0095B3F4); break;
+    case 6: v = f(0x0095A71C); break;
     default: break;
     }
     ctx->gpr[1] = sp;
-    const int64_t n = f2i32(adds(v, f(0x0095B3F8)));
+    const int64_t n = f2i32(adds(v, f(0x0095A720)));
     ctx->gpr[3] = (uint64_t)n;
     memcpy(&ctx->fpr[1], &n, 8);   // f1: fctiwz's word as the lifted code holds it (sign-extended, raw bits)
 }

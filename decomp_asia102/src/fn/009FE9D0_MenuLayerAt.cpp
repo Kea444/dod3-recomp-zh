@@ -41,7 +41,7 @@ template <class M> void d3_MenuLayerAt(ppu_context* ctx)
     float depth = bef(layer + 0x14);
     if (keys > 0) {
         double time = ctx->fpr[1];
-        if (!(time >= (double)d3_rf<M>(0x009FFA08))) time = d3_rf<M>(menu + 0x58);
+        if (!(time >= (double)d3_rf<M>(0x009FE9B8))) time = d3_rf<M>(menu + 0x58);
         if (!(time >= 0.0 && time < 16777216.0)) return D3_LIFTED(M, ctx, 009FE9D0);
         const int32_t whole = (int32_t)time, last = (int32_t)((uint32_t)first + (uint32_t)keys - 1);
         int32_t i = (int32_t)((uint32_t)first + (uint32_t)whole), j = last;
@@ -53,7 +53,7 @@ template <class M> void d3_MenuLayerAt(ppu_context* ctx)
         M::rd(list + (uint32_t)i * 28, a, 24);
         V4 place = four(a, a + 16);
         depth = bef(a + 8);
-        if (t == d3_rf<M>(0x009FFA08)) memcpy(layer + 0x10, a + 12, 4);
+        if (t == d3_rf<M>(0x009FE9B8)) memcpy(layer + 0x10, a + 12, 4);
         else {
             M::rd(list + (uint32_t)j * 28, b, 24);
             place = v4_madd2(four(b, b + 16) - place, v4_splat(t), place);
@@ -66,7 +66,7 @@ template <class M> void d3_MenuLayerAt(ppu_context* ctx)
         const V4b s = v4_swap((V4b)place);
         memcpy(layer, &s, 16);
     }
-    depth = (float)((double)depth * ({ const uint64_t u = M::r64(0x009FFA00); double k; memcpy(&k, &u, 8); k; }));
+    depth = (float)((double)depth * ({ const uint64_t u = M::r64(0x009FE9B0); double k; memcpy(&k, &u, 8); k; }));
     if (depth != depth) return D3_LIFTED(M, ctx, 009FE9D0);
     putf(layer + 0x14, depth);
     M::wr(out, layer, 68);

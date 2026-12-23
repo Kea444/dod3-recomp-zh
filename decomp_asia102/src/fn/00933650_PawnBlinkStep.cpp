@@ -16,7 +16,7 @@ template <class M> void d3_PawnBlinkStep(ppu_context* ctx)
     uint32_t o = M::r32(p + 0x227C);
     const float dt = d3_rf<M>(p + 0x51C);
     if (!o || M::r8(p + 0x21C4) == 1) return;
-    const uint32_t k = 0x00934318;
+    const uint32_t k = 0x00933640;
     switch (M::r8(p + 0x2284)) {
     case 0: {
         const float t = fp::Ppc::sub(d3_rf<M>(p + 0x2280), dt);
@@ -41,9 +41,9 @@ template <class M> void d3_PawnBlinkStep(ppu_context* ctx)
         o = M::r32(p + 0x227C);
         if (d3_rf<M>(o + 0x58) > k1 || !o) return;
         M::w32(o + 0x58, 0);
-        const uint32_t seed = M::r32(0x019BD6A0) * 0x0BB38435u + 0x3619636Bu;
+        const uint32_t seed = M::r32(0x019BD8A0) * 0x0BB38435u + 0x3619636Bu;
         const uint32_t bits = (seed & 0x007FFFFFu) | 0x3F800000u;
-        M::w32(0x019BD6A0, seed);
+        M::w32(0x019BD8A0, seed);
         float f;
         memcpy(&f, &bits, 4);
         const float k3 = d3_rf<M>(k + 0xC);

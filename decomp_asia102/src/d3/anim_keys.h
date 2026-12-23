@@ -17,7 +17,7 @@
 struct D3Track {
     uint32_t head, stream, ranges, stride;
     uint32_t fmt() const { return head >> 28; }
-    uint32_t keys() const { return head & 0xFFFFFF; }
+    uint32_t keys() const { return head & 0x00FFDE8F; }
     uint32_t key(uint32_t i) const { return stream + ranges + stride * i; }
     template <class M> static D3Track get(uint32_t seq, uint32_t offset)
     {
@@ -25,9 +25,9 @@ struct D3Track {
         const uint32_t at = M::r32(seq + 0xC4) + offset;
         t.head = M::r32(at);
         t.stream = at + 4;
-        const uint32_t f = t.head >> 28, parts = M::r8(0x0159FAA0 + f * 8 + (t.head >> 24 & 7));
+        const uint32_t f = t.head >> 28, parts = M::r8(0x0159D580 + f * 8 + (t.head >> 24 & 7));
         t.ranges = f == 3 ? parts * 4 : 0;
-        t.stride = (f == 3 ? 1 : parts) * M::r32(0x0159FA68 + f * 4);
+        t.stride = (f == 3 ? 1 : parts) * M::r32(0x0159D548 + f * 4);
         return t;
     }
 };
@@ -84,7 +84,7 @@ template <class M> static inline D3Keys d3_find_keys(uint32_t seq, const D3Track
                             : d3_keys_by_table<M, 1>(table, last, after, guess, frame, at);
     }
     /* Evenly spread keys: the last answer is kept, for the next track with as many keys. */
-    enum : uint32_t { kN = 0x01AD8390, kRel = 0x01AD8394, kLength = 0x01AD8398, kLoop = 0x01AD839C, kI0 = 0x01AD83A0, kI1 = 0x01AD83A4, kAlpha = 0x01AD83A8 };
+    enum : uint32_t { kN = 0x01AD8510, kRel = 0x01AD8514, kLength = 0x01AD8518, kLoop = 0x01AD851C, kI0 = 0x01AD8520, kI1 = 0x01AD8524, kAlpha = 0x01AD8528 };
     const float length = d3_rf<M>(seq + 0x68);
     if (M::r32(kN) == (uint32_t)n && M::r32(kLoop) == looping && length == d3_rf<M>(kLength) && rel == d3_rf<M>(kRel))
         return {M::r32(kI0), M::r32(kI1), d3_rf<M>(kAlpha)};
@@ -131,7 +131,7 @@ static inline float d3_bits(uint32_t u)
 }
 template <class M> static inline V4 d3_rotation_at(const D3Track& t, uint32_t p)
 {
-    enum : uint32_t { K = 0x0021CC20 };     // 0, 1, 32767, 1/32767, 1/1023, 1/511, -1
+    enum : uint32_t { K = 0x0021CD20 };     // 0, 1, 32767, 1/32767, 1/1023, 1/511, -1
     const float zero = d3_rf<M>(K);
     float x, y, z;
     switch (t.fmt()) {
@@ -176,7 +176,7 @@ template <class M> static inline V4 d3_rotation_at(const D3Track& t, uint32_t p)
         break;
     }
     default:
-        return (V4){d3_rf<M>(0x01A0C4B0), d3_rf<M>(0x01A0C4B4), d3_rf<M>(0x01A0C4B8), d3_rf<M>(0x01A0C4BC)};
+        return (V4){d3_rf<M>(0x01A0C6B0), d3_rf<M>(0x01A0C6B4), d3_rf<M>(0x01A0C6B8), d3_rf<M>(0x01A0C6BC)};
     }
     const float ww = -d3v::fma1(z, z, d3v::fma1(y, y, d3v::fma1(x, x, -d3_rf<M>(K + 4))));
     return (V4){x, y, z, zero - ww >= 0.0f ? zero : __builtin_sqrtf(ww)};
@@ -188,34 +188,34 @@ template <class M> static inline bool d3_rotation_key(uint32_t to, uint32_t seq,
 {
     if (offset == 0xFFFFFFFFu) {
         uint8_t b[16];
-        M::rd(0x01A0C4B0, b, 16);
+        M::rd(0x01A0C6B0, b, 16);
         M::wr(to & ~15u, b, 16);
         return true;
     }
     const D3Track t = D3Track::get<M>(seq, offset);
     if (t.fmt() - 1 > 5) return false;
-    const D3Keys k = d3_find_keys<M>(seq, t, looping, rel, 0x0021CC20);
+    const D3Keys k = d3_find_keys<M>(seq, t, looping, rel, 0x0021CD20);
     V4 q = d3_rotation_at<M>(t, t.key(k.i0));
     if (k.i0 != k.i1) {
         const V4 b = d3_rotation_at<M>(t, t.key(k.i1));
         float dot = d3v::fma1(q[0], b[0], q[1] * b[1]);
         dot = d3v::fma1(q[3], b[3], d3v::fma1(q[2], b[2], dot));
-        const float one = d3_rf<M>(0x0021CC24), sign = dot >= 0.0f ? one : d3_rf<M>(0x0021CC38);
+        const float one = d3_rf<M>(0x0021CD24), sign = dot >= 0.0f ? one : d3_rf<M>(0x0021CD38);
         q = v4_madd2(v4_splat(one - k.alpha), q, v4_splat(k.alpha * sign) * b);
     }
     const V4 sq = q * q;
     const V4 len = v4_splat((sq[0] + sq[2]) + (sq[1] + sq[3]));
-    const V4 half = v4_ld<M>(0x01A11F00), e = v4_rsqrt(len);
+    const V4 half = v4_ld<M>(0x01A12100), e = v4_rsqrt(len);
     const V4 e2 = v4_madd(e, half - len * half * (e * e), e);
-    const V4u fits = (V4u)(len >= v4_ld<M>(0x01A11ED0));
-    v4_st<M>(to, v4_sel(v4_ld<M>(0x01A11EC0), v4_fix(e2 * q), fits));
+    const V4u fits = (V4u)(len >= v4_ld<M>(0x01A120D0));
+    v4_st<M>(to, v4_sel(v4_ld<M>(0x01A120C0), v4_fix(e2 * q), fits));
     return true;
 }
 
 /* Translations */
 template <class M> static inline V4 d3_translation_at(const D3Track& t, uint32_t p)
 {
-    enum : uint32_t { K = 0x0021DD90 };     // 0, 1, 1/511, 1/1023
+    enum : uint32_t { K = 0x0021DE90 };     // 0, 1, 1/511, 1/1023
     const float zero = d3_rf<M>(K);
     float v[3] = {zero, zero, zero};
     switch (t.fmt()) {
@@ -243,7 +243,7 @@ template <class M> static inline V4 d3_translation_at(const D3Track& t, uint32_t
         break;
     }
     default:
-        for (int i = 0; i < 3; i++) v[i] = d3_rf<M>(0x01A0C494 + i * 4);
+        for (int i = 0; i < 3; i++) v[i] = d3_rf<M>(0x01A0C694 + i * 4);
     }
     return (V4){v[0], v[1], v[2], 0};
 }
@@ -253,16 +253,16 @@ template <class M> static inline bool d3_translation_key(uint32_t atom, uint32_t
 {
     const uint32_t to = atom + 16;
     V4 v;
-    if (offset == 0xFFFFFFFFu) v = (V4){d3_rf<M>(0x01A0C494), d3_rf<M>(0x01A0C498), d3_rf<M>(0x01A0C49C), 0};
+    if (offset == 0xFFFFFFFFu) v = (V4){d3_rf<M>(0x01A0C694), d3_rf<M>(0x01A0C698), d3_rf<M>(0x01A0C69C), 0};
     else {
         const D3Track t = D3Track::get<M>(seq, offset);
         const uint32_t f = t.fmt();
         if (f != 1 && f != 2 && f != 3 && f != 6) return false;
-        const D3Keys k = d3_find_keys<M>(seq, t, looping, rel, 0x0021DD90);
+        const D3Keys k = d3_find_keys<M>(seq, t, looping, rel, 0x0021DE90);
         v = d3_translation_at<M>(t, t.key(k.i0));
         if (k.i0 != k.i1) v = v4_madd2(d3_translation_at<M>(t, t.key(k.i1)) - v, v4_splat(k.alpha), v);
     }
-    v4_st<M>(to, v4_sel(v, v4_ld<M>(to), (V4u)v4_ld<M>(0x01A57110)));
+    v4_st<M>(to, v4_sel(v, v4_ld<M>(to), (V4u)v4_ld<M>(0x01A57310)));
     return true;
 }
 

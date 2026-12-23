@@ -24,7 +24,7 @@ template <class M> void d3_ActorProcessEvent(ppu_context* ctx)
         ctx->gpr[3] = 0;
         return;
     }
-    if (const uint32_t gc = M::r32(0x019AD638)) {
+    if (const uint32_t gc = M::r32(0x019AD838)) {
         ctx->gpr[3] = gc;
         return;
     }

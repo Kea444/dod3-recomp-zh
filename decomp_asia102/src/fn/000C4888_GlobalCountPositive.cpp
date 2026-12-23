@@ -4,7 +4,7 @@
 
 template <class M> void d3_GlobalCountPositive(ppu_context* ctx)
 {
-    ctx->gpr[3] = (int32_t)M::r32(0x01A0C2A4) > 0 ? 1 : 0;
+    ctx->gpr[3] = (int32_t)M::r32(0x01A0C4A4) > 0 ? 1 : 0;
 }
 template void d3_GlobalCountPositive<MemDirect>(ppu_context*);
 template void d3_GlobalCountPositive<MemOverlay>(ppu_context*);

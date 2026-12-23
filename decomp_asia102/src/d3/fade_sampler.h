@@ -10,14 +10,14 @@
 
 namespace fade_sampler {
 enum : uint32_t {
-    kUnits = 0x01A2A5DC,        /* the texture set on each unit */
-    kGamma = 0x01A2A61C,        /* how many set textures are of the formats 13 and 155 */
-    kOther = 0x01A2A620,        /* ... of the format 154 */
-    kUsed = 0x01A2A5B0,         /* a bit for each unit with a texture */
+    kUnits = 0x01A2A7DC,        /* the texture set on each unit */
+    kGamma = 0x01A2A81C,        /* how many set textures are of the formats 13 and 155 */
+    kOther = 0x01A2A820,        /* ... of the format 154 */
+    kUsed = 0x01A2A7B0,         /* a bit for each unit with a texture */
     kUnitBit = 0x01988378,      /* 1 << unit */
-    kFloats = 0x008B52F8,       /* 1e-8, 256, 0: in the code, never written */
-    kNow = 0x019BD690,          /* the time of this frame, a double */
-    kFadeNow = 0x01A1CBAC,      /* the clock of the fades */
+    kFloats = 0x008B53B8,       /* 1e-8, 256, 0: in the code, never written */
+    kNow = 0x019BD890,          /* the time of this frame, a double */
+    kFadeNow = 0x01A1CDAC,      /* the clock of the fades */
     kFadeOn = 0x0199AE1C,       /* a float: fade at all? (below 0: no) */
 };
 

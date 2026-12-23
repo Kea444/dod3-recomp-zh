@@ -10,7 +10,7 @@ template <class M> void d3_QuantizeColor(ppu_context* ctx)
 {
     using namespace ppud;
     const uint32_t l = (uint32_t)ctx->gpr[4];
-    const double k = (double)d3_rf<M>(0x00102BAC);
+    const double k = (double)d3_rf<M>(0x00102CFC);
     uint32_t ch[4];
     int32_t v = 0;
     for (uint32_t i = 0; i < 4; i++) {

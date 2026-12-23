@@ -14,7 +14,7 @@ template <class M> void d3_WithinReach(ppu_context* ctx)
     const double dy = subs(f(s + 0x58), f(o + 0x58)), dx = subs(f(s + 0x54), f(o + 0x54));
     const double dz = subs(f(s + 0x5C), adds(f(o + 0x5C), f(M::r32(o + 0x388) + 0x1D8)));
     const double d = madds(dz, dz, madds(dx, dx, muls(dy, dy)));
-    const double lim = f(0x00A657D4);
+    const double lim = f(0x00A636D4);
     ctx->gpr[3] = (d > lim || d == lim) ? 0 : 1;
     ctx->fpr[1] = d;
 }

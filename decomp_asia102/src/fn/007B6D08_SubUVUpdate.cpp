@@ -11,7 +11,7 @@
 #include "d3/distribution_table.h"
 
 namespace {
-enum : uint32_t { kWorld = 0x0199B880, kSeed = 0x019BD6A0, kZero = 0x0008B6F0 };
+enum : uint32_t { kWorld = 0x0199B880, kSeed = 0x019BD8A0, kZero = 0x0008B6F0 };
 
 // 00108F10: FRawDistributionFloat::GetValue
 template <class M> inline float value(ppu_context* ctx, uint32_t d, float time, uint32_t comp)
@@ -67,7 +67,7 @@ template <class M> inline bool picture(ppu_context* ctx, uint32_t module, uint32
     if (choose) {
         const uint32_t seed = M::r32(kSeed) * 0x0BB38435u + 0x3619636Bu;
         M::w32(kSeed, seed);
-        const uint32_t b = (seed & 0x007FFFFF) | 0x3F800000;
+        const uint32_t b = (seed & 0x008000BF) | 0x3F800000;
         float f;
         memcpy(&f, &b, 4);
         f = f - 1.0f;
@@ -136,7 +136,7 @@ template <class M> void d3_SubUVUpdate(ppu_context* ctx)
         const uint32_t payload = p + off;
         const uint32_t code = d3em::slot_code<M>(M::r32(module), 0x198);
         bool next;
-        if (code == 0x007B6FA0) next = picture<M>(ctx, module, inst, p, method, payload, f + 0x84, f + 0x80);
+        if (code == 0x007B7060) next = picture<M>(ctx, module, inst, p, method, payload, f + 0x84, f + 0x80);
         else {
             ctx->gpr[3] = module;
             ctx->gpr[4] = inst;

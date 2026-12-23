@@ -15,11 +15,11 @@ import config  # noqa: E402
 
 DB = config.DB
 
-TEXT_LO, TEXT_HI = 0x10200, 0x157fc00
-OPD_LO, OPD_HI = 0x192d240, 0x1979078
-RO_LO, RO_HI = 0x157fc00, 0x1920000
-RW_LO, RW_HI = 0x1920000, 0x19ad400      # initialised data
-BSS_HI = 0x1b50598
+TEXT_LO, TEXT_HI = 0x10200, 0x0157D6E0
+OPD_LO, OPD_HI = 0x0192D240, 0x01979040
+RO_LO, RO_HI = 0x0157D6E0, 0x01920000
+RW_LO, RW_HI = 0x01920000, 0x019AD600      # initialised data
+BSS_HI = 0x01B50598
 
 
 class Image:
@@ -101,9 +101,9 @@ def scan(img, lo, hi, toc, watch=()):
         o += 4
         op = w >> 26
         if op == 18:
-            li = w & 0x3fffffc
-            if li & 0x2000000:
-                li -= 0x4000000
+            li = w & 0x03FFFFFC
+            if li & 0x02000000:
+                li -= 0x04000000
             t = li if w & 2 else pc + li
             if w & 1:
                 yield pc, "call", t
@@ -134,9 +134,9 @@ def scan(img, lo, hi, toc, watch=()):
             if si & 0x8000:
                 si -= 0x10000
             if ra == 0:
-                regs[rd] = (si << 16) & 0xffffffff
+                regs[rd] = (si << 16) & 0xFFFFFFFF
             elif ra in regs:
-                regs[rd] = (regs[ra] + (si << 16)) & 0xffffffff
+                regs[rd] = (regs[ra] + (si << 16)) & 0xFFFFFFFF
             else:
                 regs.pop(rd, None)
         elif op in (14, 12, 13):   # addi, addic
@@ -144,9 +144,9 @@ def scan(img, lo, hi, toc, watch=()):
             if si & 0x8000:
                 si -= 0x10000
             if op == 14 and ra == 0:
-                regs[rd] = si & 0xffffffff
+                regs[rd] = si & 0xFFFFFFFF
             elif ra in regs:
-                v = (regs[ra] + si) & 0xffffffff
+                v = (regs[ra] + si) & 0xFFFFFFFF
                 regs[rd] = v
                 if ra != rd or True:
                     if 0x10000 <= v < BSS_HI:
@@ -168,9 +168,9 @@ def scan(img, lo, hi, toc, watch=()):
                 si -= 0x10000
             v = None
             if ra in regs and ra:
-                ea = (regs[ra] + si) & 0xffffffff
+                ea = (regs[ra] + si) & 0xFFFFFFFF
                 if 0x10000 <= ea < BSS_HI:
-                    if 0x1979078 <= ea < 0x197fc64:     # the TOC / GOT: a constant
+                    if 0x01979040 <= ea < 0x0197FC64:     # the TOC / GOT: a constant
                         v = img.u32(ea)
                         if v and 0x10000 <= v < BSS_HI:
                             yield pc, "const", v
@@ -187,7 +187,7 @@ def scan(img, lo, hi, toc, watch=()):
             if rs in regs and RO_LO <= regs[rs] < RW_HI:
                 yield pc, "vstore", (regs[rs], si)
             if ra in regs and ra and ra != 1:
-                ea = (regs[ra] + si) & 0xffffffff
+                ea = (regs[ra] + si) & 0xFFFFFFFF
                 if 0x10000 <= ea < BSS_HI:
                     yield pc, "store", ea
         elif op in (48, 50, 34, 40, 42):   # lfs lfd lbz lhz lha
@@ -195,7 +195,7 @@ def scan(img, lo, hi, toc, watch=()):
             if si & 0x8000:
                 si -= 0x10000
             if ra in regs and ra:
-                ea = (regs[ra] + si) & 0xffffffff
+                ea = (regs[ra] + si) & 0xFFFFFFFF
                 if 0x10000 <= ea < BSS_HI:
                     yield pc, "load", ea
             if op in (34, 40, 42):

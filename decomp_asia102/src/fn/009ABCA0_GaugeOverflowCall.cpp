@@ -6,7 +6,7 @@
 template <class M> void d3_GaugeOverflowCall(ppu_context* ctx)
 {
     const uint32_t s = (uint32_t)ctx->gpr[3];
-    const double c = (double)d3_rf<M>(0x0014C060), g = (double)d3_rf<M>(s + 0x5A4);
+    const double c = (double)d3_rf<M>(0x0014C1A8), g = (double)d3_rf<M>(s + 0x5A4);
     const uint32_t over = g < c || g == c ? 0 : 1;
     const uint32_t vt = M::r32(s);
     ctx->fpr[1] = c;   // f1 = the constant when nothing is called, else what slot 0xB30 hands back

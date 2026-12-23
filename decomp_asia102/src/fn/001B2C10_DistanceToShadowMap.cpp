@@ -25,7 +25,7 @@ template <class M> void d3_DistanceToShadowMap(ppu_context* ctx)
 {
     using d3v::fma1;
     const uint32_t light = (uint32_t)ctx->gpr[3], at = (uint32_t)ctx->gpr[4], all = (uint32_t)ctx->gpr[6], reach = (uint32_t)ctx->gpr[8];
-    const float zero = d3_rf<M>(0x001B2AF8);
+    const float zero = d3_rf<M>(0x001B2BF8);
     if ((int32_t)M::r32(light + kMapCount) <= 0) {
         M::w32(reach, M::r32(M::r32(light + 0x4C) + 0xB0) >> 13 & 1);
         ctx->fpr[1] = zero;
@@ -46,7 +46,7 @@ template <class M> void d3_DistanceToShadowMap(ppu_context* ctx)
     const int32_t nx = (int32_t)M::r32(light + kSizeX), ny = (int32_t)M::r32(light + kSizeY);
     const float xlow = d3_rf<M>(light + kLow), ylow = d3_rf<M>(light + kLow + 4);
     const float xsize = d3_rf<M>(light + kHigh) - xlow, ysize = d3_rf<M>(light + kHigh + 4) - ylow;
-    const float one = d3_rf<M>(0x001B2AFC), cell = d3_rf<M>(0x001B2B00);
+    const float one = d3_rf<M>(0x001B2BFC), cell = d3_rf<M>(0x001B2C00);
     const float fx = (float)nx, fy = (float)ny, rx = one / xsize, ry = one / ysize;
     const float cx = xsize / fx, cy = ysize / fy;
     const float diagonal = __builtin_sqrtf(fma1(cx, cx, cy * cy));
@@ -58,7 +58,7 @@ template <class M> void d3_DistanceToShadowMap(ppu_context* ctx)
     const int32_t y0 = y0v >= 0 ? y0v : 0, y1 = y1v > ny - 1 ? ny - 1 : y1v;
     if (x1 <= x0 || y1 <= y0) return;
     const uint32_t map = M::r32(light + kMap);
-    const float unit = d3_rf<M>(0x001B2B04);
+    const float unit = d3_rf<M>(0x001B2C04);
     const float zspan = zhigh - zlow;
     const float wx = (float)(nx - 1), wy = (float)(ny - 1);
     const double slack = (double)diagonal * (double)cell;                /* exact: fnmsubs of it rounds once, as here */
@@ -74,7 +74,7 @@ template <class M> void d3_DistanceToShadowMap(ppu_context* ctx)
         d = d - radius;
         d = d3v::pick(d, d, zero);
         double eps;
-        const uint64_t u = M::r64(0x001B2B08);
+        const uint64_t u = M::r64(0x001B2C08);
         memcpy(&eps, &u, 8);
         if (!((double)d >= eps)) return;
     }

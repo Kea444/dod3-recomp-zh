@@ -31,10 +31,10 @@
 namespace material_lookup {
 enum : uint32_t {
     /* vtables of proxies */
-    kProxyInstance = 0x0165AA70, kProxyTimeVarying = 0x0165ABC8, kProxyMaterial = 0x0165A9F4,
+    kProxyInstance = 0x016582F0, kProxyTimeVarying = 0x01658448, kProxyMaterial = 0x01658274,
     /* vtables of their owners */
-    kInstance = 0x0164D180, kInstanceConstant = 0x0164D3A8, kInstanceTimeVarying = 0x0164D5D0,
-    kMaterial = 0x0164CF50, kDecalMaterial = 0x01651440,
+    kInstance = 0x0164AA00, kInstanceConstant = 0x0164AC28, kInstanceTimeVarying = 0x0164AE50,
+    kMaterial = 0x0164A7D0, kDecalMaterial = 0x0164ECC0,
     kEngine = 0x01999164,       /* the engine object's address is kept here */
     /* an instance's proxy */
     kParent = 0x5C, kOwner = 0x60, kSelected = 0x68, kHovered = 0x6C,
@@ -83,8 +83,8 @@ template <class M> inline uint32_t proxy_of(ppu_context* ctx, uint32_t owner, ui
     else if (vt == kMaterial || vt == kDecalMaterial) off = 0x638;
     else {
         const uint32_t code = M::r32(M::r32(vt + 0x174));
-        if (code == 0x00208C68) off = 0x1F8;
-        else if (code == 0x002020B4) off = 0x638;
+        if (code == 0x00208D68) off = 0x1F8;
+        else if (code == 0x002021B4) off = 0x638;
         else {
             const uint64_t r1 = ctx->gpr[1];
             ctx->gpr[1] = sp;
@@ -108,8 +108,8 @@ template <class M> inline bool any_id(uint32_t res)
 template <class M> inline int32_t resource_index(uint32_t mat)
 {
     if (!(M::r32(mat + 0x5C) >> 31)) return 0;
-    int32_t i = M::r32(0x01A12E2C) == 0;
-    if (M::r32(0x019BD6BC)) i = (int32_t)M::r32(0x01A12C58);
+    int32_t i = M::r32(0x01A1302C) == 0;
+    if (M::r32(0x019BD8BC)) i = (int32_t)M::r32(0x01A12E58);
     const uint32_t res = M::r32(mat + ((uint32_t)i << 2) + 0x630);
     const int32_t other = i == 0;
     if (!res) return other;
@@ -134,7 +134,7 @@ template <class M> inline uint32_t usable_resource(uint32_t proxy)
 template <class M, class K> inline uint32_t material_has(uint64_t name, uint32_t out)
 {
     if constexpr (K::index == Vector::index) {
-        if (name == M::r64(0x001837C8)) {       /* (one name is the engine's own colour) */
+        if (name == M::r64(0x001838C8)) {       /* (one name is the engine's own colour) */
             M::move(out, M::r32(kEngine) + 0x5DC, 16);
             return 1;
         }
@@ -294,8 +294,8 @@ template <class M> inline uint32_t material_from(ppu_context* ctx, uint32_t prox
         if (M::r32(owner + 0x1E4) >> 31) {          /* it has resources of its own */
             uint32_t i = 0;
             if (M::r32(owner + 0x5C) >> 31) {
-                i = M::r32(0x01A12E2C) == 0;
-                if (M::r32(0x019BD6BC)) i = M::r32(0x01A12C58);
+                i = M::r32(0x01A1302C) == 0;
+                if (M::r32(0x019BD8BC)) i = M::r32(0x01A12E58);
             }
             uint32_t res = M::r32(owner + (i << 2) + 0x1F0);
             if (!res) res = M::r32(((owner & ~4u) | (i == 0 ? 4u : 0u)) + 0x1F0);

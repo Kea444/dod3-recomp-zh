@@ -31,7 +31,7 @@ template <class M> void d3_ReadQualityLimits(ppu_context* ctx)
     const int32_t b = (int32_t)M::r32(o0 + 0x5F0);
     const int32_t hi = b > 20000 ? 20000 : (a > b ? a : b);
     M::w32(s + 8, (uint32_t)hi);
-    const double v = f(o0 + 0x5FC), c2 = f(0x0072DE48), c1 = f(0x0072DE44);
+    const double v = f(o0 + 0x5FC), c2 = f(0x0072DF08), c1 = f(0x0072DF04);
     const double cl = sel(c1 - v, sel(v - c2, v, c2), c1);
     M::w32(s + 0x30, (uint32_t)hi);
     d3_wf<M>(s + 0x10, (float)cl);
@@ -41,7 +41,7 @@ template <class M> void d3_ReadQualityLimits(ppu_context* ctx)
         int32_t p = (int32_t)M::r32(M::r32(o + 0x5E4) + 0x3C);
         p = p < 0 ? 0 : p >= 100 ? 100 : p;
         const int32_t lo = (int32_t)M::r32(s + 0xC), range = (int32_t)(M::r32(s + 8) - (uint32_t)lo);
-        const double x = madds(muls(single((double)(int64_t)p), f(0x0072DE4C)), single((double)(int64_t)range),
+        const double x = madds(muls(single((double)(int64_t)p), f(0x0072DF0C)), single((double)(int64_t)range),
                                single((double)(int64_t)lo));
         const int32_t ti = f2i32(x);
         const double tf = single((double)f2i64(x));

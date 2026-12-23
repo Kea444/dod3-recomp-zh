@@ -4,7 +4,7 @@
 
 template <class M> void d3_ClearPadCounters(ppu_context* ctx)
 {
-    for (uint32_t a = 0x01A28460; a < 0x01A28460 + 4 * 112; a += 112)
+    for (uint32_t a = 0x01A28660; a < 0x01A28660 + 4 * 112; a += 112)
         if (M::r16(a + 0x6C)) M::w16(a + 0x6C, 0);
 }
 template void d3_ClearPadCounters<MemDirect>(ppu_context*);

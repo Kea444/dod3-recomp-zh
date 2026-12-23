@@ -9,7 +9,7 @@
 #include "cpu/decomp.h"
 
 namespace fstrset {
-enum : uint32_t { kEmpty = 0x01584588, kTable = 0x019C7CE0 };
+enum : uint32_t { kEmpty = 0x01582068, kTable = 0x019C7EE0 };
 
 template <class M> inline uint32_t text(uint32_t fstring) { return M::r32(fstring + 4) ? M::r32(fstring) : kEmpty; }
 

@@ -10,7 +10,7 @@
 
 namespace {
 enum : uint32_t {
-    kNatives = 0x019BF2F0,              // { function, adjust } per opcode
+    kNatives = 0x019BF4F0,              // { function, adjust } per opcode
     kPropAddr = 0x0197FFD4, kPropObject = 0x0197FFD8,
     kEndFunctionParms = 22,
     fSize = 0x48, fChildren = 0x44, fConstructorLink = 0x64,       // the function
@@ -60,7 +60,7 @@ template <class M> void d3_SkipFunctionCall(ppu_context* ctx)
     ctx->gpr[3] = func;
     D3_CALL(M, ctx, 000D2D1C);
     if (const uint32_t ret = (uint32_t)ctx->gpr[3]) {
-        if (M::r64(ret + pFlags) & 0x400000) {
+        if (M::r64(ret + pFlags) & 0x00400100) {
             ctx->gpr[1] = sp;
             ctx->gpr[3] = ret;
             ctx->gpr[4] = result;

@@ -8,8 +8,8 @@ D3_LIFTED_DECL(0061DD30);
 template <class M> void d3_VisibilityTree(ppu_context* ctx)
 {
     const uint64_t sp = ctx->gpr[1], R = ctx->gpr[3];
-    if (!M::r8(0x01A24378)) return D3_LIFTED(M, ctx, 0061DD30);             // the first time of all
-    const uint32_t variable = M::r32(0x01A24380);
+    if (!M::r8(0x01A24578)) return D3_LIFTED(M, ctx, 0061DD30);             // the first time of all
+    const uint32_t variable = M::r32(0x01A24580);
     ctx->gpr[1] = sp - 0x230;
     ctx->gpr[3] = variable;
     vis::vcall<M>(ctx, variable, 0x14);

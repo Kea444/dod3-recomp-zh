@@ -12,7 +12,7 @@ enum : uint32_t {
     kNextController = 0x1D8,
     kControllerBits = 0x1DC,    // the top bit: a player
     kSightCounter = 0x30C,
-    kShouldCheck = 0x0031C760,  // AController's slot 0x3C0
+    kShouldCheck = 0x0031C860,  // AController's slot 0x3C0
 };
 
 // 0031C860 AController::ShouldCheckVisibilityOf(c, other)
@@ -75,7 +75,7 @@ template <class M> void d3_ShowSelf(ppu_context* ctx)
                 ctx->gpr[3] = 0;    // the state's bit it tested, as the original leaves it in r3
                 continue;
             }
-        const uint32_t name = player ? 0x01A1694C : 0x01A16944, params = fp + (player ? 116 : 112);
+        const uint32_t name = player ? 0x01A16B4C : 0x01A16B44, params = fp + (player ? 116 : 112);
         M::w32(params, M::r32(self + kPawn));
         ctx->gpr[3] = c;
         ctx->gpr[4] = M::r64(name);

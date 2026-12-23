@@ -11,11 +11,11 @@ template <class M> void d3_HandleLookup(ppu_context* ctx)
         ctx->gpr[3] = 0;
         return;
     }
-    const uint32_t e = M::r32(0x01AD2740) + M::r32(0x01AD2744) * (h & 0x1FF);
-    const uint32_t off = M::r32(0x01AD2770 + 0xC), owner = M::r32(e + off + 8);
+    const uint32_t e = M::r32(0x01AD28C0) + M::r32(0x01AD28C4) * (h & 0x1FF);
+    const uint32_t off = M::r32(0x01AD28F0 + 0xC), owner = M::r32(e + off + 8);
     ctx->gpr[5] = off;
     ctx->gpr[4] = owner;
-    if (owner != 0x01AD2770) {
+    if (owner != 0x01AD28F0) {
         ctx->gpr[3] = 0;
         return;
     }

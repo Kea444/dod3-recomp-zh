@@ -17,8 +17,8 @@ template <class M> void d3_CopyBoneAtoms(ppu_context* ctx)
         const uint32_t at = s + 32, k = at & 15;
         M::rd(at & ~15u, a, 16);
         M::rd((s + 43) & ~15u, b, 16);
-        M::rd(0x015FBED0, c, 16);
-        M::rd(0x01A57110, m, 16);
+        M::rd(0x015F99B0, c, 16);
+        M::rd(0x01A57310, m, 16);
         for (uint32_t j = 0; j < 16; j++) {
             const uint8_t v = k + j < 16 ? a[k + j] : b[k + j - 16];
             q[j] = (uint8_t)((v & ~m[j]) | (c[j] & m[j]));

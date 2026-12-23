@@ -14,8 +14,8 @@
 namespace {
 enum : uint32_t {
     kEngine = 0x0199B880,
-    kFloats = 0x002E0060,           // 1, 0
-    kIdentity = 0x01A0C4C0,
+    kFloats = 0x002E0160,           // 1, 0
+    kIdentity = 0x01A0C6C0,
 };
 inline uint32_t bit(uint32_t v, int n) { return v >> n & 1; }
 

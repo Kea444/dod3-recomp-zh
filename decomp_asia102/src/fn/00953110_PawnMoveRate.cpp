@@ -3,7 +3,7 @@
 // pending speed (0x1268) above 0 is taken into 0x5A4 (and cleared) unless the form entry (009363F4 (pawn, form's
 // 0x11C)) 0x14 is above slot 0x5BC; the kind's handler from the table at 0160FA04 ({ function, this adjust }, an odd
 // function a virtual slot + 1); unless 0x100 of the form's 0x140, 0x5A4 moves toward slot 0x83C (scaled by 0x13B4 when
-// above it); capped at 0x2AA0 (fsel) when that is above 0; times a factor (1, or with 0x00100000 of 0x140 in mode 2 of
+// above it); capped at 0x2AA0 (fsel) when that is above 0; times a factor (1, or with 0x00100148 of 0x140 in mode 2 of
 // byte 0x840 the 0095003C entry's 0x10 + (0x14 - 0x10) * 0x13D0); 00952F80 with 0x00040000; 0x1224 = the result.
 // Steps as the lifted code's.
 // D3ALSO 009363F4 0095003C 00952F80
@@ -51,8 +51,8 @@ template <class M> void d3_PawnMoveRate(ppu_context* ctx)
     }
     {
         const uint32_t k = M::r8(M::r32(p + 0x5EC) + 0x12B) * 8u;
-        uint32_t fn = M::r32(0x01611F94 + k);
-        const uint32_t self = p + M::r32(0x01611F98 + k);
+        uint32_t fn = M::r32(0x0160FA04 + k);
+        const uint32_t self = p + M::r32(0x0160FA08 + k);
         if (fn & 1) fn = M::r32(M::r32(self) + fn - 1);
         ctx->gpr[3] = self;
         ctx->gpr[5] = fn;

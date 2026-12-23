@@ -7,10 +7,10 @@ template <class M> void d3_HudScale(ppu_context* ctx)
 {
     const uint32_t hud = (uint32_t)ctx->gpr[3];
     const uint32_t canvas = M::r32(hud + 0x4C);
-    const float k = d3_rf<M>(0x009D6B0C);
+    const float k = d3_rf<M>(0x009D5E4C);
     float r;
     if (canvas) {
-        const float f = d3_rf<M>(0x009D6B10) / d3_rf<M>(canvas + 0x214);
+        const float f = d3_rf<M>(0x009D5E50) / d3_rf<M>(canvas + 0x214);
         r = (float)(ctx->fpr[1] * (double)d3_rf<M>(hud + 0x40));
         r = r * k;
         r = r * f;

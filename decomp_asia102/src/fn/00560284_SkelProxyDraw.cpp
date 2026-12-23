@@ -14,7 +14,7 @@ template <class M> void d3_SkelProxyDraw(ppu_context* ctx)
     ctx->gpr[1] = inner;
     uint32_t code = M::r32(M::r32(M::r32(object) + 0x38));
     int32_t lod;
-    if (code == 0x011FE790) {
+    if (code == 0x011FC620) {
         const uint32_t dynamic = M::r32(object + 0x5C);
         lod = dynamic ? (int32_t)M::r32(dynamic + 0x1C) : 0;
     } else {
@@ -37,7 +37,7 @@ template <class M> void d3_SkelProxyDraw(ppu_context* ctx)
             }
     }
     if (mine != group) return;
-    if ((M::r32(M::r32(view) + 0x18) | 1) & M::r32(0x01A1E310)) return;
+    if ((M::r32(M::r32(view) + 0x18) | 1) & M::r32(0x01A1E510)) return;
     if ((int32_t)M::r32(self + 0xB8) <= 0) return;
     const uint32_t lod_model = M::r32(M::r32(M::r32(self + 0x98) + 0xF8) + (uint32_t)lod * 4);
     object = M::r32(self + 0x9C);
@@ -67,7 +67,7 @@ template <class M> void d3_SkelProxyDraw(ppu_context* ctx)
         }
         code = M::r32(M::r32(M::r32(object) + 0x5C));
         uint32_t axes;
-        const uint32_t dynamic = code == 0x005D0F98 ? M::r32(object + 0x5C) : 0;
+        const uint32_t dynamic = code == 0x005D1058 ? M::r32(object + 0x5C) : 0;
         if (dynamic && axis >= 0 && axis < (int32_t)M::r32(dynamic + 0x14)) axes = M::r32(dynamic + 0x10) + (uint32_t)axis * 24;
         else {
             ctx->gpr[1] = inner;

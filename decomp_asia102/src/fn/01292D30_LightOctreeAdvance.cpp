@@ -8,11 +8,11 @@
 
 namespace {
 enum : uint32_t {
-    kRadius = 0x00FDB1F0,       // a point light's radius: lfs f1,2C4(r3)
-    kMemStack = 0x01A12A34,     // top, end
+    kRadius = 0x00FD9080,       // a point light's radius: lfs f1,2C4(r3)
+    kMemStack = 0x01A12C34,     // top, end
     kSigns = 0x0199B960,        // -1, 1
-    kLoose = 0x00F29668,
-    kAbs = 0x01294E80,          // 80000000
+    kLoose = 0x00F274F8,
+    kAbs = 0x01292D10,          // 80000000
     kRef = 64,                  // a node and its box
 };
 inline float fma2(float a, float c, float b) { return (float)__builtin_fma((double)a, (double)c, (double)b); }

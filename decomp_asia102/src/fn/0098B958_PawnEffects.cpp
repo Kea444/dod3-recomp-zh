@@ -22,7 +22,7 @@ template <class M> bool first_part_quiet(uint32_t p, bool* clear)
 {
     const uint32_t vt = M::r32(p);
     if (M::r32(vt + 0xC44) != 0x01961040 || M::r32(vt + 0xB50) != 0x01960E58) return false;
-    if (!(d3_rf<M>(p + 0x1058) < d3_rf<M>(0x0098C608)) && M::r8(p + 0x102D) != 1) return false;      // asks the manager too
+    if (!(d3_rf<M>(p + 0x1058) < d3_rf<M>(0x0098B948)) && M::r8(p + 0x102D) != 1) return false;      // asks the manager too
     if (there<M>(p, 23) || there<M>(p, 22) || there<M>(p, 21)) return false;
     if (M::r32(vt + 0xB8C) != 0x01960ED0) return false;
     if (M::r32(M::r32(M::r32(p + 0x5D0)) + 0x128) != 0x01963BD8) return false;
@@ -37,7 +37,7 @@ template <class M> bool first_part_quiet(uint32_t p, bool* clear)
     if (cfg && (M::r32(cfg + 0x14C) & 0x40000)) {
         const uint32_t f = M::r32(cfg + 0x148);
         bool over = false;
-        if (!(f & 0x100000) && !(d3_rf<M>(p + 0x494) < d3_rf<M>(cfg + 0x1BC))) over = true;
+        if (!(f & 0x00100148) && !(d3_rf<M>(p + 0x494) < d3_rf<M>(cfg + 0x1BC))) over = true;
         if (!(f & 0x80000) && !(d3_rf<M>(p + 0x498) < d3_rf<M>(cfg + 0x1BC))) over = true;
         if (!(f & 0x40000) && !(d3_rf<M>(p + 0x49C) < d3_rf<M>(cfg + 0x1BC))) over = true;
         if (!(f & 0x20000) && d3_rf<M>(p + 0x4A0) >= d3_rf<M>(cfg + 0x1BC)) over = true;
@@ -53,7 +53,7 @@ template <class M> bool loops_quiet(uint32_t p)
         const uint32_t e = p + 0x2288 + i * 20;
         if (!(M::r32(e) >> 31)) continue;
         const uint32_t c = M::r32(e + 4);
-        if (c && !(M::r32(c + 0x224) & 0x1000000)) return false;
+        if (c && !(M::r32(c + 0x224) & 0x00FFDE90)) return false;
     }
     if (M::r32(p + 0xAC) & 0x20000000) return true;
     const uint32_t mesh = M::r32(p + 0x384);
@@ -81,7 +81,7 @@ template <class M> void d3_PawnEffects(ppu_context* ctx)
     if (clear) M::w32(p + 0x524, M::r32(p + 0x524) & ~0x80000u);
     const uint64_t sp = ctx->gpr[1];
     ctx->gpr[1] = sp - 0x140;
-    const float low = d3_rf<M>(0x0098C60C), off = d3_rf<M>(0x0098C610);
+    const float low = d3_rf<M>(0x0098B94C), off = d3_rf<M>(0x0098B950);
     float dt = d3_rf<M>(p + 0x51C);
     for (uint32_t i = 0; i < 65; i++) {
         const uint32_t at = p + 0x2298 + i * 20;
@@ -92,7 +92,7 @@ template <class M> void d3_PawnEffects(ppu_context* ctx)
             const uint32_t par = (uint32_t)ctx->gpr[1] + 0x70;
             M::w32(par, i);
             ctx->gpr[3] = p;
-            ctx->gpr[4] = (uint64_t)M::r32(0x01A835C0) << 32 | M::r32(0x01A835C4);
+            ctx->gpr[4] = (uint64_t)M::r32(0x01A837C0) << 32 | M::r32(0x01A837C4);
             ctx->gpr[5] = 0;
             D3_CALL(M, ctx, 000C8ED4);
             ctx->gpr[4] = ctx->gpr[3];

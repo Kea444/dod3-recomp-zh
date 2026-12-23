@@ -26,8 +26,8 @@ template <class M> void d3_ParticleUnitDirection(ppu_context* ctx)
         r[i] = subs((double)u, single((double)f2i64((double)u)));
     }
     M::w32(at, seed);
-    const double one = (double)d3_rf<M>(0x007A64F8), two = (double)d3_rf<M>(0x007A64FC);
-    const double none = (double)d3_rf<M>(0x007A6500);
+    const double one = (double)d3_rf<M>(0x007A65B8), two = (double)d3_rf<M>(0x007A65BC);
+    const double none = (double)d3_rf<M>(0x007A65C0);
     for (uint32_t k = 0; k < 3; k++) {
         const uint32_t w = M::r32(m + 0x44);
         const bool pos = w >> (31 - k) & 1, neg = w >> (28 - k) & 1;

@@ -10,7 +10,7 @@ template <class M> void d3_SkinVertexElement(ppu_context* ctx)
     // A virtual slot, so it hands back what the original leaves on every path: f1 the 0 at 00FC4158 (the last it loads;
     // 008B4E24 does not touch it) and v2 the element's quadword at +40 (the first of the matrix it loads).
     // r3: with the second parameter, 00E1CE5C's leftover (context, or the callback's 0); not known here (Mac's liveness pass)
-    ctx->fpr[1] = (double)d3_rf<M>(0x00FC62C8);
+    ctx->fpr[1] = (double)d3_rf<M>(0x00FC4158);
     M::rd((e + 0x40) & ~15u, &ctx->vr[2], 16);
 }
 template void d3_SkinVertexElement<MemDirect>(ppu_context*);

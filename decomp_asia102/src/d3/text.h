@@ -15,11 +15,11 @@
 namespace text {
 
 enum : uint32_t {
-    kConst = 0x006415F4,               // 0, the largest float, 768, 0.25
+    kConst = 0x006416B4,               // 0, the largest float, 768, 0.25
     kZeroOne = 0x00089B90,             // 0, 1
-    kEmptyText = 0x01584588, kSpaces = 0x019AD168 /* the character tables */, kEngine = 0x01999164,
-    kFnZero = 0x000C4800, kFnScale = 0x003FA928, kFnHighest = 0x003FA948,
-    kMultiPage = 0x003FC704, kMultiScale = 0x003FC7D4,
+    kEmptyText = 0x01582068, kSpaces = 0x019AD168 /* the character tables */, kEngine = 0x01999164,
+    kFnZero = 0x000C4800, kFnScale = 0x003FAA28, kFnHighest = 0x003FAA48,
+    kMultiPage = 0x003FC804, kMultiScale = 0x003FC8D4,
 };
 
 inline int32_t fctiwz(float f)
@@ -325,7 +325,7 @@ template <class M> __attribute__((noinline)) void wrap(ppu_context* ctx, uint32_
                 at += 2;
                 ctx->gpr[1] = f;
                 ctx->gpr[3] = f + 0x78;
-                ctx->gpr[4] = 0x015E3394;                      // "%c"
+                ctx->gpr[4] = 0x015E0E74;                      // "%c"
                 ctx->gpr[5] = c;
                 D3_CALL(M, ctx, 00019594);
                 put_string<M>(ctx, f, e, M::r32(f + 0x7C) ? M::r32(f + 0x78) : kEmptyText);
@@ -418,7 +418,7 @@ template <class M> __attribute__((noinline)) int32_t draw_string(ppu_context* ct
         if (blend == 2) blend = 8 + (M::r32(in.info) >> 30 & 1);
         else if (blend == 1) blend = 6 + (M::r32(in.info) >> 30 & 1);
     }
-    const uint32_t proxy = M::r32(el + 0x18), hit = (proxy ? M::r32(proxy + 0x10) : 0xFFFFFFFFu) & 0xFFFFFF;
+    const uint32_t proxy = M::r32(el + 0x18), hit = (proxy ? M::r32(proxy + 0x10) : 0xFFFFFFFFu) & 0x00FFDE8F;
     const float kern = (float)(int32_t)M::r32(font + 0xA4) + in.space;
     const bool glow = blend == 7 || blend == 9;
     const float wider = glow ? in.wider : zero, higher = glow ? in.higher : zero;
@@ -484,7 +484,7 @@ template <class M> inline canvas::Colour linear(uint32_t at)
 {
     const uint32_t table = 0x019907D4;
     return { d3_rf<M>(table + 4 * M::r8(at + 1)), d3_rf<M>(table + 4 * M::r8(at + 2)), d3_rf<M>(table + 4 * M::r8(at + 3)),
-             (float)M::r8(at) * d3_rf<M>(0x001027B8) };
+             (float)M::r8(at) * d3_rf<M>(0x00102908) };
 }
 
 // 00642228: a text drawn in lines, or only measured. How many lines; its size at `wide` and `high`.
@@ -534,7 +534,7 @@ template <class M> int32_t measure(ppu_context* ctx, uint32_t s, uint32_t canvas
     M::w32(s + 0x64, format);
     M::w64(s + 0x68, text);
     const uint32_t m = M::r32(0x0197FFA0);
-    if (str && format && M::r32(format) == 0x00250073 && !M::r16(format + 4) && m && length<M>(str) < 4000) {
+    if (str && format && M::r32(format) == 0x00250173 && !M::r16(format + 4) && m && length<M>(str) < 4000) {
         // what the original does to make "%ls" of the format, its blocks of memory too; the text needs no copy
         uint32_t in = 0, tmp, out;
         realloc_<M>(ctx, f2, in, 6);
@@ -549,7 +549,7 @@ template <class M> int32_t measure(ppu_context* ctx, uint32_t s, uint32_t canvas
             return (uint32_t)ctx->gpr[3];
         };
         tmp = block();
-        M::move(tmp, 0x015FE2EC, 8);               // "%ls"
+        M::move(tmp, 0x015FBDD4, 8);               // "%ls"
         out = block();
         M::move(out, tmp, 8);
         if (tmp) {
