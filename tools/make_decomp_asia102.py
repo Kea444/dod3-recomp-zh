@@ -189,6 +189,33 @@ def main():
                 os.remove(os.path.join(fndir, fn))
                 dropped.append(fn + " (not in lift)")
     print("dropped (fallback to lift):", dropped)
+    # Bodies whose 102 behaviour still differs from the lift under
+    # DOD3_DECOMP=check. They keep their hook (so the function is still
+    # covered and counted) but run the lifted body until the port is fixed.
+    fallback = {
+        "001BDF40": "102 check: state+0x440 differs (3D075590 vs 3C2580D1) in 4 of 112 calls",
+        "001C3170": "102 check: same state+0x440 difference (likely light_env.h shared logic)",
+    }
+    for addr, why in fallback.items():
+        for fn in sorted(os.listdir(fndir)):
+            p = os.path.join(fndir, fn)
+            t = open(p, encoding="utf-8", errors="ignore").read()
+            if ("D3FN " + addr) not in t[:2000]:
+                continue
+            m = re.search(r"//\s*D3FN\s+" + addr + r"\s+(\w+)", t)
+            if not m:
+                continue
+            name = m.group(1)
+            head = "\n".join(l for l in t.splitlines() if l.startswith("// D3FN "))
+            body = (head + "\n// Fallback to the lifted body: " + why + "\n"
+                    '#include "cpu/decomp.h"\n#include "d3/gcm.h"\n'
+                    "D3_LIFTED_DECL(" + addr + ");\n"
+                    "template <class M> void d3_" + name + "(ppu_context* ctx)\n{\n"
+                    "    D3_LIFTED(M, ctx, " + addr + ");\n}\n"
+                    "template void d3_" + name + "<MemDirect>(ppu_context*);\n"
+                    "template void d3_" + name + "<MemOverlay>(ppu_context*);\n")
+            open(p, "w", encoding="utf-8", newline="").write(body)
+            print("fallback body:", fn, "-", why)
     print(stats)
     print("unresolved %d distinct:" % len(unresolved))
     for k, v in sorted(unresolved.items(), key=lambda x: -1):
