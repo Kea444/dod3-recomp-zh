@@ -197,6 +197,9 @@ ORIG_SHA1 = '70e1e44a648eaf8dee338eaf439c69c97d1c0d71'   # the EBOOT's table ent
 # 1.01: the update's package, which its EBOOT's table names
 ROOT_101 = os.path.join(GAME, 'game', 'BLES00000', 'USRDIR', 'PATCH', 'SQEX03GAME')
 ORIG_SHA1_101 = 'ac297f7cd33faee49708fbf7f5b1bb4f8a2031d8'
+# 1.02: the same update package folder, after the 1.02 patch
+ROOT_102 = os.path.join(GAME, 'game', 'BLES00000', 'USRDIR', 'PATCH', 'SQEX03GAME')
+ORIG_SHA1_102 = '45f9e6e901d79dcc453319aa02cf7f0dc6f46f88'
 
 def main():
     args = [x for x in sys.argv[1:] if not x.startswith('--')]
@@ -207,13 +210,14 @@ def main():
         if x.startswith('--header='): header = x[9:]
     global ROOT, SRC, ORIG_SHA1
     v101 = '--eboot=101' in sys.argv
-    if v101:
-        ROOT, ORIG_SHA1 = ROOT_101, ORIG_SHA1_101
+    v102 = '--eboot=102' in sys.argv
+    if v101 or v102:
+        ROOT, ORIG_SHA1 = ROOT_101, (ORIG_SHA1_101 if v101 else ORIG_SHA1_102)
         SRC = ROOT + '/COOKEDPS3/SQEX03GAME.XXX'
     disasm.load_natives([ROOT + '/COOKEDPS3/' + n for n in ('CORE.XXX', 'ENGINE.XXX', 'GAMEFRAMEWORK.XXX', 'SQEX03GAME.XXX')])
     u = upk.decompress(SRC)
     if hashlib.sha1(u).hexdigest() != ORIG_SHA1:
-        sys.exit('%s is not the BLUS31197 %s script package' % (SRC, '1.01' if v101 else '1.00'))
+        sys.exit('%s is not the BLUS31197 %s script package' % (SRC, '1.02' if v102 else ('1.01' if v101 else '1.00')))
     pk = Pkg(u)
     new = {}
 
@@ -1075,7 +1079,7 @@ def write_header(path, pk, bodies, size, sha, full, past):
                 ' * patch to SQEX03GAME.XXX (see src/patches/menu_patch.cpp). */\n')
         h.write('static const char k_menu_patch_version[] = "%s";\n' % ver)
         h.write('static const char k_menu_patch_orig_sha1[] = "%s";\n' % ORIG_SHA1)
-        h.write('static const char k_menu_patch_eboot[] = "%s";\n' % ('1.01' if ORIG_SHA1 == ORIG_SHA1_101 else '1.00'))
+        h.write('static const char k_menu_patch_eboot[] = "%s";\n' % ('1.01' if ORIG_SHA1 == ORIG_SHA1_101 else ('1.02' if ORIG_SHA1 == ORIG_SHA1_102 else '1.00')))
         h.write('static const char k_menu_patch_sha1[] = "%s";\n' % sha)
         h.write('static const unsigned k_menu_patch_size = %d;\n' % size)
         h.write('static const unsigned k_menu_patch_count = %d;\n' % len(bodies))

@@ -4,7 +4,7 @@ Pkg wraps an uncompressed package: names/imports/exports, function lookup,
 parsing a function's statements, rendering nodes as text (to find them),
 building new nodes, and re-serializing a function export with new code.
 """
-import struct, copy
+import struct, copy, re
 from . import upk, script as ue3script, dis as disasm
 from .script import Node
 
@@ -72,6 +72,12 @@ class Pkg:
 
     def find(self, stmts, text, count=1):
         hits = [i for i, s in enumerate(stmts) if self.text(s) == text]
+        if not hits:
+            # 1.02 moved the bytecode around: the statement is the same but
+            # the goto targets differ. Try again ignoring goto destinations.
+            g = lambda s: re.sub(r'goto 0x[0-9A-Fa-f]+', 'goto 0x?', s)
+            want = g(text)
+            hits = [i for i, s in enumerate(stmts) if g(self.text(s)) == want]
         assert len(hits) == count, (text, hits, [self.text(s) for s in stmts])
         return hits if count != 1 else hits[0]
 

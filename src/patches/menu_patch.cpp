@@ -214,16 +214,6 @@ Made patched_package(const fs::path& root, const fs::path& pkg)
     f = Bytes();
     m.sha = dod3script::sha1_hex(u);
     step("hashed", u.size());
-#if DOD3_EBOOT == 102
-    if (m.sha != kPatch.orig) {
-        /* 1.02's package is not the one the 1.01 menu patch was made from:
-         * play it as it is; the EBOOT's hash for it is updated below. */
-        m.mod = true;
-        m.pages = false;
-        fprintf(stderr, "[menu] SQEX03GAME.XXX is 1.02's (played as it is)\n");
-        return m;
-    }
-#endif
     if (m.sha == kPatch.orig) {
         if (!dod3script::patch_original(u)) {
             fprintf(stderr, "[menu] the patch did not apply\n");

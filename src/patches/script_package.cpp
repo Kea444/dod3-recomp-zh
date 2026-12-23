@@ -11,6 +11,8 @@
 #include "util.h"
 #if DOD3_EBOOT == 101
 #include "patches/menu_patch_data_101.h"
+#elif DOD3_EBOOT == 102
+#include "patches/menu_patch_data_102.h"
 #else
 #include "patches/menu_patch_data.h"
 #endif
