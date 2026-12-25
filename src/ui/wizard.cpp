@@ -522,6 +522,10 @@ struct Wizard : Kit {
                 if (strncmp(d.id, g.prefix, strlen(g.prefix))) continue;
                 bool added = false;
                 for (const Source& x : plan.dlc) added |= x.id == d.id;
+#if DOD3_EBOOT == 102
+                for (const Source& m : plan.mods)
+                    for (const std::string& pid : m.provides) added |= pid == d.id;
+#endif
                 const bool in = have.dlc.count(d.id) != 0;
                 if (col) ImGui::SameLine(0, px(12));
                 const ImVec2 p = ImGui::GetCursorScreenPos(), sz(cw, px(44));

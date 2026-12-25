@@ -2310,6 +2310,19 @@ bool identify_mod_pkg(const fs::path& p, const std::string& cid, Source* s, std:
         }
         if (to->empty()) continue;
         s->bytes += e.size;
+#if DOD3_EBOOT == 102
+        /* which DLCs this package brings, when it is a bundle like the ALL_DLC one (its DLC folders are in the mod tree) */
+        if (to->starts_with("tree/game/NPHB00633/USRDIR/DLC/")) {
+            const std::string rest = to->substr(strlen("tree/game/NPHB00633/USRDIR/DLC/"));
+            const size_t slash = rest.find('/');
+            if (slash != std::string::npos) {
+                const std::string did = rest.substr(0, slash);
+                for (const DlcInfo& d : known_dlc())
+                    if (did == d.id && std::find(s->provides.begin(), s->provides.end(), did) == s->provides.end())
+                        s->provides.push_back(did);
+            }
+        }
+#endif
         about.script |= *to == kScriptPackage || sqex_subpath(*to) == "SQEX03GAME/COOKEDPS3/SQEX03GAME.XXX";
         bool is_msg = false, is_dlc_xxx = false;
         translation_scan_entry(&translation, e.name, *to, &is_msg, &is_dlc_xxx);

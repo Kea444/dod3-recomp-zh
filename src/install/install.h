@@ -106,6 +106,7 @@ struct Source {
     bool psn = false;        /* the game: the US PSN release's package, not the disc */
     ModForm form = ModForm::Pkg;   /* a mod */
     ModInfo about;                 /* a mod package */
+    std::vector<std::string> provides; /* DLC ids this mod brings (e.g. the ALL_DLC bundle's ADDSCENARIO*...) */
     bool set() const { return kind != SourceKind::Unknown; }
 };
 
