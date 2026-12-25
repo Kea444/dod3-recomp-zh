@@ -63,6 +63,14 @@ bool dod3_table_hash_file(const std::filesystem::path& file);    /* src/patches/
 
 namespace fs = std::filesystem;
 
+/* The title folder the game's DLC / voice-pack paths use: US NPUB31251, Asia NPHB00633. */
+#if defined(DOD3_EBOOT) && DOD3_EBOOT == 102
+#define DOD3_DLC_TITLE "NPHB00633"
+#else
+#define DOD3_DLC_TITLE "NPUB31251"
+#endif
+
+
 namespace {
 
 const int kChapters = 6;   /* ADDSCENARIO00000 (Zero's) to 00005 (Five's) */
@@ -120,7 +128,7 @@ bool serve_undub(char* path, size_t cap, std::string_view rel, size_t root_len)
         s_playing = -1;
     }
     /* a mod's own copy of a chapter's package (a translation's text) wins over the undub's */
-    static const std::string_view kCooked = "/GAME/NPUB31251/USRDIR/DLC_JPV/UNDUB/COOKEDPS3/";
+    static const std::string_view kCooked = "/GAME/" DOD3_DLC_TITLE "/USRDIR/DLC_JPV/UNDUB/COOKEDPS3/";
     if (!s_mod_dlc.empty() && rel.starts_with(kCooked)) {
         const auto m = s_mod_dlc.find(std::string(rel.substr(kCooked.size())));
         if (m != s_mod_dlc.end()) {
@@ -129,7 +137,7 @@ bool serve_undub(char* path, size_t cap, std::string_view rel, size_t root_len)
         }
     }
     /* a name in more than one chapter, or one the main game has too */
-    static const std::string_view kChapter = "/GAME/NPUB31251/USRDIR/DLC_JPV/UNDUB/CHAPTER/";
+    static const std::string_view kChapter = "/GAME/" DOD3_DLC_TITLE "/USRDIR/DLC_JPV/UNDUB/CHAPTER/";
     if (rel.starts_with(kChapter)) {
         const std::string name(rel.substr(kChapter.size()));
         const int c = s_playing;
@@ -148,7 +156,7 @@ bool serve_undub(char* path, size_t cap, std::string_view rel, size_t root_len)
         return true;
     }
     /* the undub's movies, where the title looks for the voice pack's */
-    static const std::string_view kMovies = "/GAME/NPUB31251/USRDIR/DLC_JPV/SQEX03GAME/MOVIES/";
+    static const std::string_view kMovies = "/GAME/" DOD3_DLC_TITLE "/USRDIR/DLC_JPV/SQEX03GAME/MOVIES/";
     if (rel.starts_with(kMovies) && s_movies.count(std::string(rel.substr(kMovies.size())))) {
         serve(path, cap, s_undub + "/MOVIES/" + std::string(rel.substr(kMovies.size())), rel);
         return true;
@@ -411,11 +419,11 @@ void dod3_mods_prepare()
         if (rel == "installed.txt") continue;
         const std::string key = "/" + upper_slash(rel);
         s_tree.emplace(key, "/" + rel);
-        if (key.starts_with("/GAME/NPUB31251/USRDIR/DLC/"))
+        if (key.starts_with(std::string("/GAME/") + DOD3_DLC_TITLE + "/USRDIR/DLC/"))
             s_mod_dlc[upper_slash(dod3::utf8(it->path().filename()))] = "/" + rel;
     }
 
-    const fs::path jpv = root / "game/NPUB31251/USRDIR/DLC_JPV", undub = jpv / "UNDUB";
+    const fs::path jpv = root / ("game/" DOD3_DLC_TITLE "/USRDIR/DLC_JPV"), undub = jpv / "UNDUB";
     if (fs::exists(undub / "UNDUB.TXT", ec) && fs::is_directory(jpv / "SQEX03GAME", ec)) {
         s_undub = dod3::utf8(undub);
         for (fs::directory_iterator it(undub / "MOVIES", ec), end; !ec && it != end; it.increment(ec))

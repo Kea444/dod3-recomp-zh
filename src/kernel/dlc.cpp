@@ -64,7 +64,11 @@ bool write_list(const fs::path& out, const std::vector<std::string>& lines)
  * installer's, right after it installs the pack. */
 bool dod3setup::dlc_write_jpv_lists(const fs::path& game_root, bool force)
 {
+    #if defined(DOD3_EBOOT) && DOD3_EBOOT == 102
+    const fs::path jpv = game_root / "game" / "NPHB00633" / "USRDIR" / "DLC_JPV";
+#else
     const fs::path jpv = game_root / "game" / "NPUB31251" / "USRDIR" / "DLC_JPV";
+#endif
     std::error_code ec;
     if (!fs::is_directory(jpv / "SQEX03GAME", ec)) return false;
     const fs::path pkg_list = jpv / "JPV_PKG_FILES.TXT", non_list = jpv / "JPV_NON_PKG_FILES.TXT";

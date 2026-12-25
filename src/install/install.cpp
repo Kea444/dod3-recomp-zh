@@ -2055,6 +2055,7 @@ const std::vector<DlcInfo>& known_dlc()
     /* The Asian release's DLC: the six prologue chapters (five of them come
      * with update 1.02 itself) and the Costume Color Change pack. */
     static const std::vector<DlcInfo> k = {
+        { "ADDJAPANESEVOICE", TR_NOOP("Japanese Voice Pack") },
         { "ADDSCENARIO00000", TR_NOOP("Zero's Prologue") },
         { "ADDSCENARIO00001", TR_NOOP("One's Prologue") },
         { "ADDSCENARIO00002", TR_NOOP("Two's Prologue") },
