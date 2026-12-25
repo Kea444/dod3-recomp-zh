@@ -18,9 +18,11 @@ DIRS = ["shaders"]
 DEFAULT_INI = """# Drakengard 3 Recompiled-zh default settings (copied to dod3.ini on first run)
 DOD3_UI_LANGUAGE = zh
 DOD3_LANGUAGE = zh-s
-DOD3_FPS = 60
+RSX_DISPLAY = borderless
 RSX_SCALE = 1.5
 RSX_WINDOW = 1920x1080
+DOD3_FPS = 60
+RSX_UPSCALE_SHARPNESS = 0
 """
 
 README = """龙背上的骑兵3 亚洲版 1.02 移植 —— Drakengard 3 Recompiled-zh

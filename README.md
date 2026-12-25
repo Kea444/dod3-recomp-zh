@@ -47,7 +47,7 @@
 
 **存档**：`gamedata/dev_hdd0/home/00000001/savedata/NPHB00633-SAVE`（首次运行游戏会自动建好目录）。建议使用亚洲版存档。
 
-**默认设置**（`dod3.default.ini`，首次运行复制成 `dod3.ini`）：`DOD3_UI_LANGUAGE = zh`、`DOD3_LANGUAGE = zh-s`、`DOD3_FPS = 60`、`RSX_SCALE = 1.5`、`RSX_WINDOW = 1920x1080`。
+**默认设置**（`dod3.default.ini`，首次运行复制成 `dod3.ini`）：`DOD3_UI_LANGUAGE = zh`、`DOD3_LANGUAGE = zh-s`、`DOD3_FPS = 60`；画面默认**无边框**（`RSX_DISPLAY = borderless`）、渲染 1920×1080（`RSX_SCALE = 1.5`）、窗口/输出 1920×1080（`RSX_WINDOW = 1920x1080`）、升采样关闭、锐化关闭（`RSX_UPSCALE_SHARPNESS = 0`）。
 
 ## 已知问题（详见 [RELEASE_NOTES.md](RELEASE_NOTES.md)）
 
