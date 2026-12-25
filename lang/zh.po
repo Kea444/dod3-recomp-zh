@@ -184,10 +184,6 @@ msgid "Russian translation: the DLC"
 msgstr "俄语翻译：DLC"
 
 #: src/install/install.cpp
-msgid "Japanese Voice Pack"
-msgstr "日语语音包"
-
-#: src/install/install.cpp
 msgid "Zero's Prologue"
 msgstr "零的序章"
 
@@ -214,6 +210,10 @@ msgstr "五的序章"
 #: src/install/install.cpp
 msgid "Costume Color Change"
 msgstr "服装配色变更"
+
+#: src/install/install.cpp
+msgid "Japanese Voice Pack"
+msgstr "日语语音包"
 
 #: src/install/install.cpp
 msgid "Drakengard BGM Remix Pack"
@@ -1753,6 +1753,10 @@ msgid "Game"
 msgstr "游戏"
 
 #: src/ui/device_setup.cpp
+msgid "Copy the disc (a decrypted .iso, or the folder holding PS3_GAME) or the Asian package (NPHB00633, .pkg) to the install folder:"
+msgstr "把光盘（已解密的 .iso，或包含 PS3_GAME 的文件夹）或亚洲版包（NPHB00633，.pkg）复制到安装目录："
+
+#: src/ui/device_setup.cpp
 msgid "Copy the disc (a decrypted .iso, or the folder holding PS3_GAME) or the US PSN package (.pkg) to the install folder:"
 msgstr "把光盘（已解密的 .iso 或包含 PS3_GAME 的文件夹）或美版 PSN 包（.pkg）复制到安装文件夹："
 
@@ -2774,6 +2778,10 @@ msgstr "可安装"
 #: src/ui/launcher.cpp
 msgid "The DLC Undub needs the Japanese Voice Pack: add its package too (or install it first)."
 msgstr "DLC Undub 需要日语语音包：请一并添加它的软件包（或先安装它）。"
+
+#: src/ui/launcher.cpp
+msgid "An older version of the setup installed this mod, without a list of its files. Add the 1.02 update package (Add Files) to remove it: the update puts back the files the mod replaced, and all the mods are removed."
+msgstr "旧版安装程序安装过这个模组，但没有它的文件列表。请用 Add Files 添加 1.02 更新包来移除：更新会把模组替换过的文件放回去，并移除所有模组。"
 
 #: src/ui/launcher.cpp
 msgid "An older version of the setup installed this mod, without a list of its files. Add the 1.01 update package (Add Files) to remove it: the update puts back the files the mod replaced, and all the mods are removed."
@@ -4678,6 +4686,10 @@ msgid "The DLC packages (.pkg) you own. No licence files are needed."
 msgstr "你拥有的 DLC 包（.pkg）。不需要授权文件。"
 
 #: src/ui/wizard.cpp
+msgid "Fan-made additions: the DLC Undub, any other mod package."
+msgstr "玩家自制内容：DLC Undub、任何其它模组包。"
+
+#: src/ui/wizard.cpp
 msgid "Fan-made additions: the Spanish, Russian or Turkish translation, the DLC Undub, any other mod package."
 msgstr "玩家自制内容：西班牙语、俄语或土耳其语翻译、DLC Undub，以及其他模组包。"
 
@@ -4726,12 +4738,20 @@ msgid "Installed. Add it again to replace it."
 msgstr "已安装。再次添加可替换它。"
 
 #: src/ui/wizard.cpp
+msgid "The disc (BCAS20311) or the Asian package (NPHB00633)"
+msgstr "光盘（BCAS20311）或亚洲版包（NPHB00633）"
+
+#: src/ui/wizard.cpp
 msgid "The disc (BLUS31197) or the US PSN package (NPUB31251)"
 msgstr "光盘（BLUS31197）或美版 PSN 包（NPUB31251）"
 
 #: src/ui/wizard.cpp
 msgid "The disc (BLUS31197)"
 msgstr "光盘（BLUS31197）"
+
+#: src/ui/wizard.cpp
+msgid "Add a decrypted .iso or the PSN package (HP0082-NPHB00633_00-DOD3MAINGAME0000) with Add Files, or the folder holding PS3_GAME with Add Folder."
+msgstr "用 Add Files 添加已解密的 .iso 或 PSN 包（HP0082-NPHB00633_00-DOD3MAINGAME0000），或用 Add Folder 添加包含 PS3_GAME 的文件夹。"
 
 #: src/ui/wizard.cpp
 msgid "Add a decrypted .iso or the PSN package (UP0082-NPUB31251_00-DOD3MAINGAME0000) with Add Files, or the folder holding PS3_GAME with Add Folder."
@@ -5016,6 +5036,10 @@ msgstr "准备"
 #: src/ui/wizard.cpp
 msgid "Drakengard 3 Recompiled installs the game from your own copy of it."
 msgstr "Drakengard 3 Recompiled 会用你自己的游戏副本进行安装。"
+
+#: src/ui/wizard.cpp
+msgid "The game and its 1.02 update."
+msgstr "游戏本体及其 1.02 更新。"
 
 #: src/ui/wizard.cpp
 msgid "The game and its 1.01 update."

@@ -421,7 +421,11 @@ struct Wizard : Kit {
                  state_of(!plan.dlc.empty(), !have.dlc.empty(), false));
         if (update_required())
             need_row(tr("Mods"),
+#if DOD3_EBOOT == 102
+                     tr("Fan-made additions: the DLC Undub, any other mod package."),
+#else
                      tr("Fan-made additions: the Spanish, Russian or Turkish translation, the DLC Undub, any other mod package."),
+#endif
                      state_of(!plan.mods.empty(), !have.mods.empty(), false));
         if (need_keys())
             need_row(tr("Keys"),
@@ -470,11 +474,16 @@ struct Wizard : Kit {
         std::error_code ec;
         const bool folder = fs::is_directory(plan.disc.path, ec);
         game_card(tr("Game"),
-                  update_required() ? tr("The disc (BLUS31197) or the US PSN package (NPUB31251)")
+                  update_required() ? (DOD3_EBOOT == 102
+                                           ? tr("The disc (BCAS20311) or the Asian package (NPHB00633)")
+                                           : tr("The disc (BLUS31197) or the US PSN package (NPUB31251)"))
                                     : tr("The disc (BLUS31197)"),
                   update_required()
-                      ? tr("Add a decrypted .iso or the PSN package (UP0082-NPUB31251_00-DOD3MAINGAME0000) with Add "
-                           "Files, or the folder holding PS3_GAME with Add Folder.")
+                      ? (DOD3_EBOOT == 102
+                             ? tr("Add a decrypted .iso or the PSN package (HP0082-NPHB00633_00-DOD3MAINGAME0000) with "
+                                  "Add Files, or the folder holding PS3_GAME with Add Folder.")
+                             : tr("Add a decrypted .iso or the PSN package (UP0082-NPUB31251_00-DOD3MAINGAME0000) with Add "
+                                  "Files, or the folder holding PS3_GAME with Add Folder."))
                       : tr("Add a decrypted .iso with Add Files, or the folder holding PS3_GAME with Add Folder."),
                   plan.disc, have.disc,
                   plan.disc.psn ? tr("PSN package") : folder ? tr("Disc folder") : tr("Disc image"));
@@ -591,9 +600,11 @@ struct Wizard : Kit {
         for (const Source& x : plan.mods) adding += x.bytes;
         adding_line(adding);
         status_lines();
+#if DOD3_EBOOT != 102
         mod_card(kSpanish);
         mod_card(kRussian);
         mod_card(kTurkish);
+#endif
         mod_card(kUndub);
         /* others: added, or installed before */
         auto about_lines = [&](const ModInfo& about) {
@@ -817,7 +828,11 @@ struct Wizard : Kit {
             l.files = files.size();
             for (const PackageFile& f : files) {
                 l.bytes += f.size;
+#if DOD3_EBOOT == 102
+                if (f.path.rfind("game/disc/game/NPHB00633/", 0) == 0) l.dlc_bytes += f.size;
+#else
                 if (f.path.rfind("game/disc/game/NPUB31251/", 0) == 0) l.dlc_bytes += f.size;
+#endif
             }
             l.links = folder_links(files, l.out);
             return l;
@@ -1225,7 +1240,9 @@ struct Wizard : Kit {
                        : std::make_pair(tr("Welcome"),
                                         tr("Drakengard 3 Recompiled installs the game from your own copy of it."));
         case Page::GameFiles:
-            return { tr("Game Files"), update_required() ? tr("The game and its 1.01 update.") : tr("The game disc.") };
+            return { tr("Game Files"), update_required()
+                                            ? (DOD3_EBOOT == 102 ? tr("The game and its 1.02 update.") : tr("The game and its 1.01 update."))
+                                            : tr("The game disc.") };
         case Page::Dlc:
             return { tr("DLC"), tr("Optional: the packs you own. More can be added later, from the launcher.") };
         case Page::Mods:

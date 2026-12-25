@@ -1418,9 +1418,13 @@ struct Launcher : Kit {
                  tr("The DLC Undub needs the Japanese Voice Pack: add its package too (or install it first)."));
         if (remove_blocked())
             para(F.medium, 14, kWarn,
-                 tr("An older version of the setup installed this mod, without a list of its files. Add the 1.01 "
-                    "update package (Add Files) to remove it: the update puts back the files the mod replaced, "
-                    "and all the mods are removed."));
+                 DOD3_EBOOT == 102
+                     ? tr("An older version of the setup installed this mod, without a list of its files. Add the 1.02 "
+                          "update package (Add Files) to remove it: the update puts back the files the mod replaced, "
+                          "and all the mods are removed.")
+                     : tr("An older version of the setup installed this mod, without a list of its files. Add the 1.01 "
+                          "update package (Add Files) to remove it: the update puts back the files the mod replaced, "
+                          "and all the mods are removed."));
         if (remove_legacy && plan.update.set())
             para(F.regular, 14, kDim, tr("All the installed mods are removed, and the update installed again."));
         const uint64_t need = plan.bytes(), space = free_bytes(base);

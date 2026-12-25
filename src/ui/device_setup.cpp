@@ -902,8 +902,11 @@ struct Device : Kit {
             row("##nokeys", r);
         }
         need_row("##game", tr("Game"), SourceKind::Disc, games, game_pick, have.disc, wrong_game,
-                 update_required() ? tr("Copy the disc (a decrypted .iso, or the folder holding PS3_GAME) or the US PSN "
-                                        "package (.pkg) to the install folder:")
+                 update_required() ? (DOD3_EBOOT == 102
+                                          ? tr("Copy the disc (a decrypted .iso, or the folder holding PS3_GAME) or the Asian "
+                                               "package (NPHB00633, .pkg) to the install folder:")
+                                          : tr("Copy the disc (a decrypted .iso, or the folder holding PS3_GAME) or the US PSN "
+                                               "package (.pkg) to the install folder:"))
                                    : tr("Copy the disc (a decrypted .iso, or the folder holding PS3_GAME) to the "
                                         "install folder:"),
                  update_required() ? (DOD3_EBOOT == 102
