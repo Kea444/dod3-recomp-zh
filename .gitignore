@@ -52,3 +52,7 @@ Thumbs.db
 
 # Notes that stay on this machine
 *.local.md
+
+# internal working notes (never published)
+HANDOFF.md
+ASIA102_PLAN.md
