@@ -4,6 +4,11 @@
 
 # Drakengard 3 Recompiled
 
+> **Drakengard 3 Recompiled-zh** — a fork of Drakengard 3 Recompiled that ports the **Asian release v1.02
+> (BCAS20311 / NPHB00633)** to Windows with a Simplified Chinese interface and text. This repository and its
+> releases carry no game data: you need your own copy of the game. See [RELEASE_NOTES.md](RELEASE_NOTES.md)
+> for what this fork changes and its licence statement.
+
 **A native port of the PlayStation 3 game Drakengard 3.**
 
 <a href="https://recomplauncher.com/game/dod3-recomp"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></a>
