@@ -21,7 +21,7 @@ FILES = [
     (os.path.join(BUILD, 'gamecontrollerdb.txt'), 'gamecontrollerdb.txt'),
     (os.path.join(BUILD, 'photomode_logo.png'), 'photomode_logo.png'),
     (os.path.join(ROOT, 'recomplauncher.json'), 'recomplauncher.json'),
-    (os.path.join(ROOT, 'THIRD_PARTY_NOTICES.txt'), 'THIRD_PARTY_NOTICES.txt'),
+    (os.path.join(ROOT, 'THIRD_PARTY_NOTICES.md'), 'THIRD_PARTY_NOTICES.md'),
     (os.path.join(ROOT, 'LICENSE'), 'LICENSE.txt'),
     (os.path.join(BASE, 'elf', 'EBOOT_ASIA102.ELF'), os.path.join('elf', 'EBOOT_ASIA102.ELF')),
 ]
