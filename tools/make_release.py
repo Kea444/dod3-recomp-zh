@@ -26,17 +26,21 @@ RSX_WINDOW = 1920x1080
 README = """龙背上的骑兵3 亚洲版 1.02 移植 —— Drakengard 3 Recompiled-zh
 
 本发布包只含移植程序与着色器，不含任何游戏数据。
-你需要自备：Drakengard 3 亚洲版（光盘 BCAS20311 或 PSN 版 NPHB00633）、1.02 更新包、以及你自己拥有的 DLC。
-（权利声明见 RELEASE_NOTES.md / README.md）
+你需要自备：Drakengard 3 亚洲版本体（光盘 BCAS20311 或 PSN 版 NPHB00633）、1.02 更新包、以及你自己拥有的 DLC。
+（权利声明、已知问题、致谢见 RELEASE_NOTES.md）
 
 使用步骤：
 1. 解压到可写目录（不要放进 Program Files）。
-2. 运行 dod3.exe，打开安装向导；用 Add Files 添加：你的游戏本体 pkg、1.02 更新 pkg、你拥有的 DLC pkg；
-   可选：DLC Undub 日语配音 mod（需先有日语语音包）。
-3. 安装完成后再次运行 dod3.exe，进启动器 Play 即可。
+2. 运行 dod3.exe，打开安装向导：
+   - 「游戏文件」页：Add Files 添加 亚洲版本体 pkg（或解密的 .iso）和 1.02 更新 pkg；
+   - 「DLC」页：Add DLC Packages 添加你拥有的官方 DLC 包（如 服装配色变更）；
+   - 「模组」页：Add Files 添加 ALL_DLC 合集包；Add Folder 添加 DLC Undub 文件夹（含 GAME 与 ISO 的那个）。
+     注意：「游戏文件」页的 Add Folder 只用于含 PS3_GAME 的光盘文件夹。
+3. 安装完成后再次运行 dod3.exe，进启动器点 Play 即可。
+   DLC 序章的日语配音来自 DLC Undub（不需要额外的日语语音包 DLC）。
 
 包含：dod3.exe、SDL3.dll、z.dll、shaders/、gamecontrollerdb.txt、photomode_logo.png、recomplauncher.json、
-dod3.default.ini（首次运行生成 dod3.ini）、LICENSE.txt、THIRD_PARTY_NOTICES.md。
+dod3.default.ini（首次运行生成 dod3.ini，默认中文）、README-zh.txt、RELEASE_NOTES.md、LICENSE.txt、THIRD_PARTY_NOTICES.md。
 """
 
 def main():
