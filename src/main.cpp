@@ -3306,7 +3306,14 @@ int main(int argc, char** argv)
      * explicit PS3_LANG still picks another. */
     {
         const char* l = getenv("DOD3_LANGUAGE");
-        dod3_setenv("PS3_LANG", l && !strcmp(l, "fr") ? "fr" : "en", 0);
+        const char* lang = "en";
+        if (l) {
+            if (!strcmp(l, "fr")) lang = "fr";
+            /* the 102 package carries COALESCED_CHN.BIN (and CHT?): PS3_LANG's zh-s / zh-t */
+            else if (!strcmp(l, "zh-s") || !strcmp(l, "zh") || !strcmp(l, "zh-cn") || !strcmp(l, "zh-hans")) lang = "zh-s";
+            else if (!strcmp(l, "zh-t") || !strcmp(l, "zh-tw") || !strcmp(l, "zh-hk") || !strcmp(l, "zh-hant")) lang = "zh-t";
+        }
+        dod3_setenv("PS3_LANG", lang, 0);
     }
     /* The one firmware file the title loads: MultiStream fetches its MP3
      * decoder from /dev_flash/sys/external/flashMP3.pic when the first MP3
