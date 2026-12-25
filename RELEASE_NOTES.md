@@ -1,6 +1,6 @@
 # Drakengard 3 Recompiled-zh — v0.8.11-alpha 发布说明 / Release notes
 
-**龙背上的骑兵3（Drakengard 3）亚洲版 1.02 的 Windows 原生移植，带简体中文界面与中文文本。**
+**龙背上的骑兵3（Drakengard 3）亚洲版 1.02 的 Windows 原生移植，带中文文本。**
 基于 [soyjxck/dod3-recomp](https://github.com/soyjxck/dod3-recomp) v0.8.11-alpha（MIT 许可）制作，是它的一个分支（fork）。
 
 **A native Windows port of Drakengard 3 (Asian release v1.02) with a Simplified Chinese launcher and text.**
@@ -26,10 +26,10 @@ A fork of [soyjxck/dod3-recomp](https://github.com/soyjxck/dod3-recomp) v0.8.11-
 ### 亚洲版 1.02 移植
 - 建立 101 → 102 地址映射，生成 102 的 PPU/SPU lift（`recompiled_asia102`、`spu/`），适配 CMake / `eboot.h` / 补丁 / 菜单补丁/ HLE 导入 / 标题与存档 ID（`NPHB00633`）/ DLC 目录 / 安装器。
 - 游戏内仅可读亚洲版存档；主线繁体中文文本+日语配音；DLC繁体中文+日语配音。
-- DLC：6 个序章（Zero / One / Two / Three / Four / Five 的序章）、3 首 BGM、10 套服装配色、官方「服装配色变更 Costume Color Change」包均可安装；DLC 序章可配日语配音（DLC Undub）。
+- DLC：6 个序章（Zero / One / Two / Three / Four / Five 的序章）、官方「服装配色变更 Costume Color Change」包均可安装；DLC 序章可配日语配音（DLC Undub）。
 
 ### 中文界面
-- 启动器 Settings → Language 增加 **简体中文**（`DOD3_LANGUAGE = zh-s`）。亚洲版只有一个中文文本 `COALESCED_CHN.BIN`，所以游戏文本语言固定为简体中文：任何中文写法都按 `zh-s` 处理，启动器里也不再提供会读成英文的 `zh-t` 选项。
+- 启动器 Settings → Language 增加 **简体中文**（`DOD3_LANGUAGE = zh-s`）。亚洲版只有一个中文文本 `COALESCED_CHN.BIN`，所以游戏文本语言固定为简体中文：任何中文写法都按 `zh-s` 处理。
 - 启动器全部界面、安装向导、提示文案中文化（`lang/zh.po` 1208/1208）；奖杯名为官方繁体中文。
 - 首次运行默认即中文：`dod3.default.ini` 里 `DOD3_UI_LANGUAGE = zh`、`DOD3_LANGUAGE = zh-s`、`DOD3_FPS = 60`、`RSX_SCALE = 1.5`、`RSX_WINDOW = 1920x1080`。
 
@@ -61,7 +61,7 @@ LICENSE.txt  THIRD_PARTY_NOTICES.md
 2. **1.02 更新包**：`HP0082-BCAS20311_00-DOD3PATCH0000000-A0102-V0101-PE.pkg`。
 3. **DLC**（自选）：
    - 官方 DLC 包（如「服装配色变更 Costume Color Change」等）→ 在向导/启动器的 **DLC** 页添加；
-   - `ALL_DLC` 合集包（`HP0082-NPHB00633_00_Drag_On_Dragoon_3_ALL_DLC.pkg` 或同内容的 debug 包，标题 “DRAG-ON DRAGOON 3 DOWNLOAD DATA”，含 6 序章 + 3 BGM + 10 服装配色）→ 在 **模组** 页用 Add Files 添加（它是合集，走模组安装；装完 DLC 页的 6 个序章显示已装）；
+   - `ALL_DLC` 合集包（`HP0082-NPHB00633_00_Drag_On_Dragoon_3_ALL_DLC.pkg` 或同内容的 debug 包，标题 “DRAG-ON DRAGOON 3 DOWNLOAD DATA”，）；
    - **DLC Undub** 模组（作者 Canzah、Slow；原型版 0.707；含 `GAME` 与 `ISO` 的文件夹）→ 在 **模组** 页用 **Add Folder…** 添加，让 DLC 序章获得日语配音。**不需要**任何语音包 DLC。
 
 ## 安装步骤
@@ -70,7 +70,7 @@ LICENSE.txt  THIRD_PARTY_NOTICES.md
 2. 安装向导：
    - **Game Files**：Add Files 添加亚洲版本体（.pkg，或解密的 .iso）；Add Files 添加 1.02 更新包；
    - **DLC**（可选）：Add DLC Packages 添加你拥有的官方 DLC 包；
-   - **Mods**（可选）：Add Files 添加 `ALL_DLC` 合集包；Add Folder 添加 DLC Undub 文件夹；
+   - **Mods**（可选）：Add Folder 添加 DLC Undub 文件夹；
    - 点 Install，等待完成。
 3. 完成后在启动器点 **Play**。之后还可在启动器的 DLC / Mods 页面继续添加。
 
