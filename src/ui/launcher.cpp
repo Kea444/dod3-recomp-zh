@@ -2527,23 +2527,6 @@ bool launcher_wanted(bool key_held)
 #endif
 }
 
-/* A watchdog for the UI thread: if it stops beating for 1.5 s, say where it
- * was last seen (to find the occasional "Not Responding"). */
-static std::atomic<long long> g_ui_beat{0};
-static std::atomic<const char*> g_ui_phase{"?"};
-static std::atomic<bool> g_ui_watch{false};
-static long long ui_now_ms()
-{
-    return (long long)std::chrono::duration_cast<std::chrono::milliseconds>(
-               std::chrono::steady_clock::now().time_since_epoch())
-        .count();
-}
-
-static double wall_s()
-{
-    return std::chrono::duration<double>(std::chrono::system_clock::now().time_since_epoch()).count();
-}
-
 int run_launcher(const fs::path& base)
 {
     const auto t_start = std::chrono::steady_clock::now();
@@ -2622,30 +2605,10 @@ int run_launcher(const fs::path& base)
     }
 #endif
     int result = kQuit;
-    g_ui_watch = true;
-    g_ui_beat = ui_now_ms();
-    std::thread wd([] {
-        fprintf(stderr, "[launcher] watchdog thread up\n");
-        int n = 0;
-        while (g_ui_watch) {
-            std::this_thread::sleep_for(std::chrono::milliseconds(250));
-            const long long t = ui_now_ms(), last = g_ui_beat.load();
-            if (g_ui_watch && t - last > 1500)
-                fprintf(stderr, "[launcher %.3f] WATCHDOG UI thread silent %lld ms in %s\n", wall_s(), t - last, g_ui_phase.load());
-            /* every 2 s: the thread is alive (its own log line, to tell a frozen
-             * process from a frozen UI thread when Windows says "Not Responding") */
-            if (++n % 8 == 0) fprintf(stderr, "[launcher %.3f] alive phase=%s\n", wall_s(), g_ui_phase.load());
-        }
-    });
     fprintf(stderr, "[launcher] loop enter\n");
-    g_ui_phase = "ui_frame_begin";
     while (true) {
-        g_ui_beat = ui_now_ms();
-        g_ui_phase = "ui_frame_begin";
         const bool alive = ui_frame_begin();
-        g_ui_beat = ui_now_ms();
         if (!alive) break;
-        g_ui_phase = "frame";
 #ifdef _WIN32
         /* Re-evaluate vendor and renderer choices after the previous frame
          * released its references to the row edited by the player. */
@@ -2656,24 +2619,13 @@ int run_launcher(const fs::path& base)
             extra_rows(L.rows);
         }
 #endif
-        const auto f0 = std::chrono::steady_clock::now();
         const int r = L.frame();
-        g_ui_beat = ui_now_ms();
-        g_ui_phase = "ui_frame_end";
         ui_frame_end();
-        g_ui_beat = ui_now_ms();
-        g_ui_phase = "loop";
-        {
-            const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - f0).count();
-            if (ms > 200) fprintf(stderr, "[launcher %.3f] slow frame %.0f ms\n", wall_s(), ms);
-        }
         if (r != kGoOn) {
             result = r;
             break;
         }
     }
-    g_ui_watch = false;
-    wd.join();
     fprintf(stderr, "[launcher] loop exit r=%d\n", result);
     L.job.stop();   /* the window was closed mid-install: the install stops first */
     L.checks.wait();
