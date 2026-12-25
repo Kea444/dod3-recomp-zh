@@ -569,7 +569,15 @@ bool ui_frame_begin()
                 break;
             }
             TranslateMessage(&m);
+            const double tm0 = ui_wall_s();
             DispatchMessageW(&m);
+            const double tm1 = ui_wall_s();
+            if (!(m.message == WM_MOUSEMOVE || m.message == WM_PAINT || m.message == WM_NCHITTEST ||
+                  m.message == WM_SETCURSOR || m.message == WM_TIMER || m.message == WM_NCMOUSEMOVE))
+                fprintf(stderr, "[ui %.3f] msg %04X hwnd=%p took %.3fs\n", ui_wall_s(), (unsigned)m.message,
+                        (void*)m.hwnd, tm1 - tm0);
+            if (tm1 - tm0 > 0.5) fprintf(stderr, "[ui %.3f] SLOW msg %04X %.2fs\n", ui_wall_s(), (unsigned)m.message,
+                                     tm1 - tm0);
         }
         if (g_closed) return false;
         /* minimised or covered: wait rather than spin */
