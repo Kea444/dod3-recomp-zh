@@ -4473,7 +4473,7 @@ msgstr "剧情、任务文本与菜单"
 
 #: src/ui/setup_shared.cpp
 msgid "Canzah and Slow · prototype 0.707"
-msgstr "作者 Canzah、Slow · 原型版 0.707（DLC 序章日语配音 mod）"
+msgstr "Canzah and Slow · prototype 0.707"
 
 #: src/ui/setup_shared.cpp
 msgid "Japanese voices for the six DLC chapters, retimed to match. Follows the game's own Voice setting (Change Outfits/Music > Voice). Add its folder, the one holding GAME and ISO, with Add Folder."
