@@ -674,20 +674,11 @@ void step_preset(Row* q, int dir)
 /* The frame rate's choices: Adaptive, 30 (the title's own scheme: the key
  * unset), every rate from 31 to 360, then Unlimited past it -- a range row
  * (Dod3RowSpec::range): stepped faster while held, a slider in the launcher. */
-const int kFpsLow = 30, kFpsHigh = 360;
 std::vector<std::pair<const char*, const char*>> fps_choices()
 {
-    static char nums[kFpsHigh - kFpsLow][4];   /* "31" to "360" */
-    static const bool made = [] {
-        for (int n = kFpsLow + 1; n <= kFpsHigh; n++) snprintf(nums[n - kFpsLow - 1], sizeof nums[0], "%d", n);
-        return true;
-    }();
-    (void)made;
-    std::vector<std::pair<const char*, const char*>> c = { { "adaptive", TRG_NOOP("Adaptive") },
-                                                           { NULL, TRG_NOOP("30 (Original)") } };
-    for (const char* n : nums) c.push_back({ n, n });
-    c.push_back({ "uncapped", TRG_NOOP("Unlimited") });
-    return c;
+    /* the frame-rate limit: a short list of choices, not a slider (user request, 2026-12-25) */
+    return { { "30", "30" },       { "60", "60" },   { "90", "90" },       { "120", "120" },
+             { "144", "144" },     { "240", "240" }, { "uncapped", TRG_NOOP("Unlimited") } };
 }
 
 /* The desktop renderers choose their upscaling pipelines and swap chain
@@ -984,7 +975,7 @@ void build_rows(std::vector<Dod3RowSpec>& rows, bool in_game)
                      true,
                      nullptr,
                      PAGE_GRAPHICS,
-                     true });
+                     false });
 #if !defined(PS3RECOMP_HOST_CONSOLE) && !defined(__ANDROID__)   /* a console's display, and Android's, always waits for its refresh */
     rows.push_back({ "RSX_VSYNC",
                      TRG_NOOP("V-Sync"),
