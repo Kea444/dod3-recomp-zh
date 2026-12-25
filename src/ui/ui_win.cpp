@@ -560,6 +560,19 @@ bool ui_init(const char* title, int width, int height, const std::string& font_p
 
 bool ui_frame_begin()
 {
+    /* Windows marks a window "not responding" (and DWM puts up a ghost window
+     * with "(未响应)") about 10 s after it loses the foreground, although this
+     * thread keeps pumping messages (the watchdog shows it alive). Posting a
+     * message to ourselves makes the thread process one at once and clears the
+     * hung flag; do it every 3 s so the mark never sticks. */
+    {
+        static unsigned long long last_kick = 0;
+        const unsigned long long now_kick = GetTickCount64();
+        if (now_kick - last_kick > 3000) {
+            last_kick = now_kick;
+            PostMessageW(g_hwnd, WM_NULL, 0, 0);
+        }
+    }
     for (;;) {
         MSG m;
         while (PeekMessageW(&m, nullptr, 0, 0, PM_REMOVE)) {
@@ -573,7 +586,8 @@ bool ui_frame_begin()
             DispatchMessageW(&m);
             const double tm1 = ui_wall_s();
             if (!(m.message == WM_MOUSEMOVE || m.message == WM_PAINT || m.message == WM_NCHITTEST ||
-                  m.message == WM_SETCURSOR || m.message == WM_TIMER || m.message == WM_NCMOUSEMOVE))
+                  m.message == WM_SETCURSOR || m.message == WM_TIMER || m.message == WM_NCMOUSEMOVE ||
+                  m.message == WM_NULL))
                 fprintf(stderr, "[ui %.3f] msg %04X hwnd=%p took %.3fs\n", ui_wall_s(), (unsigned)m.message,
                         (void*)m.hwnd, tm1 - tm0);
             if (tm1 - tm0 > 0.5) fprintf(stderr, "[ui %.3f] SLOW msg %04X %.2fs\n", ui_wall_s(), (unsigned)m.message,
