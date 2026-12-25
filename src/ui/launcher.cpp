@@ -1228,10 +1228,12 @@ struct Launcher : Kit {
                          part_in && on ? kText : kDim, p.needs ? tr(p.needs) : nullptr);
             }
         }
+#if DOD3_EBOOT != 102
         if (&g == &kUndub && !have.dlc.count("ADDJAPANESEVOICE")) {
             ImGui::Dummy(ImVec2(0, px(4)));
             para(F.medium, 13, kWarn, tr("Needs the Japanese Voice Pack: add its package on the DLC page first."));
         }
+#endif
         if (in > 0) {
             ImGui::Dummy(ImVec2(0, px(8)));
             ImGui::PushID(g.title);

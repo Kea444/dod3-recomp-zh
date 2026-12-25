@@ -1076,10 +1076,16 @@ bool install_undub(const fs::path& base, const Source& s, const fs::path& stage,
 {
     std::error_code ec;
     const fs::path jpv = jpv_dir(base);
+#if DOD3_EBOOT == 102
+    /* The Asian base carries the Japanese voices itself; the Undub brings its own DLC-chapter audio.
+     * No Japanese Voice Pack DLC is needed: just give the voice folder its place. */
+    if (!fs::is_directory(jpv / "SQEX03GAME", ec)) fs::create_directories(jpv / "SQEX03GAME", ec);
+#else
     if (!fs::is_directory(jpv / "SQEX03GAME", ec)) {
         *err = dod3::tr("the DLC chapters' Japanese voices need the Japanese Voice Pack: add its package too");
         return false;
     }
+#endif
     const fs::path src = undub_dlc_dir(s.path);
     struct Item {
         fs::path from;   /* its source */
@@ -2065,7 +2071,6 @@ const std::vector<DlcInfo>& known_dlc()
     /* The Asian release's DLC: the six prologue chapters (five of them come
      * with update 1.02 itself) and the Costume Color Change pack. */
     static const std::vector<DlcInfo> k = {
-        { "ADDJAPANESEVOICE", TR_NOOP("Japanese Voice Pack") },
         { "ADDSCENARIO00000", TR_NOOP("Zero's Prologue") },
         { "ADDSCENARIO00001", TR_NOOP("One's Prologue") },
         { "ADDSCENARIO00002", TR_NOOP("Two's Prologue") },
@@ -2916,10 +2921,17 @@ bool install(const fs::path& base, const Plan& plan,
 
 bool needs_voice_pack(const Plan& plan, const Status& have)
 {
+#if DOD3_EBOOT == 102
+    /* The Asian base has Japanese voices built in; the Undub mod is all a DLC chapter's Japanese voice needs. */
+    (void)plan;
+    (void)have;
+    return false;
+#else
     bool undub = false, pack = have.dlc.count(kVoicePackId) != 0;
     for (const Source& m : plan.mods) undub |= m.form == ModForm::Undub;
     for (const Source& d : plan.dlc) pack |= d.id == kVoicePackId;
     return undub && !pack;
+#endif
 }
 
 void plan_add(Plan& plan, const Source& s)

@@ -57,7 +57,11 @@ repository too). DLC files and the Japanese voice data are **not** shipped in th
   而提示图标按系统的“进入键”设置绘制；修正需改 native 代码，暂缓（记为已知限制）。
 - `DOD3_PAD_*` remapping (launcher → controller panel) applies to the whole game input and prompt icons; swapping
   Cross/Circle there will also swap the battle A/B actions.
-- The DLC Undub requires the Japanese Voice Pack DLC to be installed first (the installer stops with a message otherwise).
+- The DLC Undub mod installs directly on the Asian release: **no Japanese Voice Pack DLC is needed** (the Asian base already has
+  Japanese voices; the Undub carries its own Japanese audio for the DLC chapters). Earlier builds asked for the US "Japanese Voice
+  Pack" package before allowing the Undub — that prerequisite has been removed for the 102 port.
+  中文：DLC Undub 补丁可直接在亚洲版上安装：**不需要任何日语语音包 DLC**（亚洲版本体自带日语配音，Undub 自带序章 DLC 的日语语音）。
+  之前的版本在装 Undub 前会要求美版 “Japanese Voice Pack” 包——这项前置条件已针对 102 移除。
 - **Two light-environment update routines still run the lifted (original-code) path**, not the native C++ rewrite
   (`UpdateStaticEnvironment` / `TickLightEnvironment`). This is deliberate: the native rewrite produced a different
   dynamic-light direction than the 102 original (checked numerically), so the port keeps the lifted version, which behaves
