@@ -32,16 +32,12 @@ A fork of [soyjxck/dod3-recomp](https://github.com/soyjxck/dod3-recomp) v0.8.11-
 - 启动器 Settings → Language 增加 **简体中文**（`DOD3_LANGUAGE = zh-s`）。亚洲版只有一个中文文本 `COALESCED_CHN.BIN`，所以游戏文本语言固定为简体中文：任何中文写法都按 `zh-s` 处理，启动器里也不再提供会读成英文的 `zh-t` 选项。
 - 启动器全部界面、安装向导、提示文案中文化（`lang/zh.po` 1208/1208）；奖杯名为官方繁体中文。
 - 首次运行默认即中文：`dod3.default.ini` 里 `DOD3_UI_LANGUAGE = zh`、`DOD3_LANGUAGE = zh-s`、`DOD3_FPS = 60`、`RSX_SCALE = 1.5`、`RSX_WINDOW = 1920x1080`。
-- 新增发布/关于信息里的项目名 **Drakengard 3 Recompiled-zh**。
 
 ### 安装器 / DLC
 - 102 的 DLC 与模组落点修到 `game/NPHB00633/USRDIR/...`；支持官方 DLC `.pkg`、`ALL_DLC` 合集包（debug/自制包，安装为模组，名 “DRAG-ON DRAGOON 3 DOWNLOAD DATA”）、DLC Undub 模组文件夹。
 - **DLC Undub 不再需要日语语音包 DLC**：亚洲版本体自带日语配音，Undub 自带序章 DLC 的日语语音；装 Undub 时安装器会自动建好 `DLC_JPV/UNDUB` 结构。之前的版本会要求先有美版 “Japanese Voice Pack” 包——这项前置已移除；102 的 DLC 页也不再列 “Japanese Voice Pack”。
-- 通过模组安装的 DLC 目录（如 `ALL_DLC` 合集带来的 `ADDSCENARIO00000–00005`）也计入“已装 DLC”：向导/启动器的 DLC 页会亮绿勾（安装向导里添加合集后即显示绿色的 “Added”）。
+- 通过模组安装的 DLC 目录（如 `ALL_DLC` 合集带来的 `ADDSCENARIO00000–00005`）也计入“已装 DLC”。
 - 安装向导「游戏文件」页的 **Add Folder…** 只用于含 `PS3_GAME` 的光盘文件夹；`.pkg` 用 **Add Files…**；Undub 等模组文件夹在 **模组（Mods）** 页用 **Add Folder…**。
-
-### 启动器
-- 去掉 GitHub / Ko-fi 页脚链接；帧率上限改为固定列表（30 / 60 / 90 / 120 / 144 / 240 / Unlimited，无滑块）；去掉存活通知；修复失焦后 Windows 标记“未响应”的问题（每 3 秒 `WM_NULL` 自唤醒）。
 
 ## 下载包内容
 
@@ -59,11 +55,11 @@ LICENSE.txt  THIRD_PARTY_NOTICES.md
 
 **没有** `game/`、`elf/`、`gamedata/`、DLC、语音数据、存档。解压到可写目录（不要放进 `Program Files`）。
 
-## 你需要自备
+## 自备
 
 1. **Drakengard 3 亚洲版本体**：PSN 包 `HP0082-NPHB00633_00-DOD3MAINGAME0000`（或解密的 .iso / 含 `PS3_GAME` 的光盘文件夹，BCAS20311）。
 2. **1.02 更新包**：`HP0082-BCAS20311_00-DOD3PATCH0000000-A0102-V0101-PE.pkg`。
-3. **你想装的 DLC**（自选）：
+3. **DLC**（自选）：
    - 官方 DLC 包（如「服装配色变更 Costume Color Change」等）→ 在向导/启动器的 **DLC** 页添加；
    - `ALL_DLC` 合集包（`HP0082-NPHB00633_00_Drag_On_Dragoon_3_ALL_DLC.pkg` 或同内容的 debug 包，标题 “DRAG-ON DRAGOON 3 DOWNLOAD DATA”，含 6 序章 + 3 BGM + 10 服装配色）→ 在 **模组** 页用 Add Files 添加（它是合集，走模组安装；装完 DLC 页的 6 个序章显示已装）；
    - **DLC Undub** 模组（作者 Canzah、Slow；原型版 0.707；含 `GAME` 与 `ISO` 的文件夹）→ 在 **模组** 页用 **Add Folder…** 添加，让 DLC 序章获得日语配音。**不需要**任何语音包 DLC。
@@ -85,7 +81,6 @@ LICENSE.txt  THIRD_PARTY_NOTICES.md
 - 启动、标题、菜单、新游戏流程、AutoSave；中文文本 + 日语配音 + 正常读图/进入战斗；存档（亚洲版）读写正常。
 - 战斗、歌姬模式、道具、跳跃/闪避/锁定；DLC 6 序章、服装配色、BGM 在对应菜单出现/正常；DLC 序章日语配音（Undub）正常。
 - 安装器：本体 pkg + 1.02 更新 pkg、官方 Costume 包、`ALL_DLC` 合集包、Undub 文件夹均实测安装成功；**无语音包 DLC** 状态下本体与序章均为日语；Undub 安装不再被拦。
-- 启动器：无“未响应”；中文界面；默认设置；手柄（Xbox 配列）A/B/X/Y、肩键、摇杆、十字键均正常。
 
 ## 已知问题 / 限制
 
@@ -101,13 +96,21 @@ LICENSE.txt  THIRD_PARTY_NOTICES.md
 
 ## 许可与致谢（Credits）
 
-- **Drakengard 3 Recompiled-zh** — 中文化及亚洲版 1.02（BCAS20311 / NPHB00633）移植。
-- **Drakengard 3 Recompiled** — soyjxck 与 dod3-recomp 贡献者（MIT）。
-- **ps3recomp** — Ned Heller / sp00nznet（MIT）。
-- **DLC Undub** — Canzah、Slow（原型版 0.707）。
-- Dear ImGui、Inter、SDL3、zlib、rcheevos 等项目（见启动器 Credits 面板与 `THIRD_PARTY_NOTICES.md`）。
-- 本分支同样以 MIT 许可发布；原始版权声明见 `LICENSE.txt`。
+以下上游（dod3-recomp）的贡献者与项目一并致谢；详细许可文本见 `THIRD_PARTY_NOTICES.md` 与启动器的 Credits 面板。
 
+- **Drakengard 3 Recompiled-zh** — 中文化及亚洲版 1.02（BCAS20311 / NPHB00633）移植。
+- **上游 Drakengard 3 Recompiled** — **soyjxck** 与 **dod3-recomp 的贡献者们**（MIT）；本移植基于其 v0.8.11-alpha。
+- **ps3recomp** — **Ned Heller / sp00nznet**：重编译器、运行时与 PS3 库实现（MIT）；本移植对它的改动在 `soyjxck/ps3recomp` fork。
+- **RPCS3** — 许多 PS3 行为的参考、两项技术的来源（写监视纹理内存、暂停时钟），以及 60 fps 以上修复与 Final Song Auto-Play 补丁（后者由 **bucanero** 所作）。
+- **XenonRecomp** 与 **Unleashed Recompiled** — 重编译移植与安装器的范本。
+- **King Kong Recompiled** — 启动器更新器的思路。
+- **Mihawk-99** 的 PS5_Vulkan、PS5_Mesa、PS5_PayloadSDK（含 **John Törnblom** 的 ps5-payload-dev SDK）— PS5 版工具链与启动代码。
+- **Luma 的 Unreal Engine 3 移植** — HDR 调色方式；**dieg-go** — 自由相机与拍照模式（PR #46）。
+- 超分辨率：**NVIDIA DLSS**、**AMD FidelityFX Super Resolution**、**Intel XeSS**（各自许可）。
+- **RecompLauncher** 与 **Recomp Achievements**（elripalda）；**SDL_GameControllerDB** 社区；**Dear ImGui**（Omar Cornut）；**Inter**（Rasmus Andersson）。
+- **模组作者**：DLC Undub — **Canzah、Slow**（原型版 0.707）；西班牙语翻译 — **Traducciones Vacuno（TraduSquare）**。
+- 其它：Dear ImGui、Inter、SDL3、zlib、rcheevos 等（见启动器 Credits 面板与 `THIRD_PARTY_NOTICES.md`）。
+- 本分支同样以 MIT 许可发布；原始版权声明见 `LICENSE.txt`。
 ---
 ---
 
@@ -204,9 +207,18 @@ There is **no** `game/`, `elf/`, `gamedata/`, DLC, voice data or save in it. Unz
 
 ## Credits
 
+The upstream (dod3-recomp) contributors and projects are credited here too; full licence texts are in `THIRD_PARTY_NOTICES.md` and the launcher's Credits panel.
+
 - **Drakengard 3 Recompiled-zh** — Chinese localization and the Asian 1.02 (BCAS20311 / NPHB00633) port.
-- **Drakengard 3 Recompiled** — soyjxck and the dod3-recomp contributors (MIT).
-- **ps3recomp** — Ned Heller / sp00nznet (MIT).
-- **DLC Undub** — Canzah and Slow (prototype 0.707).
-- Dear ImGui, Inter, SDL3, zlib, rcheevos and the other projects (see the launcher's Credits panel and `THIRD_PARTY_NOTICES.md`).
+- **Upstream Drakengard 3 Recompiled** — **soyjxck** and **the dod3-recomp contributors** (MIT); this port is based on v0.8.11-alpha.
+- **ps3recomp** — **Ned Heller / sp00nznet**: the recompiler, the runtime and the PS3 library implementations (MIT); this port's changes to it live in the `soyjxck/ps3recomp` fork.
+- **RPCS3** — the reference for much of the PS3's behaviour, the source of two techniques used here (write-watched texture memory, a guest clock that stops while paused), and the home of the game patches this port's fixes above 60 fps and its Final Song Auto-Play follow (the latter by **bucanero**).
+- **XenonRecomp** and **Unleashed Recompiled** — the model for a recompiled port, and for its installer.
+- **King Kong Recompiled** — the approach of the launcher's updater.
+- **Mihawk-99**'s PS5_Vulkan, PS5_Mesa and PS5_PayloadSDK (a fork of **John Törnblom**'s ps5-payload-dev SDK) — the toolchain, Vulkan driver and start-up code of the PlayStation 5 title.
+- **Luma's Unreal Engine 3 ports** — the way the HDR picture is graded; **dieg-go** — the free camera and photo mode (PR #46).
+- Upscalers: **NVIDIA DLSS**, **AMD FidelityFX Super Resolution**, **Intel XeSS** (under their own licences).
+- **RecompLauncher** and **Recomp Achievements** (elripalda); the **SDL_GameControllerDB** community; **Dear ImGui** (Omar Cornut); **Inter** (Rasmus Andersson).
+- **Mod authors**: DLC Undub — **Canzah and Slow** (prototype 0.707); Spanish translation — **Traducciones Vacuno (TraduSquare)**.
+- Others: Dear ImGui, Inter, SDL3, zlib, rcheevos and more (see the launcher's Credits panel and `THIRD_PARTY_NOTICES.md`).
 - This fork is released under the same MIT licence; the original copyright notice is in `LICENSE.txt`.
