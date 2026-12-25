@@ -13,27 +13,25 @@ A fork of [soyjxck/dod3-recomp](https://github.com/soyjxck/dod3-recomp) v0.8.11-
 # 中文
 
 - 对应游戏版本：亚洲版 **1.02**（光盘 **BCAS20311** / PSN **NPHB00633**）
-- 发布文件：`Drakengard3-Recompiled-zh-0.8.11-win64.zip`（约 134 MB，**不含任何游戏数据**）
+- 发布文件：`Drakengard3-Recompiled-zh-0.8.11-win64.zip`（约 134 MB，**不含任何游戏资产，包括但不限于游戏本体、纹理、模型、声音、CG、文本等**）
 - 系统：Windows 10/11 x86-64（与上游 dod3-recomp 相同的运行环境要求）
 
 ## 这是什么
 
-- 用你自己的亚洲版游戏副本，在 Windows 上原生运行《龙背上的骑兵3》亚洲版 1.02：启动器、画面/系统设置、约 799 个反编译 native 函数、DLC 章节、DLC 日语配音（DLC Undub）、中文界面（`lang/zh.po`）和中文文本（来自 1.02 更新与 DLC 的官方繁体中文文本）。
-- 本仓库与发布包中**不包含任何游戏数据**（贴图、模型、声音、文本、影片、DLC 文件、日语语音数据都没有）。发布包里属于游戏的部分只有程序代码与已翻译、编译的着色器（`shaders/dxbc`）。
+- 用亚洲版游戏文件，在 Windows 上原生运行《龙背上的骑兵3》亚洲版Ver.1.02：启动器、画面/系统设置、DLC 章节、DLC 日语配音（DLC Undub）、中文界面（`lang/zh.po`）和中文文本（来自 1.02 更新与 DLC 的官方繁体中文文本）。
+- 本仓库与发布包中**不包含任何游戏数据**（贴图、模型、声音、文本、影片、DLC 文件、日语语音数据）。
 
 ## 本版内容（相对上游 dod3-recomp 0.8.11-alpha）
 
 ### 亚洲版 1.02 移植
-- 建立 101 → 102 地址映射，生成 102 的 PPU/SPU lift（`recompiled_asia102`、`spu/`），适配 CMake / `eboot.h` / 补丁 / 菜单补丁 / 799 个 native bodies / HLE 导入 / 标题与存档 ID（`NPHB00633`）/ DLC 目录 / 安装器。
-- 游戏内可读亚洲版存档；主线中文文本 + 日语配音正常；战斗、歌姬模式、道具、跳跃/闪避/锁定正常。
-- DLC：6 个序章（Zero / One / Two / Three / Four / Five 的序章）、3 首 BGM、10 套服装配色、官方「服装配色变更 Costume Color Change」包均可安装、可见、可用；DLC 序章可配日语配音（DLC Undub）。
-- 0 fps 启动停顿问题已解决；启动器“未响应”已解决。
+- 建立 101 → 102 地址映射，生成 102 的 PPU/SPU lift（`recompiled_asia102`、`spu/`），适配 CMake / `eboot.h` / 补丁 / 菜单补丁/ HLE 导入 / 标题与存档 ID（`NPHB00633`）/ DLC 目录 / 安装器。
+- 游戏内仅可读亚洲版存档；主线繁体中文文本+日语配音；DLC繁体中文+日语配音。
+- DLC：6 个序章（Zero / One / Two / Three / Four / Five 的序章）、3 首 BGM、10 套服装配色、官方「服装配色变更 Costume Color Change」包均可安装；DLC 序章可配日语配音（DLC Undub）。
 
 ### 中文界面
-- 启动器 Settings → Language 增加 **简体中文 / 繁體中文**（`DOD3_LANGUAGE = zh-s` / `zh-t`；游戏文本请用 `zh-s`，`zh-t` 会被游戏当成 INT/英文读取）。
-- 启动器全部界面、安装向导、提示文案中文化（`lang/zh.po` 1208/1208）；奖杯名用官方繁体中文。
+- 启动器 Settings → Language 增加 **简体中文**（`DOD3_LANGUAGE = zh-s`）。亚洲版只有一个中文文本 `COALESCED_CHN.BIN`，所以游戏文本语言固定为简体中文：任何中文写法都按 `zh-s` 处理，启动器里也不再提供会读成英文的 `zh-t` 选项。
+- 启动器全部界面、安装向导、提示文案中文化（`lang/zh.po` 1208/1208）；奖杯名为官方繁体中文。
 - 首次运行默认即中文：`dod3.default.ini` 里 `DOD3_UI_LANGUAGE = zh`、`DOD3_LANGUAGE = zh-s`、`DOD3_FPS = 60`、`RSX_SCALE = 1.5`、`RSX_WINDOW = 1920x1080`。
-- 清掉 102 界面里残留的美版字样与版号（BLUS31197 / NPUB31251 / “US PSN” / 1.01 更新 / 西俄土翻译模组卡片等，全部按亚洲版 1.02 / BCAS20311 / NPHB00633 / 1.02 显示）。
 - 新增发布/关于信息里的项目名 **Drakengard 3 Recompiled-zh**。
 
 ### 安装器 / DLC
@@ -133,7 +131,7 @@ LICENSE.txt  THIRD_PARTY_NOTICES.md
 - The 0 fps start-up stall is fixed; the launcher's "Not Responding" is fixed.
 
 ### Chinese interface
-- Launcher Settings → Language adds **简体中文 / 繁體中文** (`DOD3_LANGUAGE = zh-s` / `zh-t`; use `zh-s` for the game text — `zh-t` makes the game read INT/English).
+- Launcher Settings → Language adds **简体中文** (`DOD3_LANGUAGE = zh-s`). The Asian package has a single Chinese text, `COALESCED_CHN.BIN`, so the game text is pinned to Simplified Chinese: any Chinese spelling maps to `zh-s`, and the launcher no longer offers the `zh-t` choice that would read as English.
 - The whole launcher, setup wizard and messages are in Chinese (`lang/zh.po` 1208/1208); trophy names use the official Traditional Chinese.
 - Chinese is the default on first run: `dod3.default.ini` sets `DOD3_UI_LANGUAGE = zh`, `DOD3_LANGUAGE = zh-s`, `DOD3_FPS = 60`, `RSX_SCALE = 1.5`, `RSX_WINDOW = 1920x1080`.
 - Leftover US-edition wording and numbers in the 102 UI were removed (BLUS31197 / NPUB31251 / "US PSN" / the 1.01 update / the Spanish/Russian/Turkish translation mod cards, etc. — all now show the Asian v1.02 / BCAS20311 / NPHB00633 / 1.02).

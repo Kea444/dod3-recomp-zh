@@ -3311,7 +3311,13 @@ int main(int argc, char** argv)
             if (!strcmp(l, "fr")) lang = "fr";
             /* the 102 package carries COALESCED_CHN.BIN (and CHT?): PS3_LANG's zh-s / zh-t */
             else if (!strcmp(l, "zh-s") || !strcmp(l, "zh") || !strcmp(l, "zh-cn") || !strcmp(l, "zh-hans")) lang = "zh-s";
+#if DOD3_EBOOT == 102
+            /* the Asian package has one Chinese text (COALESCED_CHN.BIN): zh-t would load the English INT table,
+             * so every Chinese spelling is pinned to Simplified Chinese here */
+            else if (!strcmp(l, "zh-t") || !strcmp(l, "zh-tw") || !strcmp(l, "zh-hk") || !strcmp(l, "zh-hant")) lang = "zh-s";
+#else
             else if (!strcmp(l, "zh-t") || !strcmp(l, "zh-tw") || !strcmp(l, "zh-hk") || !strcmp(l, "zh-hant")) lang = "zh-t";
+#endif
         }
         dod3_setenv("PS3_LANG", lang, 0);
     }
