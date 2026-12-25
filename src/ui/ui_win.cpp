@@ -133,6 +133,7 @@ UINT64 g_fence_value = 0;
 IDXGISwapChain3* g_swap = nullptr;
 HANDLE g_swap_wait = nullptr;
 bool g_occluded = false;
+bool g_ui_waited = false;
 ID3D12Resource* g_rt[kFrames] = {};
 D3D12_CPU_DESCRIPTOR_HANDLE g_rtv[kFrames] = {};
 UINT g_width = 0, g_height = 0;
@@ -428,6 +429,18 @@ LRESULT WINAPI wnd_proc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
     case WM_CLOSE:
         g_closed = true;   /* the wizard decides; the window goes in ui_shutdown */
         return 0;
+    case WM_ACTIVATE:
+        fprintf(stderr, "[ui] WM_ACTIVATE %s\n", LOWORD(wp) == WA_ACTIVE ? "active" : LOWORD(wp) == WA_CLICKACTIVE ? "clickactive" : "inactive");
+        break;
+    case WM_SETFOCUS:
+        fprintf(stderr, "[ui] WM_SETFOCUS\n");
+        break;
+    case WM_KILLFOCUS:
+        fprintf(stderr, "[ui] WM_KILLFOCUS\n");
+        break;
+    case WM_DISPLAYCHANGE:
+        fprintf(stderr, "[ui] WM_DISPLAYCHANGE %dx%d\n", LOWORD(lp), HIWORD(lp));
+        break;
     }
     return DefWindowProcW(h, msg, wp, lp);
 }
@@ -553,9 +566,11 @@ bool ui_frame_begin()
         if (g_closed) return false;
         /* minimised or covered: wait rather than spin */
         if ((g_occluded && g_swap->Present(0, DXGI_PRESENT_TEST) == DXGI_STATUS_OCCLUDED) || IsIconic(g_hwnd)) {
+            if (!g_ui_waited) { g_ui_waited = true; fprintf(stderr, "[ui] occluded: waiting (iconic=%d)\n", (int)IsIconic(g_hwnd)); }
             MsgWaitForMultipleObjects(0, nullptr, FALSE, 50, QS_ALLINPUT);
             continue;
         }
+        if (g_ui_waited) { g_ui_waited = false; fprintf(stderr, "[ui] occluded: visible again\n"); }
         g_occluded = false;
         break;
     }
@@ -632,7 +647,9 @@ void ui_frame_end()
         const std::string req = std::string(pre) + ".req";
         if (_access(req.c_str(), 0) == 0) grab(g_rt[bi]);
     }
-    g_occluded = g_swap->Present(1, 0) == DXGI_STATUS_OCCLUDED;
+    const bool occl = g_swap->Present(1, 0) == DXGI_STATUS_OCCLUDED;
+    if (occl != g_occluded) fprintf(stderr, "[ui] present: %s\n", occl ? "occluded" : "visible");
+    g_occluded = occl;
     g_frame_index++;
 }
 
