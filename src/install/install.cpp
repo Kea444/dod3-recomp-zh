@@ -460,7 +460,12 @@ std::optional<std::string> mod_layout(const std::string& title, const std::strin
             return "tree/game/BLES00000DATA/USRDIR/FIOS-UNREALENGINE3/" + rel;
         if (in("USRDIR/SQEX03GAME/") || in("USRDIR/ENGINE/") || in("USRDIR/BINARIES/")) return "tree/PS3_GAME/" + u;
     } else if (t_psn) {
+#if DOD3_EBOOT == 102
+        /* the 102 tree's title folder is NPHB00633 (the game scans its DLC there) */
+        if (in("USRDIR/DLC/") || in("USRDIR/DLC_JPV/")) return "tree/game/NPHB00633/" + u;
+#else
         if (in("USRDIR/DLC/") || in("USRDIR/DLC_JPV/")) return "tree/game/NPUB31251/" + u;
+#endif
         if (u.ends_with(".EDAT")) return std::nullopt;
         if (in("USRDIR/SQEX03GAME/COOKEDPS3/") || in("USRDIR/SQEX03GAME/COOKEDSOUND/"))
             return "tree/game/BLES00000DATA/USRDIR/FIOS-UNREALENGINE3/" + rel;
@@ -512,7 +517,11 @@ std::optional<std::string> zip_layout(const std::string& raw_name, const std::st
         return zip_cooked_ext(u) ? std::optional<std::string>("tree/game/BLES00000DATA/" + u) : std::nullopt;
     }
     if (in("USRDIR/DLC/") || in("USRDIR/DLC_JPV/")) {
+#if DOD3_EBOOT == 102
+        return zip_cooked_ext(u) ? std::optional<std::string>("tree/game/NPHB00633/" + u) : std::nullopt;
+#else
         return zip_cooked_ext(u) ? std::optional<std::string>("tree/game/NPUB31251/" + u) : std::nullopt;
+#endif
     }
     if (in("USRDIR/SQEX03GAME/COOKEDPS3/") || in("USRDIR/SQEX03GAME/COOKEDSOUND/")) {
         return zip_cooked_ext(u) ? std::optional<std::string>("tree/game/BLES00000DATA/USRDIR/FIOS-UNREALENGINE3/" +
@@ -815,7 +824,8 @@ void translation_scan_entry(TranslationScan* scan, const std::string& raw_path, 
     const bool is_toc = leaf == kTocName;
     const bool in_dlc = u.find("USRDIR/DLC/") != std::string::npos || u.starts_with("DLC/") ||
                         u.find("/DLC/") != std::string::npos || u.find("ADDSCENARIO") != std::string::npos ||
-                        to.starts_with("tree/game/NPUB31251/USRDIR/DLC/");
+                        to.starts_with("tree/game/NPUB31251/USRDIR/DLC/") ||
+                        to.starts_with("tree/game/NPHB00633/USRDIR/DLC/");
     const bool is_dlc = in_dlc || leaf.starts_with("RESULT_DLC") ||
                         (leaf.starts_with("HUD_") && leaf.find("DLC") != std::string::npos);
     const bool is_main_msg = !in_dlc && (leaf.starts_with("ALLMESSAGE_SF") || leaf.starts_with("MISSIONMESSAGE_SF"));
