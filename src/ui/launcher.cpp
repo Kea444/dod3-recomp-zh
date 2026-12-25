@@ -1077,14 +1077,12 @@ struct Launcher : Kit {
             }
         }
 #ifndef PS3RECOMP_HOST_CONSOLE   /* (a console has no browser to open them in) */
-        /* at the right, the port's page on GitHub and its author's on Ko-fi */
-        if (!icon_github) {
+        /* at the right, the author's Ko-fi link (the GitHub link is left out) */
+        if (!icon_kofi) {
             const int size = std::clamp((int)std::lround(px(16)), 12, 128);
-            icon_github = outline_texture(kIconGithubXY, kIconGithubCounts, (int)std::size(kIconGithubCounts), size);
             icon_kofi = outline_texture(kIconKofiXY, kIconKofiCounts, (int)std::size(kIconKofiCounts), size);
         }
-        const float kofi_x = link("##kofi", icon_kofi, "Ko-fi", kKofiUrl, edge_r(56), y);
-        link("##github", icon_github, "GitHub", kGithubUrl, kofi_x - px(26), y);
+        link("##kofi", icon_kofi, "Ko-fi", kKofiUrl, edge_r(56), y);
 #endif
         return pressed && cooldown == 0 && !busy ? kGameFiles : kGoOn;
     }
