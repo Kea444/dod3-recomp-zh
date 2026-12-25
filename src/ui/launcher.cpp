@@ -2539,6 +2539,11 @@ static long long ui_now_ms()
         .count();
 }
 
+static double wall_s()
+{
+    return std::chrono::duration<double>(std::chrono::system_clock::now().time_since_epoch()).count();
+}
+
 int run_launcher(const fs::path& base)
 {
     const auto t_start = std::chrono::steady_clock::now();
@@ -2626,10 +2631,10 @@ int run_launcher(const fs::path& base)
             std::this_thread::sleep_for(std::chrono::milliseconds(250));
             const long long t = ui_now_ms(), last = g_ui_beat.load();
             if (g_ui_watch && t - last > 1500)
-                fprintf(stderr, "[launcher] WATCHDOG UI thread silent %lld ms in %s\n", t - last, g_ui_phase.load());
+                fprintf(stderr, "[launcher %.3f] WATCHDOG UI thread silent %lld ms in %s\n", wall_s(), t - last, g_ui_phase.load());
             /* every 2 s: the thread is alive (its own log line, to tell a frozen
              * process from a frozen UI thread when Windows says "Not Responding") */
-            if (++n % 8 == 0) fprintf(stderr, "[launcher] alive phase=%s\n", g_ui_phase.load());
+            if (++n % 8 == 0) fprintf(stderr, "[launcher %.3f] alive phase=%s\n", wall_s(), g_ui_phase.load());
         }
     });
     fprintf(stderr, "[launcher] loop enter\n");
@@ -2660,7 +2665,7 @@ int run_launcher(const fs::path& base)
         g_ui_phase = "loop";
         {
             const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - f0).count();
-            if (ms > 200) fprintf(stderr, "[launcher] slow frame %.0f ms\n", ms);
+            if (ms > 200) fprintf(stderr, "[launcher %.3f] slow frame %.0f ms\n", wall_s(), ms);
         }
         if (r != kGoOn) {
             result = r;

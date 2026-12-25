@@ -34,6 +34,7 @@
 #include <io.h>
 #include <xinput.h>
 #include <algorithm>
+#include <chrono>
 #include <cstdio>
 #include <cstdlib>
 #include <string>
@@ -389,6 +390,13 @@ void grab(ID3D12Resource* rt)
     rb->Release();
 }
 
+/* time of day in seconds (for correlating the logs with an external monitor) */
+static double ui_wall_s()
+{
+    using namespace std::chrono;
+    return duration<double>(system_clock::now().time_since_epoch()).count();
+}
+
 LRESULT WINAPI wnd_proc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
 {
     /* a test's script is the pages' whole input (DOD3_DEVICE_SCRIPT): the
@@ -430,16 +438,16 @@ LRESULT WINAPI wnd_proc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
         g_closed = true;   /* the wizard decides; the window goes in ui_shutdown */
         return 0;
     case WM_ACTIVATE:
-        fprintf(stderr, "[ui] WM_ACTIVATE %s\n", LOWORD(wp) == WA_ACTIVE ? "active" : LOWORD(wp) == WA_CLICKACTIVE ? "clickactive" : "inactive");
+        fprintf(stderr, "[ui %.3f] WM_ACTIVATE %s\n", ui_wall_s(), LOWORD(wp) == WA_ACTIVE ? "active" : LOWORD(wp) == WA_CLICKACTIVE ? "clickactive" : "inactive");
         break;
     case WM_SETFOCUS:
-        fprintf(stderr, "[ui] WM_SETFOCUS\n");
+        fprintf(stderr, "[ui %.3f] WM_SETFOCUS\n", ui_wall_s());
         break;
     case WM_KILLFOCUS:
-        fprintf(stderr, "[ui] WM_KILLFOCUS\n");
+        fprintf(stderr, "[ui %.3f] WM_KILLFOCUS\n", ui_wall_s());
         break;
     case WM_DISPLAYCHANGE:
-        fprintf(stderr, "[ui] WM_DISPLAYCHANGE %dx%d\n", LOWORD(lp), HIWORD(lp));
+        fprintf(stderr, "[ui %.3f] WM_DISPLAYCHANGE %dx%d\n", ui_wall_s(), LOWORD(lp), HIWORD(lp));
         break;
     }
     return DefWindowProcW(h, msg, wp, lp);
@@ -566,11 +574,11 @@ bool ui_frame_begin()
         if (g_closed) return false;
         /* minimised or covered: wait rather than spin */
         if ((g_occluded && g_swap->Present(0, DXGI_PRESENT_TEST) == DXGI_STATUS_OCCLUDED) || IsIconic(g_hwnd)) {
-            if (!g_ui_waited) { g_ui_waited = true; fprintf(stderr, "[ui] occluded: waiting (iconic=%d)\n", (int)IsIconic(g_hwnd)); }
+            if (!g_ui_waited) { g_ui_waited = true; fprintf(stderr, "[ui %.3f] occluded: waiting (iconic=%d)\n", ui_wall_s(), (int)IsIconic(g_hwnd)); }
             MsgWaitForMultipleObjects(0, nullptr, FALSE, 50, QS_ALLINPUT);
             continue;
         }
-        if (g_ui_waited) { g_ui_waited = false; fprintf(stderr, "[ui] occluded: visible again\n"); }
+        if (g_ui_waited) { g_ui_waited = false; fprintf(stderr, "[ui %.3f] occluded: visible again\n", ui_wall_s()); }
         g_occluded = false;
         break;
     }
@@ -648,7 +656,7 @@ void ui_frame_end()
         if (_access(req.c_str(), 0) == 0) grab(g_rt[bi]);
     }
     const bool occl = g_swap->Present(1, 0) == DXGI_STATUS_OCCLUDED;
-    if (occl != g_occluded) fprintf(stderr, "[ui] present: %s\n", occl ? "occluded" : "visible");
+    if (occl != g_occluded) fprintf(stderr, "[ui %.3f] present: %s\n", ui_wall_s(), occl ? "occluded" : "visible");
     g_occluded = occl;
     g_frame_index++;
 }
