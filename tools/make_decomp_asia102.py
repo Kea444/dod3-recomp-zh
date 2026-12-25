@@ -217,10 +217,12 @@ def main():
     # Bodies whose 102 behaviour still differs from the lift under
     # DOD3_DECOMP=check. They keep their hook (so the function is still
     # covered and counted) but run the lifted body until the port is fixed.
-    fallback = {
-        "001BDF40": "102 check: state+0x440 differs (3D075590 vs 3C2580D1) in 4 of 112 calls",
-        "001C3170": "102 check: same state+0x440 difference (likely light_env.h shared logic)",
-    }
+    fallback = {}
+    if not os.environ.get("DOD3_DECOMP_LIGHT_ENV_NATIVE"):
+        fallback = {
+            "001BDF40": "102 check: state+0x440 differs (3D075590 vs 3C2580D1) in 4 of 112 calls",
+            "001C3170": "102 check: same state+0x440 difference (likely light_env.h shared logic)",
+        }
     for addr, why in fallback.items():
         for fn in sorted(os.listdir(fndir)):
             p = os.path.join(fndir, fn)
