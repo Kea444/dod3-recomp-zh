@@ -2168,6 +2168,15 @@ Status installed(const fs::path& base)
         snprintf(name, sizeof name, "PRM_SS%02d_SF.XXX", i);
         if (fs::exists(base / "game/disc/game/BLES00000/USRDIR/PATCH_DLC" / name, ec)) s.dlc.insert(chapter_dir(i));
     }
+    /* DLC content may also be served from the mods tree: the ALL_DLC bundle (a debug/homebrew package) is
+     * installed as a mod, its chapter/song/outfit folders land in game/mods/game/NPHB00633/USRDIR/DLC/.
+     * Count those too, so the DLC page shows what the game will actually list. */
+    {
+        const fs::path mod_dlc = mods_dir(base) / "game/NPHB00633/USRDIR/DLC";
+        for (const DlcInfo& d : known_dlc())
+            if (!fs::exists(mod_dlc / fs::u8path(std::string(".installing-") + d.id), ec) && !ec &&
+                fs::is_directory(mod_dlc / d.id, ec)) s.dlc.insert(d.id);
+    }
 #endif
     for (const ModRow& r : mods_read(base)) {
         if (r.where == "jpv" && !fs::exists(jpv_dir(base) / "UNDUB/UNDUB.TXT", ec)) continue;
