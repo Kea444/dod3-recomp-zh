@@ -663,6 +663,19 @@ void dod3_kbm_install()
 {
 #ifndef __ANDROID__
     cellPad_set_remap([](uint32_t, int kind, uint16_t* bits, uint8_t* l, uint8_t* r) {
+        /* TEMP diagnostic (DOD3_PADTRACE=1): log host pad button transitions, to align with DOD3_PROF windows. */
+        if (getenv("DOD3_PADTRACE")) {
+            static uint16_t last_bits; static int last_kind = -1;
+            if (*bits != last_bits || kind != last_kind) {
+                last_bits = *bits; last_kind = kind;
+#ifdef _WIN32
+                const unsigned long long ms = GetTickCount64();
+#else
+                const unsigned long long ms = 0;
+#endif
+                fprintf(stderr, "[padtrace] ms=%llu kind=%d bits=0x%04X L=%u R=%u\n", ms, kind, (unsigned)*bits, *l, *r);
+            }
+        }
         const auto* map = dod3pad::profile(kind);
         if (!map) return 0;
         map->apply(*bits, *l, *r);
