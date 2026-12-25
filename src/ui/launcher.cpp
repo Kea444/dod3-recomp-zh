@@ -2621,11 +2621,15 @@ int run_launcher(const fs::path& base)
     g_ui_beat = ui_now_ms();
     std::thread wd([] {
         fprintf(stderr, "[launcher] watchdog thread up\n");
+        int n = 0;
         while (g_ui_watch) {
             std::this_thread::sleep_for(std::chrono::milliseconds(250));
             const long long t = ui_now_ms(), last = g_ui_beat.load();
             if (g_ui_watch && t - last > 1500)
                 fprintf(stderr, "[launcher] WATCHDOG UI thread silent %lld ms in %s\n", t - last, g_ui_phase.load());
+            /* every 2 s: the thread is alive (its own log line, to tell a frozen
+             * process from a frozen UI thread when Windows says "Not Responding") */
+            if (++n % 8 == 0) fprintf(stderr, "[launcher] alive phase=%s\n", g_ui_phase.load());
         }
     });
     fprintf(stderr, "[launcher] loop enter\n");
