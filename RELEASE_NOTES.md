@@ -3,7 +3,7 @@
 **龙背上的骑兵3（Drakengard 3）亚洲版 1.02 的 Windows 原生移植，带中文文本。**
 基于 [soyjxck/dod3-recomp](https://github.com/soyjxck/dod3-recomp) v0.8.11-alpha（MIT 许可）制作，是它的一个分支（fork）。
 
-**A native Windows port of Drakengard 3 (Asian release v1.02) with a Simplified Chinese launcher and text.**
+**A native Windows port of Drakengard 3 (Asian release v1.02) with Chinese text.**
 A fork of [soyjxck/dod3-recomp](https://github.com/soyjxck/dod3-recomp) v0.8.11-alpha (MIT).
 
 > 下面先中文、后英文，两部分的章节与条目一一对应。 / Chinese first, then English; the sections and bullets mirror each other.
@@ -117,37 +117,31 @@ LICENSE.txt  THIRD_PARTY_NOTICES.md
 # English
 
 - Game version: **Asian release v1.02** (disc **BCAS20311** / PSN **NPHB00633**)
-- Release file: `Drakengard3-Recompiled-zh-0.8.11-win64.zip` (about 134 MB, **no game data**)
-- System: Windows 10/11 x86-64 (the same requirements as upstream dod3-recomp)
+- Release file: `Drakengard3-Recompiled-zh-0.8.11-win64.zip` (about 134 MB, **contains no game assets, including but not limited to the game itself, textures, models, sound, CG, text, etc.**)
+- System: Windows 10/11 x86-64 (the same environment requirements as upstream dod3-recomp)
 
 ## What this is
 
-- Runs *Drakengard 3* (Asian release v1.02) natively on Windows from **your own** copy of the game: launcher, graphics/system settings, about 799 native decompiled functions, DLC chapters, DLC Japanese voices (DLC Undub), a Chinese launcher (`lang/zh.po`) and Chinese text (the official Traditional Chinese text from the 1.02 update and DLC).
-- **No game data is in this repository or in any release** (no textures, models, sound, text, movies, DLC files or Japanese voice data). The only game-derived parts of a release are its program code (the port running the recompiled game code) and its translated, compiled shaders (`shaders/dxbc`, also in the repository).
+- Run *Drakengard 3* Asian version Ver.1.02 natively on Windows from the Asian game files: launcher, graphics/system settings, DLC chapters, DLC Japanese voices (DLC Undub), a Chinese launcher (`lang/zh.po`) and Chinese text (the official Traditional Chinese text from the 1.02 update and DLC).
+- This repository and the release contain **no game data** (no textures, models, sound, text, movies, DLC files or Japanese voice data).
 
 ## What's new in this build (against upstream dod3-recomp 0.8.11-alpha)
 
 ### Asian 1.02 port
-- 101 → 102 address mapping; 102 PPU/SPU lift (`recompiled_asia102`, `spu/`); CMake / `eboot.h` / patches / menu patches / 799 native bodies / HLE imports / title and save ID (`NPHB00633`) / DLC folders / installer adapted.
-- Asian saves load in-game; Chinese text + Japanese voices work in the main story; battles, Intoner mode, items, jump/dodge/lock-on work.
-- DLC: the six prologue chapters (Zero / One / Two / Three / Four / Five), three BGM tracks, ten costume colours and the official "Costume Color Change" package install, show up and work; DLC prologues can use Japanese voices (DLC Undub).
-- The 0 fps start-up stall is fixed; the launcher's "Not Responding" is fixed.
+- 101 → 102 address mapping; 102 PPU/SPU lift (`recompiled_asia102`, `spu/`); CMake / `eboot.h` / patches / menu patches / HLE imports / title and save ID (`NPHB00633`) / DLC folders / installer adapted.
+- In game only Asian saves can be read; the main story has Traditional Chinese text + Japanese voices; DLC has Traditional Chinese + Japanese voices.
+- DLC: the six prologue chapters (Zero / One / Two / Three / Four / Five) and the official "Costume Color Change" package can be installed; DLC prologues can use Japanese voices (DLC Undub).
 
 ### Chinese interface
-- Launcher Settings → Language adds **简体中文** (`DOD3_LANGUAGE = zh-s`). The Asian package has a single Chinese text, `COALESCED_CHN.BIN`, so the game text is pinned to Simplified Chinese: any Chinese spelling maps to `zh-s`, and the launcher no longer offers the `zh-t` choice that would read as English.
-- The whole launcher, setup wizard and messages are in Chinese (`lang/zh.po` 1208/1208); trophy names use the official Traditional Chinese.
+- Launcher Settings → Language adds **简体中文** (`DOD3_LANGUAGE = zh-s`). The Asian release has only one Chinese text, `COALESCED_CHN.BIN`, so the game text language is pinned to Simplified Chinese: any Chinese spelling is handled as `zh-s`.
+- The whole launcher, setup wizard and messages are in Chinese (`lang/zh.po` 1208/1208); trophy names are the official Traditional Chinese.
 - Chinese is the default on first run: `dod3.default.ini` sets `DOD3_UI_LANGUAGE = zh`, `DOD3_LANGUAGE = zh-s`, `DOD3_FPS = 60`, `RSX_SCALE = 1.5`, `RSX_WINDOW = 1920x1080`.
-- Leftover US-edition wording and numbers in the 102 UI were removed (BLUS31197 / NPUB31251 / "US PSN" / the 1.01 update / the Spanish/Russian/Turkish translation mod cards, etc. — all now show the Asian v1.02 / BCAS20311 / NPHB00633 / 1.02).
-- The project name **Drakengard 3 Recompiled-zh** was added to the release/about information.
 
 ### Installer / DLC
-- 102 DLC and mod destinations fixed to `game/NPHB00633/USRDIR/...`; official DLC `.pkg` packages, the `ALL_DLC` bundle (a debug/homebrew package installed as a mod, titled "DRAG-ON DRAGOON 3 DOWNLOAD DATA") and the DLC Undub mod folder are supported.
-- **The DLC Undub no longer needs a Japanese Voice Pack DLC**: the Asian base already has Japanese voices and the Undub carries its own Japanese audio for the DLC prologues; when installing the Undub the setup creates the `DLC_JPV/UNDUB` layout itself. Earlier builds asked for the US "Japanese Voice Pack" package first — that prerequisite was removed; the 102 DLC page no longer lists "Japanese Voice Pack" either.
-- DLC folders installed via a mod (e.g. `ADDSCENARIO00000–00005` brought by the `ALL_DLC` bundle) now count as installed DLC too: the DLC page in the wizard and the launcher ticks them green (after adding the bundle in the setup wizard they already show as green "Added").
-- On the setup wizard's **Game Files** page **Add Folder…** is only for a disc folder holding `PS3_GAME`; `.pkg` files are added with **Add Files…**; mod folders such as the Undub are added with **Add Folder…** on the **Mods** page.
-
-### Launcher
-- GitHub / Ko-fi footer links removed; the frame-rate limit is a fixed list (30 / 60 / 90 / 120 / 144 / 240 / Unlimited, no slider); alive notifications removed; the "Not Responding" after losing focus was fixed (a `WM_NULL` wake-up every 3 seconds).
+- 102 DLC and mod destinations fixed to `game/NPHB00633/USRDIR/...`; supports official DLC `.pkg`, the `ALL_DLC` bundle (a debug/homebrew package installed as a mod, titled "DRAG-ON DRAGOON 3 DOWNLOAD DATA") and the DLC Undub mod folder.
+- **The DLC Undub no longer needs a Japanese Voice Pack DLC**: the Asian base already has Japanese voices, and the Undub carries its own Japanese audio for the DLC prologues; when installing the Undub the setup creates the `DLC_JPV/UNDUB` layout itself. Earlier builds asked for the US "Japanese Voice Pack" package first — that prerequisite was removed; the 102 DLC page no longer lists "Japanese Voice Pack" either.
+- DLC folders installed via a mod (e.g. `ADDSCENARIO00000–00005` brought by the `ALL_DLC` bundle) also count as installed DLC.
+- On the setup wizard's **Game Files** page **Add Folder…** is only for a disc folder holding `PS3_GAME`; `.pkg` files use **Add Files…**; mod folders such as the Undub use **Add Folder…** on the **Mods** page.
 
 ## Contents of the download
 
@@ -165,14 +159,14 @@ LICENSE.txt  THIRD_PARTY_NOTICES.md
 
 There is **no** `game/`, `elf/`, `gamedata/`, DLC, voice data or save in it. Unzip to a writable folder (not `Program Files`).
 
-## What you need to bring
+## What to bring
 
 1. **Drakengard 3 Asian base game**: PSN package `HP0082-NPHB00633_00-DOD3MAINGAME0000` (or a decrypted .iso / a disc folder holding `PS3_GAME`, BCAS20311).
 2. **1.02 update package**: `HP0082-BCAS20311_00-DOD3PATCH0000000-A0102-V0101-PE.pkg`.
-3. **The DLC you want** (optional):
-   - Official DLC packages (e.g. "Costume Color Change") → add them on the **DLC** page of the wizard / launcher;
-   - The `ALL_DLC` bundle (`HP0082-NPHB00633_00_Drag_On_Dragoon_3_ALL_DLC.pkg` or a debug package with the same content, titled "DRAG-ON DRAGOON 3 DOWNLOAD DATA"; contains the 6 prologues + 3 BGM + 10 costume colours) → add it with Add Files on the **Mods** page (it is a bundle installed as a mod; afterwards the 6 prologues show as installed on the DLC page);
-   - The **DLC Undub** mod (by Canzah and Slow; prototype 0.707; the folder holding `GAME` and `ISO`) → add it with **Add Folder…** on the **Mods** page to give the DLC prologues Japanese voices. **No voice pack DLC is needed.**
+3. **DLC** (optional):
+   - official DLC packages (e.g. "Costume Color Change") → add them on the **DLC** page of the wizard / launcher;
+   - the `ALL_DLC` bundle (`HP0082-NPHB00633_00_Drag_On_Dragoon_3_ALL_DLC.pkg` or a debug package with the same content, titled "DRAG-ON DRAGOON 3 DOWNLOAD DATA");
+   - the **DLC Undub** mod (by Canzah and Slow; prototype 0.707; the folder holding `GAME` and `ISO`) → add it with **Add Folder…** on the **Mods** page to give the DLC prologues Japanese voices. **No voice pack DLC is needed.**
 
 ## How to install
 
@@ -180,7 +174,7 @@ There is **no** `game/`, `elf/`, `gamedata/`, DLC, voice data or save in it. Unz
 2. In the setup wizard:
    - **Game Files**: Add Files for the Asian base game (a .pkg or a decrypted .iso); Add Files for the 1.02 update package;
    - **DLC** (optional): Add DLC Packages for the official DLC packages you own;
-   - **Mods** (optional): Add Files for the `ALL_DLC` bundle; Add Folder for the DLC Undub folder;
+   - **Mods** (optional): Add Folder for the DLC Undub folder;
    - press Install and wait for it to finish.
 3. Press **Play** in the launcher when it is done. More DLC / mods can be added later from the launcher's DLC / Mods pages.
 
@@ -191,7 +185,6 @@ There is **no** `game/`, `elf/`, `gamedata/`, DLC, voice data or save in it. Unz
 - Start-up, title, menus, new game, AutoSave; Chinese text + Japanese voices + normal loading/entering battles; Asian saves read and written correctly.
 - Battles, Intoner mode, items, jump/dodge/lock-on; the 6 DLC prologues, costume colours and BGM show up and work in their menus; Japanese voices in DLC prologues (Undub) work.
 - Installer: the base-game pkg + 1.02 update pkg, the official Costume package, the `ALL_DLC` bundle and the Undub folder were all installed successfully in tests; with **no voice pack DLC** installed, both the main story and the prologues were in Japanese; the Undub install is no longer blocked.
-- Launcher: no "Not Responding"; Chinese UI; default settings; gamepad (Xbox layout) A/B/X/Y, shoulder buttons, sticks and D-pad all work.
 
 ## Known issues / limitations
 
