@@ -45,6 +45,21 @@ repository too). DLC files and the Japanese voice data are **not** shipped in th
   a "language change processing" prompt; use an Asian-version save for the intended experience.
 - Known open items are tracked in `ASIA102_PLAN.md` / `HANDOFF.md`.
 
+### Known issues / 已知问题
+
+- **Controller: the field "Talk" prompt shows the wrong button (Xbox layout).** In the fixed-camera scenes before some
+  battles, the prompt reads "Ⓐ 交談 / Talk" but talking actually triggers with **B** (Circle). Menus/title confirm and
+  dialogue advance use **A**, and in battle **A** jumps / **B** defends normally. The talk action is hard-coded to Circle
+  in the game's native code while the prompt icon follows the console's "enter button" setting; fixing it needs a native
+  patch and is deferred (recorded as a known limitation).
+  中文：用手柄（Xbox 配列）时，部分战斗前固定视角的「交談」提示显示的是 Ⓐ，但实际要按 **B**（○）才会交谈；
+  标题/菜单确认与对话推进用 **A** 正常，战斗中 A 跳跃 / B 防御也正常。原因：游戏的交谈动作在 native 里写死为 ○，
+  而提示图标按系统的“进入键”设置绘制；修正需改 native 代码，暂缓（记为已知限制）。
+- `DOD3_PAD_*` remapping (launcher → controller panel) applies to the whole game input and prompt icons; swapping
+  Cross/Circle there will also swap the battle A/B actions.
+- The DLC Undub requires the Japanese Voice Pack DLC to be installed first (the installer stops with a message otherwise).
+- Other known open items are tracked in `ASIA102_PLAN.md` / `HANDOFF.md`.
+
 ### Credits
 
 - **Drakengard 3 Recompiled-zh** — Chinese localization and the Asian 1.02 (BCAS20311 / NPHB00633) port.
