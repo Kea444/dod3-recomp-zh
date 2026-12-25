@@ -58,6 +58,13 @@ repository too). DLC files and the Japanese voice data are **not** shipped in th
 - `DOD3_PAD_*` remapping (launcher → controller panel) applies to the whole game input and prompt icons; swapping
   Cross/Circle there will also swap the battle A/B actions.
 - The DLC Undub requires the Japanese Voice Pack DLC to be installed first (the installer stops with a message otherwise).
+- **Two light-environment update routines still run the lifted (original-code) path**, not the native C++ rewrite
+  (`UpdateStaticEnvironment` / `TickLightEnvironment`). This is deliberate: the native rewrite produced a different
+  dynamic-light direction than the 102 original (checked numerically), so the port keeps the lifted version, which behaves
+  identically to the console release. No visual or gameplay difference is expected; it is only a small performance item left open.
+  中文：光照环境更新的两个例程仍走 lifted（原版代码翻译）路径，而不是 native C++ 重写版（`UpdateStaticEnvironment` / `TickLightEnvironment`）。
+  这是有意的：native 重写算出的动态光方向与 102 原版不一致（已用数值对比确认），因此保留 lifted 版本，行为与主机版完全一致；
+  预期无画面/玩法差异，只是一个小性能项未做。
 - Other known open items are tracked in `ASIA102_PLAN.md` / `HANDOFF.md`.
 
 ### Credits
