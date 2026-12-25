@@ -212,6 +212,10 @@ msgid "Five's Prologue"
 msgstr "五的序章"
 
 #: src/install/install.cpp
+msgid "Costume Color Change"
+msgstr "服装配色变更"
+
+#: src/install/install.cpp
 msgid "Drakengard BGM Remix Pack"
 msgstr "龙背上的骑兵 BGM 混音包"
 
@@ -222,10 +226,6 @@ msgstr "尼尔 BGM 混音包"
 #: src/install/install.cpp
 msgid "BGM Remix Pack"
 msgstr "BGM 混音包"
-
-#: src/install/install.cpp
-msgid "Costume Color Change"
-msgstr "服装配色变更"
 
 #: src/install/install.cpp
 msgid "Zero's Garb (Variety Pack)"
@@ -1160,11 +1160,11 @@ msgstr "编辑布局"
 msgid "Reset Touch Layout"
 msgstr "重置触屏布局"
 
-#: src/os/android/touchpad/touchpad.c src/ui/settings_menu.cpp
+#: src/os/android/touchpad/touchpad.c
 msgid "Adaptive"
 msgstr "自适应"
 
-#: src/os/android/touchpad/touchpad.c src/ui/settings_menu.cpp
+#: src/os/android/touchpad/touchpad.c
 msgid "30 (Original)"
 msgstr "30（原始）"
 
@@ -2635,6 +2635,10 @@ msgid "This port of the game."
 msgstr "本游戏的移植版。"
 
 #: src/ui/launcher.cpp
+msgid "Chinese localization and the Asian 1.02 (BCAS20311 / NPHB00633) port."
+msgstr "中文本地化与亚洲版 1.02（BCAS20311 / NPHB00633）移植。"
+
+#: src/ui/launcher.cpp
 msgid "The recompiler, the runtime and the PS3 libraries."
 msgstr "重编译器、运行时和 PS3 库。"
 
@@ -3093,16 +3097,6 @@ msgstr "HIT"
 msgctxt "in-game"
 msgid "Do not close the game."
 msgstr "请不要关闭游戏。"
-
-#: src/ui/settings_menu.cpp
-msgctxt "in-game"
-msgid "Adaptive"
-msgstr "自适应"
-
-#: src/ui/settings_menu.cpp
-msgctxt "in-game"
-msgid "30 (Original)"
-msgstr "30（原始）"
 
 #: src/ui/settings_menu.cpp
 msgctxt "in-game"
@@ -5061,3 +5055,9 @@ msgstr "把移植版和你已安装的游戏合成一个供 PlayStation 5 使用
 
 #~ msgid "The five prologue chapters (Zero, Two, Three, Four and Five) come with update 1.02 itself; the Asian release has no other DLC."
 #~ msgstr "五个序章（零、二、三、四、五）随 1.02 更新本身提供；亚洲版没有其他 DLC。"
+#~ msgctxt "in-game"
+#~ msgid "Adaptive"
+#~ msgstr "自适应"
+#~ msgctxt "in-game"
+#~ msgid "30 (Original)"
+#~ msgstr "30（原始）"

@@ -1113,6 +1113,8 @@ struct Launcher : Kit {
         static const Credit credits[] = {
             { "Drakengard 3 Recompiled", TR_NOOP("This port of the game."),
               "© 2026 soyjxck and the dod3-recomp contributors. MIT." },
+            { "Drakengard 3 Recompiled-zh", TR_NOOP("Chinese localization and the Asian 1.02 (BCAS20311 / NPHB00633) port."),
+              "© 2026 the Drakengard 3 Recompiled-zh contributors." },
             { "ps3recomp", TR_NOOP("The recompiler, the runtime and the PS3 libraries."),
               "© 2026 Ned Heller / sp00nznet. MIT." },
 #ifdef _WIN32

@@ -216,6 +216,10 @@ msgid "Five's Prologue"
 msgstr "Prólogo de Five"
 
 #: src/install/install.cpp
+msgid "Costume Color Change"
+msgstr ""
+
+#: src/install/install.cpp
 msgid "Drakengard BGM Remix Pack"
 msgstr "Pacote de remixes de BGM de Drakengard"
 
@@ -226,10 +230,6 @@ msgstr "Pacote de remixes de BGM de NieR"
 #: src/install/install.cpp
 msgid "BGM Remix Pack"
 msgstr "Pacote de remixes de BGM"
-
-#: src/install/install.cpp
-msgid "Costume Color Change"
-msgstr ""
 
 #: src/install/install.cpp
 msgid "Zero's Garb (Variety Pack)"
@@ -1169,11 +1169,11 @@ msgstr "Editar layout"
 msgid "Reset Touch Layout"
 msgstr "Redefinir layout de toque"
 
-#: src/os/android/touchpad/touchpad.c src/ui/settings_menu.cpp
+#: src/os/android/touchpad/touchpad.c
 msgid "Adaptive"
 msgstr "Adaptativo"
 
-#: src/os/android/touchpad/touchpad.c src/ui/settings_menu.cpp
+#: src/os/android/touchpad/touchpad.c
 msgid "30 (Original)"
 msgstr "30 (Original)"
 
@@ -2650,6 +2650,10 @@ msgid "This port of the game."
 msgstr "Este porte do jogo."
 
 #: src/ui/launcher.cpp
+msgid "Chinese localization and the Asian 1.02 (BCAS20311 / NPHB00633) port."
+msgstr ""
+
+#: src/ui/launcher.cpp
 msgid "The recompiler, the runtime and the PS3 libraries."
 msgstr "O recompilador, o runtime e as bibliotecas de PS3."
 
@@ -3109,16 +3113,6 @@ msgstr "ACERTO"
 msgctxt "in-game"
 msgid "Do not close the game."
 msgstr "Não feche o jogo."
-
-#: src/ui/settings_menu.cpp
-msgctxt "in-game"
-msgid "Adaptive"
-msgstr "Adaptável"
-
-#: src/ui/settings_menu.cpp
-msgctxt "in-game"
-msgid "30 (Original)"
-msgstr "30 (Original)"
 
 #: src/ui/settings_menu.cpp
 msgctxt "in-game"
@@ -5092,3 +5086,9 @@ msgstr "O port e o seu jogo instalado, em uma única pasta para PlayStation 5."
 #~ msgstr "este EBOOT.ELF não é o {1} de Drakengard 3 (BLUS31197)"
 #~ msgid "Installing update 1.01"
 #~ msgstr "Instalando a atualização 1.01"
+#~ msgctxt "in-game"
+#~ msgid "Adaptive"
+#~ msgstr "Adaptável"
+#~ msgctxt "in-game"
+#~ msgid "30 (Original)"
+#~ msgstr "30 (Original)"
