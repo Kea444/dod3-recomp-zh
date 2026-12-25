@@ -436,7 +436,17 @@ s32 cellSysutilGetSystemParamInt(s32 id, u32 value_ea)
         v = sysutil_language();
         break;
     case CELL_SYSUTIL_SYSTEMPARAM_ID_ENTER_BUTTON_ASSIGN:
+        /* The console's "enter button" preference: Cross on a Western console,
+         * Circle on a Japanese/Asian one. PS3_ENTER_BUTTON=circle|cross overrides
+         * it (the 102 build sets it to circle: the Asian game's field prompts
+         * draw the enter-button glyph but act on Circle, so telling it Cross
+         * showed "A Talk" while B talked). Default stays Cross, as before. */
         v = CELL_SYSUTIL_ENTER_BUTTON_ASSIGN_CROSS;
+        {
+            const char* eb = getenv("PS3_ENTER_BUTTON");
+            if (eb && (!strcmp(eb, "circle") || !strcmp(eb, "0"))) v = CELL_SYSUTIL_ENTER_BUTTON_ASSIGN_CIRCLE;
+            else if (eb && (!strcmp(eb, "cross") || !strcmp(eb, "1"))) v = CELL_SYSUTIL_ENTER_BUTTON_ASSIGN_CROSS;
+        }
         break;
     case CELL_SYSUTIL_SYSTEMPARAM_ID_DATE_FORMAT:    v = 0; break; /* YYYYMMDD */
     case CELL_SYSUTIL_SYSTEMPARAM_ID_TIME_FORMAT:    v = 0; break; /* 24-hour */
