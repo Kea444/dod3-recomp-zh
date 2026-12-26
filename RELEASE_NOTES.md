@@ -29,7 +29,7 @@ A fork of [soyjxck/dod3-recomp](https://github.com/soyjxck/dod3-recomp) (MIT), v
 - DLC：6 个序章（Zero / One / Two / Three / Four / Five 的序章）、官方「服装配色变更 Costume Color Change」包均可安装；DLC 序章可配日语配音（DLC Undub）。
 
 ### 中文界面
-- 启动器 Settings → Language 增加 **简体中文**（`DOD3_LANGUAGE = zh-s`）。亚洲版只有一个中文文本 `COALESCED_CHN.BIN`，所以游戏文本语言固定为简体中文：任何中文写法都按 `zh-s` 处理。
+- 启动器 Settings → Language 增加 **繁體中文**（`DOD3_LANGUAGE = zh-s`）——这是**游戏文本**的语言（官方繁体中文）。亚洲版只有一个中文文本 `COALESCED_CHN.BIN`，所以游戏文本固定为官方繁体中文：任何中文写法都按 `zh-s` 处理。启动器/安装向导界面本身是简体中文。
 - 启动器全部界面、安装向导、提示文案中文化（`lang/zh.po` 1208/1208）；奖杯名为官方繁体中文。
 - 首次运行默认即中文：`dod3.default.ini` 里 `DOD3_UI_LANGUAGE = zh`、`DOD3_LANGUAGE = zh-s`、`DOD3_FPS = 60`；画面默认 **无边框**（`RSX_DISPLAY = borderless`）、渲染 1920×1080（`RSX_SCALE = 1.5`）、窗口/输出 1920×1080（`RSX_WINDOW = 1920x1080`）、升采样关闭（不设 `RSX_UPSCALE`）、锐化关闭（`RSX_UPSCALE_SHARPNESS = 0`）。
 
@@ -133,7 +133,7 @@ LICENSE.txt  THIRD_PARTY_NOTICES.md
 - DLC: the six prologue chapters (Zero / One / Two / Three / Four / Five) and the official "Costume Color Change" package can be installed; DLC prologues can use Japanese voices (DLC Undub).
 
 ### Chinese interface
-- Launcher Settings → Language adds **简体中文** (`DOD3_LANGUAGE = zh-s`). The Asian release has only one Chinese text, `COALESCED_CHN.BIN`, so the game text language is pinned to Simplified Chinese: any Chinese spelling is handled as `zh-s`.
+- Launcher Settings → Language adds **繁體中文** (`DOD3_LANGUAGE = zh-s`) — the **game text** language (the official Traditional Chinese text). The Asian release has only one Chinese text, `COALESCED_CHN.BIN`, so the game text is pinned to that official Traditional Chinese text: any Chinese spelling is handled as `zh-s`. The launcher/setup interface itself is Simplified Chinese.
 - The whole launcher, setup wizard and messages are in Chinese (`lang/zh.po` 1208/1208); trophy names are the official Traditional Chinese.
 - Chinese is the default on first run: `dod3.default.ini` sets `DOD3_UI_LANGUAGE = zh`, `DOD3_LANGUAGE = zh-s`, `DOD3_FPS = 60`; the picture defaults to **borderless** (`RSX_DISPLAY = borderless`), 1920×1080 internal rendering (`RSX_SCALE = 1.5`), 1920×1080 window/output (`RSX_WINDOW = 1920x1080`), upscaling off (no `RSX_UPSCALE`) and sharpening off (`RSX_UPSCALE_SHARPNESS = 0`).
 

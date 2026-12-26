@@ -4,7 +4,7 @@
 
 # Drakengard 3 Recompiled-zh
 
-**《龙背上的骑兵3》亚洲版 1.02 的 Windows 原生移植 —— 简体中文界面与文本**
+**《龙背上的骑兵3》亚洲版 1.02 的 Windows 原生移植 —— 简体中文界面，繁体中文游戏文本**
 
 </div>
 
@@ -20,7 +20,7 @@
 ## 特点
 
 - **亚洲版 1.02 移植**：101 → 102 地址映射、102 的 PPU/SPU lift菜单补丁、标题/存档 ID（`NPHB00633`）、DLC 路径与安装器。
-- **中文**：启动器、安装向导、提示信息中文化（`lang/zh.po` 1208/1208）；游戏文本固定为简体中文（`DOD3_LANGUAGE = zh-s`，读取 `COALESCED_CHN.BIN`）；奖杯名为官方繁体中文；首次运行默认中文。
+- **中文**：启动器、安装向导、提示信息为简体中文（`lang/zh.po` 1208/1208）；**游戏文本是官方繁体中文**（`DOD3_LANGUAGE = zh-s`，读取 `COALESCED_CHN.BIN`）；奖杯名也是官方繁体中文；首次运行默认中文。
 - **DLC**：6 个序章（Zero / One / Two / Three / Four / Five）、官方「服装配色变更 Costume Color Change」包；`ALL_DLC` 合集包（作为模组安装，DLC 页 6 个序章会亮绿）；**DLC Undub** 让序章使用日语配音（不需要任何语音包 DLC）。
 - 仅 **Windows x86-64**（本分支不提供 macOS / Linux / Android / PS5 版本）。
 

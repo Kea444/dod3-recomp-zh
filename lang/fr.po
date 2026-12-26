@@ -2104,6 +2104,10 @@ msgid "Language"
 msgstr "Langue"
 
 #: src/ui/launcher.cpp
+msgid "The game's text and subtitles: Traditional Chinese (the official Asian 1.02 text)."
+msgstr ""
+
+#: src/ui/launcher.cpp
 msgid "The game's text and subtitles. The disc has English and French."
 msgstr "Les textes et les sous-titres du jeu. Le disque contient l'anglais et le français."
 

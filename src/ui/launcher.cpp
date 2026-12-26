@@ -140,11 +140,12 @@ void extra_rows(std::vector<Dod3RowSpec>& rows)
 #endif
     rows.push_back({ .key = "DOD3_LANGUAGE",
                      .label = TR_NOOP("Language"),
-                     .desc = TR_NOOP("The game's text and subtitles. The disc has English and French."),
 #if DOD3_EBOOT == 102
-                     /* the 102 package carries one Chinese text (COALESCED_CHN.BIN): Simplified Chinese only */
-                     .choices = { { nullptr, "English" }, { "fr", "Français" }, { "zh-s", "简体中文" } } });
+                     .desc = TR_NOOP("The game's text and subtitles: Traditional Chinese (the official Asian 1.02 text)."),
+                     /* the 102 package carries one Chinese text (COALESCED_CHN.BIN): the official Traditional Chinese text */
+                     .choices = { { nullptr, "English" }, { "fr", "Français" }, { "zh-s", "繁體中文" } } });
 #else
+                     .desc = TR_NOOP("The game's text and subtitles. The disc has English and French."),
                      .choices = { { nullptr, "English" }, { "fr", "Français" } } });
 #endif
     /* this window's own language (lang.h): the system's, unless one is chosen;
