@@ -37,7 +37,8 @@ A fork of [soyjxck/dod3-recomp](https://github.com/soyjxck/dod3-recomp) (MIT), v
 
 ### 安装器 / DLC
 - 102 的 DLC 与模组落点修到 `game/NPHB00633/USRDIR/...`；支持官方 DLC `.pkg`、`ALL_DLC` 合集包（debug/自制包，安装为模组，名 “DRAG-ON DRAGOON 3 DOWNLOAD DATA”）、DLC Undub 模组文件夹。
-- **亚洲版 DLC 序章自带日语配音，不需要 DLC Undub（也不需要任何语音包 DLC）**：实测把 `DLC_JPV`/UNDUB 完全移除后，序章仍是日语配音（`ADDSCENARIO0000x` 内自带 `VO_*` 语音文件）。102 的 DLC 页不列 “Japanese Voice Pack”。
+- **亚洲版 DLC 序章自带日语配音，不需要 DLC Undub（也不需要任何语音包 DLC）**
+配音（`ADDSCENARIO0000x` 内自带 `VO_*` 语音文件）。102 的 DLC 页不列 “Japanese Voice Pack”。
 - 通过模组安装的 DLC 目录（如 `ALL_DLC` 合集带来的 `ADDSCENARIO00000–00005`）也计入“已装 DLC”。
 - 安装向导「游戏文件」页的 **Add Folder…** 只用于含 `PS3_GAME` 的光盘文件夹；`.pkg` 用 **Add Files…**；模组文件夹在 **模组（Mods）** 页用 **Add Folder…**。
 
@@ -142,7 +143,8 @@ LICENSE.txt  THIRD_PARTY_NOTICES.md
 
 ### Installer / DLC
 - 102 DLC and mod destinations fixed to `game/NPHB00633/USRDIR/...`; supports official DLC `.pkg`, the `ALL_DLC` bundle (a debug/homebrew package installed as a mod, titled "DRAG-ON DRAGOON 3 DOWNLOAD DATA") and the DLC Undub mod folder.
-- **The Asian DLC prologues already have Japanese voices natively — no DLC Undub (and no voice pack DLC) is needed**: tested with `DLC_JPV`/UNDUB removed completely, the prologues were still in Japanese (the `ADDSCENARIO0000x` folders carry their own `VO_*` voice files). The 102 DLC page does not list "Japanese Voice Pack".
+- **The Asian DLC prologues already have Japanese voices natively — no DLC Undub (and no voice pack DLC) is needed.**
+Voices (`ADDSCENARIO0000x` carries its own `VO_*` voice files). The 102 DLC page does not list "Japanese Voice Pack".
 - DLC folders installed via a mod (e.g. `ADDSCENARIO00000–00005` brought by the `ALL_DLC` bundle) also count as installed DLC.
 - On the setup wizard's **Game Files** page **Add Folder…** is only for a disc folder holding `PS3_GAME`; `.pkg` files use **Add Files…**; mod folders use **Add Folder…** on the **Mods** page.
 
