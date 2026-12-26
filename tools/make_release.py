@@ -7,12 +7,15 @@ Users bring their own Asian 1.02 game copy, update and DLC packages via the setu
 import os, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PKG = os.path.join(ROOT, "out", "package", "Drakengard3-Asia102")
+BUILD = os.path.join(ROOT, "build_asia102")
+# runtime files come from the build dir; shaders, config and notices from the repository
+SOURCES = [BUILD, ROOT]
 OUT = os.path.join(ROOT, "out", "release", "Drakengard3-Recompiled-zh-0.8.11-win64")
-EXE = os.path.join(ROOT, "build_asia102", "dod3.exe")
+EXE = os.path.join(BUILD, "dod3.exe")
 
-FILES = ["SDL3.dll", "z.dll", "gamecontrollerdb.txt", "photomode_logo.png", "recomplauncher.json",
-         "LICENSE.txt", "THIRD_PARTY_NOTICES.md"]
+FILES = [("SDL3.dll", "SDL3.dll"), ("z.dll", "z.dll"), ("gamecontrollerdb.txt", "gamecontrollerdb.txt"),
+         ("photomode_logo.png", "photomode_logo.png"), ("recomplauncher.json", "recomplauncher.json"),
+         ("LICENSE", "LICENSE.txt"), ("THIRD_PARTY_NOTICES.md", "THIRD_PARTY_NOTICES.md")]
 DIRS = ["shaders"]
 
 DEFAULT_INI = """# Drakengard 3 Recompiled-zh default settings (copied to dod3.ini on first run)
@@ -52,16 +55,16 @@ def main():
         shutil.rmtree(OUT)
     os.makedirs(OUT)
     shutil.copy2(EXE, os.path.join(OUT, "dod3.exe"))
-    for f in FILES:
-        s = os.path.join(PKG, f)
-        if os.path.isfile(s):
-            shutil.copy2(s, os.path.join(OUT, f))
-        else:
-            print("skip missing", f)
+    for src_name, dst_name in FILES:
+        s = next((os.path.join(d, src_name) for d in SOURCES if os.path.isfile(os.path.join(d, src_name))), None)
+        if s is None:
+            sys.exit("missing release file: " + src_name)
+        shutil.copy2(s, os.path.join(OUT, dst_name))
     for d in DIRS:
-        s = os.path.join(PKG, d)
-        if os.path.isdir(s):
-            shutil.copytree(s, os.path.join(OUT, d))
+        s = next((os.path.join(x, d) for x in SOURCES if os.path.isdir(os.path.join(x, d))), None)
+        if s is None:
+            sys.exit("missing release dir: " + d)
+        shutil.copytree(s, os.path.join(OUT, d))
     open(os.path.join(OUT, "dod3.default.ini"), "w", encoding="gbk", newline="\r\n").write(DEFAULT_INI)
     open(os.path.join(OUT, "README-zh.txt"), "w", encoding="gbk", newline="\r\n").write(README)
     rel = os.path.join(ROOT, "RELEASE_NOTES.md")

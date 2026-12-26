@@ -1180,7 +1180,7 @@ bool install_undub(const fs::path& base, const Source& s, const fs::path& stage,
  * Switched off (set_mod_enabled), the mod's files are in
  * game/modfiles/<id>/off/<kind>/<path> and <id>.off says so. */
 struct ModFile {
-    std::string kind;   /* "patch" or "tree" */
+    std::string kind;   /* "patch", "tree" or "dlc" (DLC folders a bundle mod brings, in the real DLC directory, 102) */
     fs::path rel;
     bool kept = false;
     bool toc = false;
@@ -1215,7 +1215,7 @@ std::vector<ModFile> list_parse(const std::vector<std::string>& lines)
         if (sl == std::string::npos || l.find("..") != std::string::npos) continue;
         m.kind = l.substr(0, sl);
         m.rel = fs::u8path(l.substr(sl + 1));
-        if ((m.kind != "patch" && m.kind != "tree") || m.rel.empty() || m.rel.is_absolute()) continue;
+        if ((m.kind != "patch" && m.kind != "tree" && m.kind != "dlc") || m.rel.empty() || m.rel.is_absolute()) continue;
         out.push_back(m);
     }
     return out;
@@ -1239,6 +1239,11 @@ bool list_write(const fs::path& base, const std::string& id, const std::vector<M
 
 fs::path mod_root(const fs::path& base, const std::string& kind)
 {
+#if DOD3_EBOOT == 102
+    /* A bundle mod's DLC folders (e.g. ALL_DLC's prologue, song and outfit folders) go where the title lists
+     * DLC from: the real DLC directory. The title walks that directory itself and cannot see the mods tree. */
+    if (kind == "dlc") return dlc_dir(base) / "USRDIR/DLC";
+#endif
     return kind == "patch" ? update_dir(base) / "USRDIR/PATCH" : mods_dir(base);
 }
 
@@ -1711,6 +1716,13 @@ bool planned_files(const fs::path& base, const Source& s, std::vector<ModFile>* 
         const std::string title = cid_title(pkg.content_id);
         for (const PkgEntry& e : pkg.entries) {
             const std::string to = e.dir ? "" : route_to_patch(base, mod_layout(title, e.name).value_or(""));
+#if DOD3_EBOOT == 102
+            static const std::string kDlcTree = "tree/game/NPHB00633/USRDIR/DLC/";
+            if (!s.provides.empty() && to.starts_with(kDlcTree)) {
+                out->push_back({ "dlc", fs::u8path(to.substr(kDlcTree.size())) });
+                continue;
+            }
+#endif
             const size_t sl = to.find('/');
             if (sl != std::string::npos) out->push_back({ to.substr(0, sl), fs::u8path(to.substr(sl + 1)) });
         }
@@ -1772,6 +1784,23 @@ bool install_mod(const fs::path& base, const Source& s, const fs::path& stage,
                          }))
             return false;
     }
+#if DOD3_EBOOT == 102
+    /* A bundle like ALL_DLC (a debug package carrying known DLC folders) must not stay in the mods tree: the title
+     * only finds DLC in its real DLC directory. Give those folders their own list kind, "dlc". */
+    if (!s.provides.empty()) {
+        const fs::path dlc_tree = part / "tree/game/NPHB00633/USRDIR/DLC";
+        if (fs::is_directory(dlc_tree, ec)) {
+            fs::create_directories(part / "dlc", ec);
+            for (fs::directory_iterator it(dlc_tree, ec), end; !ec && it != end; it.increment(ec)) {
+                const fs::path to = part / "dlc" / it->path().filename();
+                if (fs::exists(to, ec)) fs::remove_all(to, ec);
+                fs::rename(it->path(), to, ec);
+            }
+            std::error_code ec2;
+            fs::remove_all(part / "tree/game/NPHB00633/USRDIR/DLC", ec2);
+        }
+    }
+#endif
     ModInfo about = s.about;
     const fs::path patch = mod_root(base, "patch");
     /* Skip overwriting PATCH/SQEX03GAME.XXX when a routed/zipped 1.00 package
@@ -1791,7 +1820,12 @@ bool install_mod(const fs::path& base, const Source& s, const fs::path& stage,
      * decision: a second scan would also reinterpret known translations. */
     /* Reject an empty replacement before removing the installed mod. */
     const bool has_patch = fs::exists(part / "patch", ec), has_tree = fs::exists(part / "tree", ec);
-    if (!has_patch && !has_tree) {
+#if DOD3_EBOOT == 102
+    const bool has_dlc = fs::exists(part / "dlc", ec);
+#else
+    const bool has_dlc = false;
+#endif
+    if (!has_patch && !has_tree && !has_dlc) {
         *err = dod3::tr("nothing in it to install");
         return false;
     }
@@ -1810,7 +1844,11 @@ bool install_mod(const fs::path& base, const Source& s, const fs::path& stage,
         for (const ModRow& r : mods_read(base))
             if (r.id == s.id && r.in_patch()) listed = false;
     if (had_list && !(remove_mod(base, s.id, err) && compose_tocs(base, err))) return false;
-    const std::string where = has_patch ? (has_tree ? "patch,tree" : "patch") : "tree";
+    std::string where;
+    if (has_patch) where = "patch";
+    if (has_tree) where += where.empty() ? "tree" : ",tree";
+    if (has_dlc) where += where.empty() ? "dlc" : ",dlc";
+    if (where.empty()) where = "tree";
     const fs::path orig = modfiles_dir(base) / fs::u8path(s.id) / "orig";
     std::vector<ModFile> files;
     auto list_files = [&](const char* kind) {
@@ -1832,7 +1870,7 @@ bool install_mod(const fs::path& base, const Source& s, const fs::path& stage,
     };
     // Record the complete removal plan before moving any live files.
     if (listed && ((has_patch && !list_files("patch")) || (has_tree && !list_files("tree")) ||
-                   !list_write(base, s.id, files))) {
+                   (has_dlc && !list_files("dlc")) || !list_write(base, s.id, files))) {
         *err = dod3::trf("could not write {1}", utf8(list_file(base, s.id)));
         return false;
     }
@@ -1852,6 +1890,7 @@ bool install_mod(const fs::path& base, const Source& s, const fs::path& stage,
     }
     if (has_patch && !merge_move(part / "patch", patch, err)) return rollback();
     if (has_tree && !merge_move(part / "tree", mods_dir(base), err)) return rollback();
+    if (has_dlc && !merge_move(part / "dlc", mod_root(base, "dlc"), err)) return rollback();
     fs::remove_all(part, ec);
     if ((s.form == ModForm::Pkg || s.form == ModForm::Zip) &&
         (!about.content_id.empty() || !about.file.empty() || about.cp1251 || about.script || about.eboot ||
