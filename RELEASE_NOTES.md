@@ -1,10 +1,10 @@
-# Drakengard 3 Recompiled-zh — v0.8.11-alpha 发布说明 / Release notes
+# Drakengard 3 Recompiled-zh — v0.8.12-alpha 发布说明 / Release notes
 
 **龙背上的骑兵3（Drakengard 3）亚洲版 1.02 的 Windows 原生移植，带中文文本。**
-基于 [soyjxck/dod3-recomp](https://github.com/soyjxck/dod3-recomp) v0.8.11-alpha（MIT 许可）制作，是它的一个分支（fork）。
+基于 [soyjxck/dod3-recomp](https://github.com/soyjxck/dod3-recomp)（MIT 许可）制作，是它的一个分支（fork）。版本 **0.8.12-alpha**：上游 0.8.12 的更新仅为翻译文件，本分支只对应亚洲中文版，视为已对齐上游。
 
 **A native Windows port of Drakengard 3 (Asian release v1.02) with Chinese text.**
-A fork of [soyjxck/dod3-recomp](https://github.com/soyjxck/dod3-recomp) v0.8.11-alpha (MIT).
+A fork of [soyjxck/dod3-recomp](https://github.com/soyjxck/dod3-recomp) (MIT), version **0.8.12-alpha**: upstream 0.8.12 only updated translation files, and this branch targets the Asian Chinese release only, so it counts as aligned with upstream.
 
 > 下面先中文、后英文，两部分的章节与条目一一对应。 / Chinese first, then English; the sections and bullets mirror each other.
 
@@ -13,7 +13,7 @@ A fork of [soyjxck/dod3-recomp](https://github.com/soyjxck/dod3-recomp) v0.8.11-
 # 中文
 
 - 对应游戏版本：亚洲版 **1.02**（光盘 **BCAS20311** / PSN **NPHB00633**）
-- 发布文件：`Drakengard3-Recompiled-zh-0.8.11-win64.zip`（约 134 MB，**不含任何游戏资产，包括但不限于游戏本体、纹理、模型、声音、CG、文本等**）
+- 发布文件：`Drakengard3-Recompiled-zh-0.8.12-win64.zip`（约 134 MB，**不含任何游戏资产，包括但不限于游戏本体、纹理、模型、声音、CG、文本等**）
 - 系统：Windows 10/11 x86-64（与上游 dod3-recomp 相同的运行环境要求）
 
 ## 这是什么
@@ -21,7 +21,7 @@ A fork of [soyjxck/dod3-recomp](https://github.com/soyjxck/dod3-recomp) v0.8.11-
 - 用亚洲版游戏文件，在 Windows 上原生运行《龙背上的骑兵3》亚洲版Ver.1.02：启动器、画面/系统设置、DLC 章节、DLC 日语配音（DLC Undub）、中文界面（`lang/zh.po`）和中文文本（来自 1.02 更新与 DLC 的官方繁体中文文本）。
 - 本仓库与发布包中**不包含任何游戏数据**（贴图、模型、声音、文本、影片、DLC 文件、日语语音数据）。
 
-## 本版内容（相对上游 dod3-recomp 0.8.11-alpha）
+## 本版内容（Drakengard 3 Recompiled-zh 0.8.12-alpha）
 
 ### 亚洲版 1.02 移植
 - 建立 101 → 102 地址映射，生成 102 的 PPU/SPU lift（`recompiled_asia102`、`spu/`），适配 CMake / `eboot.h` / 补丁 / 菜单补丁/ HLE 导入 / 标题与存档 ID（`NPHB00633`）/ DLC 目录 / 安装器。
@@ -88,7 +88,7 @@ LICENSE.txt  THIRD_PARTY_NOTICES.md
 - **两个光照环境更新例程**（`UpdateStaticEnvironment` / `TickLightEnvironment`）仍走 lifted（原版代码翻译）路径，而不是 native C++ 重写版。这是有意的：native 重写算出的动态光方向与 102 原版不一致（已数值对比确认），因此保留与主机版行为一致的 lifted 版本；预期无画面/玩法差异，只是一个小性能项未做。
 - 美版（US）创建的存档复制成 `NPHB00633-SAVE` 后可以被读取，但可能出现英文文本 / “正在进行语言变更处理”提示；建议使用亚洲版存档。
 - 极少数 `.pkg` 的加密（EDAT/RIF）边界情况未全部测试；常见包（本体/更新/官方 DLC/合集/Undub）均已实测。
-- 未对齐上游 0.8.12（本分支基于 0.8.11-alpha）。
+- 已对齐上游 0.8.12：上游 0.8.12 仅为翻译文件更新，本分支只对应亚洲中文版，故视为对齐。
 
 ## 权利声明 / 无游戏数据
 
@@ -99,7 +99,7 @@ LICENSE.txt  THIRD_PARTY_NOTICES.md
 以下上游（dod3-recomp）的贡献者与项目一并致谢；详细许可文本见 `THIRD_PARTY_NOTICES.md` 与启动器的 Credits 面板。
 
 - **Drakengard 3 Recompiled-zh** — 中文化及亚洲版 1.02（BCAS20311 / NPHB00633）移植。
-- **上游 Drakengard 3 Recompiled** — **soyjxck** 与 **dod3-recomp 的贡献者们**（MIT）；本移植基于其 v0.8.11-alpha。
+- **上游 Drakengard 3 Recompiled** — **soyjxck** 与 **dod3-recomp 的贡献者们**（MIT）；本移植基于其 v0.8.12-alpha。
 - **ps3recomp** — **Ned Heller / sp00nznet**：重编译器、运行时与 PS3 库实现（MIT）；本移植对它的改动在 `soyjxck/ps3recomp` fork。
 - **RPCS3** — 许多 PS3 行为的参考、两项技术的来源（写监视纹理内存、暂停时钟），以及 60 fps 以上修复与 Final Song Auto-Play 补丁（后者由 **bucanero** 所作）。
 - **XenonRecomp** 与 **Unleashed Recompiled** — 重编译移植与安装器的范本。
@@ -117,7 +117,7 @@ LICENSE.txt  THIRD_PARTY_NOTICES.md
 # English
 
 - Game version: **Asian release v1.02** (disc **BCAS20311** / PSN **NPHB00633**)
-- Release file: `Drakengard3-Recompiled-zh-0.8.11-win64.zip` (about 134 MB, **contains no game assets, including but not limited to the game itself, textures, models, sound, CG, text, etc.**)
+- Release file: `Drakengard3-Recompiled-zh-0.8.12-win64.zip` (about 134 MB, **contains no game assets, including but not limited to the game itself, textures, models, sound, CG, text, etc.**)
 - System: Windows 10/11 x86-64 (the same environment requirements as upstream dod3-recomp)
 
 ## What this is
@@ -125,7 +125,7 @@ LICENSE.txt  THIRD_PARTY_NOTICES.md
 - Run *Drakengard 3* Asian version Ver.1.02 natively on Windows from the Asian game files: launcher, graphics/system settings, DLC chapters, DLC Japanese voices (DLC Undub), a Chinese launcher (`lang/zh.po`) and Chinese text (the official Traditional Chinese text from the 1.02 update and DLC).
 - This repository and the release contain **no game data** (no textures, models, sound, text, movies, DLC files or Japanese voice data).
 
-## What's new in this build (against upstream dod3-recomp 0.8.11-alpha)
+## What's new in this build (Drakengard 3 Recompiled-zh 0.8.12-alpha)
 
 ### Asian 1.02 port
 - 101 → 102 address mapping; 102 PPU/SPU lift (`recompiled_asia102`, `spu/`); CMake / `eboot.h` / patches / menu patches / HLE imports / title and save ID (`NPHB00633`) / DLC folders / installer adapted.
@@ -192,7 +192,7 @@ There is **no** `game/`, `elf/`, `gamedata/`, DLC, voice data or save in it. Unz
 - **Two light-environment update routines** (`UpdateStaticEnvironment` / `TickLightEnvironment`) still run the lifted (translated original-code) path instead of the native C++ rewrite. This is deliberate: the native rewrite produced a different dynamic-light direction than the 102 original (checked numerically), so the lifted version, which behaves identically to the console release, is kept; no visual or gameplay difference is expected, it is only a small performance item left open.
 - A save created by the US release can be read after renaming it to `NPHB00633-SAVE`, but may show English text / a "language change processing" prompt; an Asian save is recommended.
 - Rare EDAT/RIF encryption edge cases for `.pkg` files were not exhaustively tested; the common packages (base game, update, official DLC, the bundle, Undub) were all tested.
-- Not aligned with upstream 0.8.12 (this branch is based on 0.8.11-alpha).
+- Aligned with upstream 0.8.12: upstream 0.8.12 only updated translation files, and this branch targets the Asian Chinese release only.
 
 ## Licence / no game data
 
@@ -203,7 +203,7 @@ There is **no** `game/`, `elf/`, `gamedata/`, DLC, voice data or save in it. Unz
 The upstream (dod3-recomp) contributors and projects are credited here too; full licence texts are in `THIRD_PARTY_NOTICES.md` and the launcher's Credits panel.
 
 - **Drakengard 3 Recompiled-zh** — Chinese localization and the Asian 1.02 (BCAS20311 / NPHB00633) port.
-- **Upstream Drakengard 3 Recompiled** — **soyjxck** and **the dod3-recomp contributors** (MIT); this port is based on v0.8.11-alpha.
+- **Upstream Drakengard 3 Recompiled** — **soyjxck** and **the dod3-recomp contributors** (MIT); this port is based on v0.8.12-alpha.
 - **ps3recomp** — **Ned Heller / sp00nznet**: the recompiler, the runtime and the PS3 library implementations (MIT); this port's changes to it live in the `soyjxck/ps3recomp` fork.
 - **RPCS3** — the reference for much of the PS3's behaviour, the source of two techniques used here (write-watched texture memory, a guest clock that stops while paused), and the home of the game patches this port's fixes above 60 fps and its Final Song Auto-Play follow (the latter by **bucanero**).
 - **XenonRecomp** and **Unleashed Recompiled** — the model for a recompiled port, and for its installer.

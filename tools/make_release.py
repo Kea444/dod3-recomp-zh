@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD = os.path.join(ROOT, "build_asia102")
 # runtime files come from the build dir; shaders, config and notices from the repository
 SOURCES = [BUILD, ROOT]
-OUT = os.path.join(ROOT, "out", "release", "Drakengard3-Recompiled-zh-0.8.11-win64")
+OUT = os.path.join(ROOT, "out", "release", "Drakengard3-Recompiled-zh-0.8.12-win64")
 EXE = os.path.join(BUILD, "dod3.exe")
 
 FILES = [("SDL3.dll", "SDL3.dll"), ("z.dll", "z.dll"), ("gamecontrollerdb.txt", "gamecontrollerdb.txt"),

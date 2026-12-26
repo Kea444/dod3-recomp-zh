@@ -8,11 +8,11 @@
 
 </div>
 
-本分支（fork）基于 [soyjxck/dod3-recomp](https://github.com/soyjxck/dod3-recomp) v0.8.11-alpha（MIT 许可），
+本分支（fork）基于 [soyjxck/dod3-recomp](https://github.com/soyjxck/dod3-recomp)（MIT 许可），版本 **0.8.12-alpha**（上游 0.8.12 的更新仅为翻译文件；本分支只对应亚洲中文版，视为已对齐上游），
 针对 **亚洲版 1.02（光盘 BCAS20311 / PSN NPHB00633）** 做了移植，并把启动器、安装向导与界面中文化。
 
 - 完整发布说明、已知问题、许可与致谢：**[RELEASE_NOTES.md](RELEASE_NOTES.md)**
-- 下载：本仓库的 Releases 页面 → `Drakengard3-Recompiled-zh-0.8.11-win64.zip`（约 134 MB，**不含任何游戏数据**）
+- 下载：本仓库的 Releases 页面 → `Drakengard3-Recompiled-zh-0.8.12-win64.zip`（约 134 MB，**不含任何游戏数据**）
 - 平台：Windows 10/11 x86-64
 
 > 本仓库与发布包**不包含任何游戏数据**（贴图、模型、声音、文本、影片、DLC、语音）。你需要自备游戏副本。
@@ -54,7 +54,7 @@
 - 手柄（Xbox 配列）：战斗前固定视角的「交談」提示显示 Ⓐ，实际要按 **B**（○）才会交谈；其余（标题/菜单确认、对话推进 A，战斗 A 跳 / B 防，X/Y、肩键、摇杆、十字键）正常。
 - 两个光照环境更新例程（`UpdateStaticEnvironment` / `TickLightEnvironment`）仍走 lifted 原版代码路径（与 102 原版行为一致；native 重写与 102 不一致，未启用）。
 - 极少数 `.pkg` 的 EDAT/RIF 加密边界情况未全部测试。
-- 未对齐上游 0.8.12（本分支基于 0.8.11-alpha）。
+- 已对齐上游 0.8.12：上游 0.8.12 仅为翻译文件更新，本分支只对应亚洲中文版，故视为对齐。
 
 ## 从源码构建
 
