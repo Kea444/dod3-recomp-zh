@@ -29,7 +29,7 @@ A fork of [soyjxck/dod3-recomp](https://github.com/soyjxck/dod3-recomp) (MIT), v
 - DLC：6 个序章（Zero / One / Two / Three / Four / Five 的序章）、官方「服装配色变更 Costume Color Change」包均可安装；DLC 序章可配日语配音（DLC Undub）。
 
 ### 中文界面
-- 启动器 Settings → **游戏语言（Language）** 增加 **繁體中文**（`DOD3_LANGUAGE = zh-t`；繁體 = `zh-t`、简体 = `zh-s`。这是**游戏内文本/字幕**的语言，即官方繁体中文（`COALESCED_CHN.BIN`）；亚洲版只有这一份中文文本，所以旧配置里的 `zh-t`/`zh-s` 等任何中文写法都落到同一份官方繁体文本。
+- 启动器 Settings → **游戏语言（Language）** 增加 **繁體中文**（`DOD3_LANGUAGE = zh-t`；繁體 = `zh-t`、简体 = `zh-s`。这是**游戏内文本/字幕**的语言，即官方繁体中文（`COALESCED_CHN.BIN`）；亚洲版只有这一份中文文本，所以配置里的 `zh-t`/`zh-s` 等任何中文写法都落到同一份官方繁体文本。（English / Français 选项已移除，Language 行只保留这一项。）
 - 启动器/安装向导的界面语言是另一项：Settings → **启动器语言（Launcher Language）**，选简体中文（`DOD3_UI_LANGUAGE = zh`，默认）。界面简体、游戏文本繁体，两项互不影响。
 - 启动器全部界面、安装向导、提示文案中文化（`lang/zh.po` 1209/1209）；奖杯名为官方繁体中文。
 - 首次运行默认即中文：`dod3.default.ini` 里 `DOD3_UI_LANGUAGE = zh`、`DOD3_LANGUAGE = zh-t`、`DOD3_FPS = 60`；画面默认 **无边框**（`RSX_DISPLAY = borderless`）、渲染 1920×1080（`RSX_SCALE = 1.5`）、窗口/输出 1920×1080（`RSX_WINDOW = 1920x1080`）、升采样关闭（不设 `RSX_UPSCALE`）、锐化关闭（`RSX_UPSCALE_SHARPNESS = 0`）。
@@ -134,7 +134,7 @@ LICENSE.txt  THIRD_PARTY_NOTICES.md
 - DLC: the six prologue chapters (Zero / One / Two / Three / Four / Five) and the official "Costume Color Change" package can be installed; DLC prologues can use Japanese voices (DLC Undub).
 
 ### Chinese interface
-- Launcher Settings → **Language (the game text)** adds **繁體中文** (`DOD3_LANGUAGE = zh-t`; Traditional = `zh-t`, Simplified = `zh-s`). This is the **in-game text and subtitles** language, the official Traditional Chinese text (`COALESCED_CHN.BIN`); the Asian release has only this one Chinese text, so any Chinese spelling in old configs resolves to the same official Traditional text.
+- Launcher Settings → **Language (the game text)** adds **繁體中文** (`DOD3_LANGUAGE = zh-t`; Traditional = `zh-t`, Simplified = `zh-s`). This is the **in-game text and subtitles** language, the official Traditional Chinese text (`COALESCED_CHN.BIN`); the Asian release has only this one Chinese text, so any Chinese spelling in old configs resolves to the same official Traditional text. (The English / Français choices were removed: 繁體中文 is the only entry in the Language row.)
 - The launcher/setup interface language is a separate setting: Settings → **Launcher Language**, Simplified Chinese (`DOD3_UI_LANGUAGE = zh`, the default). Simplified interface, Traditional game text; the two do not affect each other.
 - The whole launcher, setup wizard and messages are in Chinese (`lang/zh.po` 1209/1209); trophy names are the official Traditional Chinese.
 - Chinese is the default on first run: `dod3.default.ini` sets `DOD3_UI_LANGUAGE = zh`, `DOD3_LANGUAGE = zh-t`, `DOD3_FPS = 60`; the picture defaults to **borderless** (`RSX_DISPLAY = borderless`), 1920×1080 internal rendering (`RSX_SCALE = 1.5`), 1920×1080 window/output (`RSX_WINDOW = 1920x1080`), upscaling off (no `RSX_UPSCALE`) and sharpening off (`RSX_UPSCALE_SHARPNESS = 0`).

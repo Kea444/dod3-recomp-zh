@@ -143,9 +143,10 @@ void extra_rows(std::vector<Dod3RowSpec>& rows)
 #if DOD3_EBOOT == 102
                      .desc = TR_NOOP("The game's text and subtitles: Traditional Chinese (the official Asian 1.02 text)."),
                      /* the 102 package carries one Chinese text (COALESCED_CHN.BIN): the official Traditional Chinese text */
-                     /* the user-facing code for Traditional Chinese is zh-t (Simplified would be zh-s); the title reads the
-                      * Asian package's only Chinese table with PS3_LANG=zh-s -- main.cpp maps DOD3_LANGUAGE=zh-t to it */
-                     .choices = { { nullptr, "English" }, { "fr", "Français" }, { "zh-t", "繁體中文" } } });
+                     /* Asian 1.02 only: its one game text is the official Traditional Chinese text. The user-facing code
+                      * for Traditional Chinese is zh-t; main.cpp maps it to the table the title reads (PS3_LANG zh-s).
+                      * English / Français (the 101 release's other game texts) are not offered. */
+                     .choices = { { "zh-t", "繁體中文" } } });
 #else
                      .desc = TR_NOOP("The game's text and subtitles. The disc has English and French."),
                      .choices = { { nullptr, "English" }, { "fr", "Français" } } });

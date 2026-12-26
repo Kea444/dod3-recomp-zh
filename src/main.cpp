@@ -3306,22 +3306,20 @@ int main(int argc, char** argv)
      * explicit PS3_LANG still picks another. */
     {
         const char* l = getenv("DOD3_LANGUAGE");
+#if DOD3_EBOOT == 102
+        (void)l;
+        /* This branch serves the Asian 1.02 release only. Its one game text is the official Traditional Chinese table
+         * (COALESCED_CHN.BIN), which the title reads when PS3_LANG is zh-s. DOD3_LANGUAGE = zh-t (繁體中文) is the
+         * launcher's only choice; any other value (old configs: zh-s, en, fr) means the same here. */
+        const char* lang = "zh-s";
+#else
         const char* lang = "en";
         if (l) {
             if (!strcmp(l, "fr")) lang = "fr";
-            /* the 102 package carries COALESCED_CHN.BIN (and CHT?): PS3_LANG's zh-s / zh-t */
             else if (!strcmp(l, "zh-s") || !strcmp(l, "zh") || !strcmp(l, "zh-cn") || !strcmp(l, "zh-hans")) lang = "zh-s";
-#if DOD3_EBOOT == 102
-            /* The user-facing codes keep their meaning: zh-t is Traditional Chinese, zh-s is Simplified. The Asian
-             * package has only one Chinese text (the official Traditional Chinese table, which the title picks when
-             * PS3_LANG is zh-s): zh-t (and every Chinese spelling, for old configs) therefore resolves to the table
-             * the title actually reads, PS3_LANG=zh-s. */
-            else if (!strcmp(l, "zh-t") || !strcmp(l, "zh-tw") || !strcmp(l, "zh-hk") || !strcmp(l, "zh-hant")) lang = "zh-s";
-            else if (!strcmp(l, "zh-s") || !strcmp(l, "zh") || !strcmp(l, "zh-cn") || !strcmp(l, "zh-hans")) lang = "zh-s";
-#else
             else if (!strcmp(l, "zh-t") || !strcmp(l, "zh-tw") || !strcmp(l, "zh-hk") || !strcmp(l, "zh-hant")) lang = "zh-t";
-#endif
         }
+#endif
         dod3_setenv("PS3_LANG", lang, 0);
     }
     /* The one firmware file the title loads: MultiStream fetches its MP3
