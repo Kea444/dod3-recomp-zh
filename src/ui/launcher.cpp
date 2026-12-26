@@ -1329,8 +1329,8 @@ struct Launcher : Kit {
         mod_card(kSpanish);
         mod_card(kRussian);
         mod_card(kTurkish);
+        mod_card(kUndub);   /* 102: not offered - the Asian DLC prologues already have Japanese voices */
 #endif
-        mod_card(kUndub);
         for (const auto& m : have.mods)
             if (!known_mod(m.first)) other_mod_card(m.first, m.second);
         ImGui::EndChild();

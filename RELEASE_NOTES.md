@@ -1,10 +1,10 @@
-# Drakengard 3 Recompiled-zh — v0.8.12-alpha 发布说明 / Release notes
+# Drakengard 3 Recompiled-zh — v0.8.13-alpha-zh 发布说明 / Release notes
 
 **龙背上的骑兵3（Drakengard 3）亚洲版 1.02 的 Windows 原生移植，带中文文本。**
-基于 [soyjxck/dod3-recomp](https://github.com/soyjxck/dod3-recomp)（MIT 许可）制作，是它的一个分支（fork）。版本 **0.8.12-alpha**：上游 0.8.12-alpha 的更新仅为翻译文件，本分支只对应亚洲中文版，视为已对齐上游。
+基于 [soyjxck/dod3-recomp](https://github.com/soyjxck/dod3-recomp)（MIT 许可）制作，是它的一个分支（fork）。版本 **v0.8.13-alpha-zh**：上游 0.8.12-alpha 的更新仅为翻译文件，本分支只对应亚洲中文版，视为已对齐上游。
 
 **A native Windows port of Drakengard 3 (Asian release v1.02) with Chinese text.**
-A fork of [soyjxck/dod3-recomp](https://github.com/soyjxck/dod3-recomp) (MIT), version **0.8.12-alpha**: upstream 0.8.12 only updated translation files, and this branch targets the Asian Chinese release only, so it counts as aligned with upstream.
+A fork of [soyjxck/dod3-recomp](https://github.com/soyjxck/dod3-recomp) (MIT), version **v0.8.13-alpha-zh**: upstream 0.8.12 only updated translation files, and this branch targets the Asian Chinese release only, so it counts as aligned with upstream.
 
 > 下面先中文、后英文，两部分的章节与条目一一对应。 / Chinese first, then English; the sections and bullets mirror each other.
 
@@ -13,7 +13,7 @@ A fork of [soyjxck/dod3-recomp](https://github.com/soyjxck/dod3-recomp) (MIT), v
 # 中文
 
 - 对应游戏版本：亚洲版 **1.02**（光盘 **BCAS20311** / PSN **NPHB00633**）
-- 发布文件：`Drakengard3-Recompiled-zh-0.8.12-win64.zip`（约 134 MB，**不含任何游戏资产，包括但不限于游戏本体、纹理、模型、声音、CG、文本等**）
+- 发布文件：`Drakengard3-Recompiled-zh-0.8.13-win64.zip`（约 134 MB，**不含任何游戏资产，包括但不限于游戏本体、纹理、模型、声音、CG、文本等**）
 - 系统：Windows 10/11 x86-64（与上游 dod3-recomp 相同的运行环境要求）
 
 ## What is this
@@ -21,7 +21,7 @@ A fork of [soyjxck/dod3-recomp](https://github.com/soyjxck/dod3-recomp) (MIT), v
 - 用亚洲版游戏文件，在 Windows 上原生运行《龙背上的骑兵3》亚洲版Ver.1.02：启动器、画面/系统设置、DLC 章节、DLC 日语配音（官方自带）、中文界面（`lang/zh.po`）和中文文本（来自官方繁体中文文本）。
 - 本仓库与发布包中**不包含任何游戏数据**（贴图、模型、声音、文本、影片、DLC 文件、日语语音数据）。
 
-## 本版内容（Drakengard 3 Recompiled-zh 0.8.12-alpha）
+## 本版内容（Drakengard 3 Recompiled-zh v0.8.13-alpha-zh）
 
 ### 亚洲版 1.02 移植
 - 建立 101 → 102 地址映射，生成 102 的 PPU/SPU lift（`recompiled_asia102`、`spu/`），适配 CMake / `eboot.h` / 补丁 / 菜单补丁/ HLE 导入 / 标题与存档 ID（`NPHB00633`）/ DLC 目录 / 安装器。
@@ -37,9 +37,9 @@ A fork of [soyjxck/dod3-recomp](https://github.com/soyjxck/dod3-recomp) (MIT), v
 
 ### 安装器 / DLC
 - 102 的 DLC 与模组落点修到 `game/NPHB00633/USRDIR/...`；支持官方 DLC `.pkg`、`ALL_DLC` 合集包（debug/自制包，安装为模组，名 “DRAG-ON DRAGOON 3 DOWNLOAD DATA”）、DLC Undub 模组文件夹。
-- **亚洲版 DLC 序章自带日语配音，不需要 DLC Undub（也不需要任何语音包 DLC）**：实测把 `DLC_JPV`/UNDUB 完全移除后，序章仍是日语配音（`ADDSCENARIO0000x` 内自带 `VO_*` 语音文件）。安装器仍支持 DLC Undub 文件夹（可选，非必需，会自动建 `DLC_JPV/UNDUB`）；102 的 DLC 页不列 “Japanese Voice Pack”。
+- **亚洲版 DLC 序章自带日语配音，不需要 DLC Undub（也不需要任何语音包 DLC）**：实测把 `DLC_JPV`/UNDUB 完全移除后，序章仍是日语配音（`ADDSCENARIO0000x` 内自带 `VO_*` 语音文件）。102 的 DLC 页不列 “Japanese Voice Pack”。
 - 通过模组安装的 DLC 目录（如 `ALL_DLC` 合集带来的 `ADDSCENARIO00000–00005`）也计入“已装 DLC”。
-- 安装向导「游戏文件」页的 **Add Folder…** 只用于含 `PS3_GAME` 的光盘文件夹；`.pkg` 用 **Add Files…**；Undub 等模组文件夹在 **模组（Mods）** 页用 **Add Folder…**。
+- 安装向导「游戏文件」页的 **Add Folder…** 只用于含 `PS3_GAME` 的光盘文件夹；`.pkg` 用 **Add Files…**；模组文件夹在 **模组（Mods）** 页用 **Add Folder…**。
 
 ## 下载包内容
 
@@ -64,7 +64,6 @@ LICENSE.txt  THIRD_PARTY_NOTICES.md
 3. **DLC**（自选）：
    - 官方 DLC 包（如「服装配色变更 Costume Color Change」等）→ 在向导/启动器的 **DLC** 页添加；
    - `ALL_DLC` 合集包（`HP0082-NPHB00633_00_Drag_On_Dragoon_3_ALL_DLC.pkg` 或同内容的 debug 包，标题 “DRAG-ON DRAGOON 3 DOWNLOAD DATA”，）；
-   - **DLC Undub** 模组（作者 Canzah、Slow；原型版 0.707；含 `GAME` 与 `ISO` 的文件夹）→ **亚洲版不需要**（序章 DLC 自带日语配音）；安装器仍可添加，属可选兼容。
 
 ## 安装步骤
 
@@ -72,7 +71,7 @@ LICENSE.txt  THIRD_PARTY_NOTICES.md
 2. 安装向导：
    - **Game Files**：Add Files 添加亚洲版本体（.pkg，或解密的 .iso）；Add Files 添加 1.02 更新包；
    - **DLC**（可选）：Add DLC Packages 添加你拥有的官方 DLC 包；
-   - **Mods**（可选）：Add Files 添加 `ALL_DLC` 合集包（DLC Undub 非必需，可省略）；
+   - **Mods**（可选）：Add Files 添加 `ALL_DLC` 合集包；
    - 点 Install，等待完成。
 3. 完成后在启动器点 **Play**。之后还可在启动器的 DLC / Mods 页面继续添加。
 
@@ -82,14 +81,14 @@ LICENSE.txt  THIRD_PARTY_NOTICES.md
 
 - 启动、标题、菜单、新游戏流程、AutoSave；中文文本 + 日语配音 + 正常读图/进入战斗；存档（亚洲版）读写正常。
 - 战斗、歌姬模式、道具、跳跃/闪避/锁定；DLC 6 序章、服装配色、BGM 在对应菜单出现/正常；DLC 序章日语配音（官方自带）正常。
-- 安装器：本体 pkg + 1.02 更新 pkg、官方 Costume 包、`ALL_DLC` 合集包、Undub 文件夹均实测安装成功；**完全移除 Undub 与语音包 DLC** 后，本体与序章仍均为日语（实测）。
+- 安装器：本体 pkg + 1.02 更新 pkg、官方 Costume 包、`ALL_DLC` 合集包均实测安装成功；本体与序章均为日语配音（序章 DLC 自带，实测）。
 
 ## 已知问题 / 限制
 
 - **手柄（Xbox 配列）：战斗前固定视角的「交談」提示显示 Ⓐ，实际要按 B（○）才会交谈。** 标题/菜单确认与对话推进用 A 正常，战斗中 A 跳跃 / B 防御也正常。原因：交谈动作在游戏 native 代码里写死为 ○，而提示图标按系统“进入键”设置绘制；修正需改 native 代码，暂缓（记为已知限制）。`DOD3_PAD_*` 重映射作用于整个游戏输入与提示图标，在启动器手柄面板交换 Cross/Circle 会连战斗 A/B 一起换。
 - **两个光照环境更新例程**（`UpdateStaticEnvironment` / `TickLightEnvironment`）仍走 lifted（原版代码翻译）路径，而不是 native C++ 重写版。这是有意的：native 重写算出的动态光方向与 102 原版不一致（已数值对比确认），因此保留与主机版行为一致的 lifted 版本；预期无画面/玩法差异，只是一个小性能项未做。
 - 美版（US）创建的存档复制成 `NPHB00633-SAVE` 后可以被读取，但可能出现英文文本 / “正在进行语言变更处理”提示；建议使用亚洲版存档。
-- 极少数 `.pkg` 的加密（EDAT/RIF）边界情况未全部测试；常见包（本体/更新/官方 DLC/合集/Undub）均已实测。
+- 极少数 `.pkg` 的加密（EDAT/RIF）边界情况未全部测试；常见包（本体/更新/官方 DLC/合集）均已实测。
 - 已对齐上游 0.8.12：上游 0.8.12 仅为翻译文件更新，本分支只对应亚洲中文版，故视为对齐。
 
 ## 权利声明 / 无游戏数据
@@ -110,7 +109,7 @@ LICENSE.txt  THIRD_PARTY_NOTICES.md
 - **Luma 的 Unreal Engine 3 移植** — HDR 调色方式；**dieg-go** — 自由相机与拍照模式（PR #46）。
 - 超分辨率：**NVIDIA DLSS**、**AMD FidelityFX Super Resolution**、**Intel XeSS**（各自许可）。
 - **RecompLauncher** 与 **Recomp Achievements**（elripalda）；**SDL_GameControllerDB** 社区；**Dear ImGui**（Omar Cornut）；**Inter**（Rasmus Andersson）。
-- **模组作者**：DLC Undub — **Canzah、Slow**（原型版 0.707）；西班牙语翻译 — **Traducciones Vacuno（TraduSquare）**。
+- **模组作者**：西班牙语翻译 — **Traducciones Vacuno（TraduSquare）**。
 - 其它：Dear ImGui、Inter、SDL3、zlib、rcheevos 等（见启动器 Credits 面板与 `THIRD_PARTY_NOTICES.md`）。
 - 本分支同样以 MIT 许可发布；原始版权声明见 `LICENSE.txt`。
 ---
@@ -119,7 +118,7 @@ LICENSE.txt  THIRD_PARTY_NOTICES.md
 # English
 
 - Game version: **Asian release v1.02** (disc **BCAS20311** / PSN **NPHB00633**)
-- Release file: `Drakengard3-Recompiled-zh-0.8.12-win64.zip` (about 134 MB, **contains no game assets, including but not limited to the game itself, textures, models, sound, CG, text, etc.**)
+- Release file: `Drakengard3-Recompiled-zh-0.8.13-win64.zip` (about 134 MB, **contains no game assets, including but not limited to the game itself, textures, models, sound, CG, text, etc.**)
 - System: Windows 10/11 x86-64 (the same environment requirements as upstream dod3-recomp)
 
 ## What this is
@@ -127,7 +126,7 @@ LICENSE.txt  THIRD_PARTY_NOTICES.md
 - Run *Drakengard 3* Asian version Ver.1.02 natively on Windows from the Asian game files: launcher, graphics/system settings, DLC chapters, DLC Japanese voices (built in), a Chinese launcher (`lang/zh.po`) and Chinese text (the official Traditional Chinese text from the 1.02 update and DLC).
 - This repository and the release contain **no game data** (no textures, models, sound, text, movies, DLC files or Japanese voice data).
 
-## What's new in this build (Drakengard 3 Recompiled-zh 0.8.12-alpha)
+## What's new in this build (Drakengard 3 Recompiled-zh v0.8.13-alpha-zh)
 
 ### Asian 1.02 port
 - 101 → 102 address mapping; 102 PPU/SPU lift (`recompiled_asia102`, `spu/`); CMake / `eboot.h` / patches / menu patches / HLE imports / title and save ID (`NPHB00633`) / DLC folders / installer adapted.
@@ -143,9 +142,9 @@ LICENSE.txt  THIRD_PARTY_NOTICES.md
 
 ### Installer / DLC
 - 102 DLC and mod destinations fixed to `game/NPHB00633/USRDIR/...`; supports official DLC `.pkg`, the `ALL_DLC` bundle (a debug/homebrew package installed as a mod, titled "DRAG-ON DRAGOON 3 DOWNLOAD DATA") and the DLC Undub mod folder.
-- **The Asian DLC prologues already have Japanese voices natively — no DLC Undub (and no voice pack DLC) is needed**: tested with `DLC_JPV`/UNDUB removed completely, the prologues were still in Japanese (the `ADDSCENARIO0000x` folders carry their own `VO_*` voice files). The setup still accepts the optional DLC Undub folder (not required; it creates the `DLC_JPV/UNDUB` layout itself); the 102 DLC page does not list "Japanese Voice Pack".
+- **The Asian DLC prologues already have Japanese voices natively — no DLC Undub (and no voice pack DLC) is needed**: tested with `DLC_JPV`/UNDUB removed completely, the prologues were still in Japanese (the `ADDSCENARIO0000x` folders carry their own `VO_*` voice files). The 102 DLC page does not list "Japanese Voice Pack".
 - DLC folders installed via a mod (e.g. `ADDSCENARIO00000–00005` brought by the `ALL_DLC` bundle) also count as installed DLC.
-- On the setup wizard's **Game Files** page **Add Folder…** is only for a disc folder holding `PS3_GAME`; `.pkg` files use **Add Files…**; mod folders such as the Undub use **Add Folder…** on the **Mods** page.
+- On the setup wizard's **Game Files** page **Add Folder…** is only for a disc folder holding `PS3_GAME`; `.pkg` files use **Add Files…**; mod folders use **Add Folder…** on the **Mods** page.
 
 ## Contents of the download
 
@@ -170,7 +169,6 @@ The release contains only the programs and documentation files listed above; it 
 3. **DLC** (optional):
    - official DLC packages (e.g. "Costume Color Change") → add them on the **DLC** page of the wizard / launcher;
    - the `ALL_DLC` bundle (`HP0082-NPHB00633_00_Drag_On_Dragoon_3_ALL_DLC.pkg` or a debug package with the same content, titled "DRAG-ON DRAGOON 3 DOWNLOAD DATA");
-   - the **DLC Undub** mod (by Canzah and Slow; prototype 0.707; the folder holding `GAME` and `ISO`) → **not needed on the Asian release** (its DLC prologues have Japanese voices natively); the setup still accepts it as optional compatibility.
 
 ## How to install
 
@@ -178,7 +176,7 @@ The release contains only the programs and documentation files listed above; it 
 2. In the setup wizard:
    - **Game Files**: Add Files for the Asian base game (a .pkg or a decrypted .iso); Add Files for the 1.02 update package;
    - **DLC** (optional): Add DLC Packages for the official DLC packages you own;
-   - **Mods** (optional): Add Files for the `ALL_DLC` bundle (DLC Undub is not needed and can be skipped);
+   - **Mods** (optional): Add Files for the `ALL_DLC` bundle;
    - press Install and wait for it to finish.
 3. Press **Play** in the launcher when it is done. More DLC / mods can be added later from the launcher's DLC / Mods pages.
 
@@ -188,14 +186,14 @@ The release contains only the programs and documentation files listed above; it 
 
 - Start-up, title, menus, new game, AutoSave; Chinese text + Japanese voices + normal loading/entering battles; Asian saves read and written correctly.
 - Battles, Intoner mode, items, jump/dodge/lock-on; the 6 DLC prologues, costume colours and BGM show up and work in their menus; Japanese voices in DLC prologues (built into the Asian DLC) work.
-- Installer: the base-game pkg + 1.02 update pkg, the official Costume package, the `ALL_DLC` bundle and the Undub folder were all installed successfully in tests; with **Undub and any voice pack DLC completely removed**, both the main story and the prologues were still in Japanese (tested).
+- Installer: the base-game pkg + 1.02 update pkg, the official Costume package and the `ALL_DLC` bundle were all installed successfully in tests; the main story and the prologues are voiced in Japanese (the DLC prologues carry their own voices; tested).
 
 ## Known issues / limitations
 
 - **Gamepad (Xbox layout): in the fixed-camera scene before some battles the "Talk" prompt shows Ⓐ, but talking actually needs B (Circle).** Confirm in titles/menus and advancing dialogue use A normally; in battle A jumps / B defends normally. The talk action is hard-coded to Circle in the game's native code while the prompt icon follows the console's "enter button" setting; fixing it needs a native patch and is deferred (recorded as a known limitation). The `DOD3_PAD_*` remaps apply to the whole game input and prompt icons — swapping Cross/Circle in the launcher's controller panel swaps the battle A/B actions too.
 - **Two light-environment update routines** (`UpdateStaticEnvironment` / `TickLightEnvironment`) still run the lifted (translated original-code) path instead of the native C++ rewrite. This is deliberate: the native rewrite produced a different dynamic-light direction than the 102 original (checked numerically), so the lifted version, which behaves identically to the console release, is kept; no visual or gameplay difference is expected, it is only a small performance item left open.
 - A save created by the US release can be read after renaming it to `NPHB00633-SAVE`, but may show English text / a "language change processing" prompt; an Asian save is recommended.
-- Rare EDAT/RIF encryption edge cases for `.pkg` files were not exhaustively tested; the common packages (base game, update, official DLC, the bundle, Undub) were all tested.
+- Rare EDAT/RIF encryption edge cases for `.pkg` files were not exhaustively tested; the common packages (base game, update, official DLC, the bundle) were all tested.
 - Aligned with upstream 0.8.12: upstream 0.8.12 only updated translation files, and this branch targets the Asian Chinese release only.
 
 ## Licence / no game data
@@ -216,6 +214,6 @@ The upstream (dod3-recomp) contributors and projects are credited here too; full
 - **Luma's Unreal Engine 3 ports** — the way the HDR picture is graded; **dieg-go** — the free camera and photo mode (PR #46).
 - Upscalers: **NVIDIA DLSS**, **AMD FidelityFX Super Resolution**, **Intel XeSS** (under their own licences).
 - **RecompLauncher** and **Recomp Achievements** (elripalda); the **SDL_GameControllerDB** community; **Dear ImGui** (Omar Cornut); **Inter** (Rasmus Andersson).
-- **Mod authors**: DLC Undub — **Canzah and Slow** (prototype 0.707); Spanish translation — **Traducciones Vacuno (TraduSquare)**.
+- **Mod authors**: Spanish translation — **Traducciones Vacuno (TraduSquare)**.
 - Others: Dear ImGui, Inter, SDL3, zlib, rcheevos and more (see the launcher's Credits panel and `THIRD_PARTY_NOTICES.md`).
 - This fork is released under the same MIT licence; the original copyright notice is in `LICENSE.txt`.

@@ -608,8 +608,8 @@ struct Wizard : Kit {
         mod_card(kSpanish);
         mod_card(kRussian);
         mod_card(kTurkish);
+        mod_card(kUndub);   /* 102: not offered - the Asian DLC prologues already have Japanese voices */
 #endif
-        mod_card(kUndub);
         /* others: added, or installed before */
         auto about_lines = [&](const ModInfo& about) {
             const std::string from = mod_source_line(about);
