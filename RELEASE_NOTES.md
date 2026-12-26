@@ -30,7 +30,7 @@ A fork of [soyjxck/dod3-recomp](https://github.com/soyjxck/dod3-recomp) (MIT), v
 
 ### 中文界面
 
-- **游戏内文本/字幕：官方繁体中文。** Settings → 游戏语言（Language）只保留 **繁體中文** 一项（`DOD3_LANGUAGE = zh-t`；繁體 = `zh-t`，简体 = `zh-s`）。亚洲版 1.02 只带这一份中文文本（`COALESCED_CHN.BIN`），所以游戏文本固定为繁体中文；旧配置里的 `zh-s` 等其他写法也同样显示这份繁体文本。English / Français 选项已移除。
+- **游戏内文本/字幕：官方繁体中文。** Settings → 游戏语言（Language）只保留 **繁體中文** 一项（`DOD3_LANGUAGE = zh-t`；繁體 = `zh-t`，简体 = `zh-s`）。亚洲版 1.02 只带这一份中文文本（`COALESCED_CHN.BIN`），所以游戏文本固定为繁体中文；旧配置里的 `zh-s` 等其他写法也同样显示这份繁体文本。
 - **启动器与安装向导界面：简体中文**（`lang/zh.po` 1209/1209；`DOD3_UI_LANGUAGE = zh`，默认）。界面语言在 Settings → 启动器语言（Launcher Language）里设置，与游戏文本语言互不影响。
 - 奖杯名为官方繁体中文。
 - 首次运行默认即中文：`dod3.default.ini` 里 `DOD3_UI_LANGUAGE = zh`、`DOD3_LANGUAGE = zh-t`、`DOD3_FPS = 60`；画面默认 **无边框**（`RSX_DISPLAY = borderless`）、渲染 1920×1080（`RSX_SCALE = 1.5`）、窗口/输出 1920×1080（`RSX_WINDOW = 1920x1080`）、升采样关闭（不设 `RSX_UPSCALE`）、锐化关闭（`RSX_UPSCALE_SHARPNESS = 0`）。
@@ -55,7 +55,7 @@ RELEASE_NOTES.md    本文件
 LICENSE.txt  THIRD_PARTY_NOTICES.md
 ```
 
-**没有** `game/`、`elf/`、`gamedata/`、DLC、语音数据、存档。解压到可写目录（不要放进 `Program Files`）。
+发布包只有上面这些程序与说明文件，不含游戏本体、DLC、语音和存档；这些会在你用安装向导导入自己的游戏包之后生成。请解压到有写入权限的普通文件夹（不要放 Program Files）。
 
 ## 自备
 
@@ -136,7 +136,7 @@ LICENSE.txt  THIRD_PARTY_NOTICES.md
 
 ### Chinese interface
 
-- **In-game text and subtitles: the official Traditional Chinese text.** Settings → Language (the game text) offers only **繁體中文** (`DOD3_LANGUAGE = zh-t`; Traditional = `zh-t`, Simplified = `zh-s`). The Asian 1.02 release ships only this one Chinese text (`COALESCED_CHN.BIN`), so the game text is fixed to it; old configs with `zh-s` or other values show the same Traditional text. The English / Français choices were removed.
+- **In-game text and subtitles: the official Traditional Chinese text.** Settings → Language (the game text) offers only **繁體中文** (`DOD3_LANGUAGE = zh-t`; Traditional = `zh-t`, Simplified = `zh-s`). The Asian 1.02 release ships only this one Chinese text (`COALESCED_CHN.BIN`), so the game text is fixed to it; old configs with `zh-s` or other values show the same Traditional text.
 - **Launcher and setup interface: Simplified Chinese** (`lang/zh.po` 1209/1209; `DOD3_UI_LANGUAGE = zh`, the default). The interface language is set under Settings → Launcher Language and is independent of the game text language.
 - Trophy names are the official Traditional Chinese.
 - Chinese is the default on first run: `dod3.default.ini` sets `DOD3_UI_LANGUAGE = zh`, `DOD3_LANGUAGE = zh-t`, `DOD3_FPS = 60`; the picture defaults to **borderless** (`RSX_DISPLAY = borderless`), 1920×1080 internal rendering (`RSX_SCALE = 1.5`), 1920×1080 window/output (`RSX_WINDOW = 1920x1080`), upscaling off (no `RSX_UPSCALE`) and sharpening off (`RSX_UPSCALE_SHARPNESS = 0`).
@@ -161,7 +161,7 @@ RELEASE_NOTES.md    this file
 LICENSE.txt  THIRD_PARTY_NOTICES.md
 ```
 
-There is **no** `game/`, `elf/`, `gamedata/`, DLC, voice data or save in it. Unzip to a writable folder (not `Program Files`).
+The release contains only the programs and documentation files listed above; it does not include the game data, DLC, voice data or saves — those are generated after you import your own game packages with the setup. Please unzip to an ordinary folder you have write access to (not `Program Files`).
 
 ## What to bring
 
