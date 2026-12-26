@@ -1,7 +1,7 @@
 # Drakengard 3 Recompiled-zh — v0.8.12-alpha 发布说明 / Release notes
 
 **龙背上的骑兵3（Drakengard 3）亚洲版 1.02 的 Windows 原生移植，带中文文本。**
-基于 [soyjxck/dod3-recomp](https://github.com/soyjxck/dod3-recomp)（MIT 许可）制作，是它的一个分支（fork）。版本 **0.8.12-alpha**：上游 0.8.12 的更新仅为翻译文件，本分支只对应亚洲中文版，视为已对齐上游。
+基于 [soyjxck/dod3-recomp](https://github.com/soyjxck/dod3-recomp)（MIT 许可）制作，是它的一个分支（fork）。版本 **0.8.12-alpha**：上游 0.8.12-alpha 的更新仅为翻译文件，本分支只对应亚洲中文版，视为已对齐上游。
 
 **A native Windows port of Drakengard 3 (Asian release v1.02) with Chinese text.**
 A fork of [soyjxck/dod3-recomp](https://github.com/soyjxck/dod3-recomp) (MIT), version **0.8.12-alpha**: upstream 0.8.12 only updated translation files, and this branch targets the Asian Chinese release only, so it counts as aligned with upstream.
@@ -16,7 +16,7 @@ A fork of [soyjxck/dod3-recomp](https://github.com/soyjxck/dod3-recomp) (MIT), v
 - 发布文件：`Drakengard3-Recompiled-zh-0.8.12-win64.zip`（约 134 MB，**不含任何游戏资产，包括但不限于游戏本体、纹理、模型、声音、CG、文本等**）
 - 系统：Windows 10/11 x86-64（与上游 dod3-recomp 相同的运行环境要求）
 
-## 这是什么
+## What is this
 
 - 用亚洲版游戏文件，在 Windows 上原生运行《龙背上的骑兵3》亚洲版Ver.1.02：启动器、画面/系统设置、DLC 章节、DLC 日语配音（DLC Undub）、中文界面（`lang/zh.po`）和中文文本（来自 1.02 更新与 DLC 的官方繁体中文文本）。
 - 本仓库与发布包中**不包含任何游戏数据**（贴图、模型、声音、文本、影片、DLC 文件、日语语音数据）。
@@ -29,9 +29,10 @@ A fork of [soyjxck/dod3-recomp](https://github.com/soyjxck/dod3-recomp) (MIT), v
 - DLC：6 个序章（Zero / One / Two / Three / Four / Five 的序章）、官方「服装配色变更 Costume Color Change」包均可安装；DLC 序章可配日语配音（DLC Undub）。
 
 ### 中文界面
-- 启动器 Settings → Language 增加 **繁體中文**（`DOD3_LANGUAGE = zh-s`）——这是**游戏文本**的语言（官方繁体中文）。亚洲版只有一个中文文本 `COALESCED_CHN.BIN`，所以游戏文本固定为官方繁体中文：任何中文写法都按 `zh-s` 处理。启动器/安装向导界面本身是简体中文。
-- 启动器全部界面、安装向导、提示文案中文化（`lang/zh.po` 1208/1208）；奖杯名为官方繁体中文。
-- 首次运行默认即中文：`dod3.default.ini` 里 `DOD3_UI_LANGUAGE = zh`、`DOD3_LANGUAGE = zh-s`、`DOD3_FPS = 60`；画面默认 **无边框**（`RSX_DISPLAY = borderless`）、渲染 1920×1080（`RSX_SCALE = 1.5`）、窗口/输出 1920×1080（`RSX_WINDOW = 1920x1080`）、升采样关闭（不设 `RSX_UPSCALE`）、锐化关闭（`RSX_UPSCALE_SHARPNESS = 0`）。
+- 启动器 Settings → **游戏语言（Language）** 增加 **繁體中文**（`DOD3_LANGUAGE = zh-t`；繁體 = `zh-t`、简体 = `zh-s`。这是**游戏内文本/字幕**的语言，即官方繁体中文（`COALESCED_CHN.BIN`）；亚洲版只有这一份中文文本，所以旧配置里的 `zh-t`/`zh-s` 等任何中文写法都落到同一份官方繁体文本。
+- 启动器/安装向导的界面语言是另一项：Settings → **启动器语言（Launcher Language）**，选简体中文（`DOD3_UI_LANGUAGE = zh`，默认）。界面简体、游戏文本繁体，两项互不影响。
+- 启动器全部界面、安装向导、提示文案中文化（`lang/zh.po` 1209/1209）；奖杯名为官方繁体中文。
+- 首次运行默认即中文：`dod3.default.ini` 里 `DOD3_UI_LANGUAGE = zh`、`DOD3_LANGUAGE = zh-t`、`DOD3_FPS = 60`；画面默认 **无边框**（`RSX_DISPLAY = borderless`）、渲染 1920×1080（`RSX_SCALE = 1.5`）、窗口/输出 1920×1080（`RSX_WINDOW = 1920x1080`）、升采样关闭（不设 `RSX_UPSCALE`）、锐化关闭（`RSX_UPSCALE_SHARPNESS = 0`）。
 
 ### 安装器 / DLC
 - 102 的 DLC 与模组落点修到 `game/NPHB00633/USRDIR/...`；支持官方 DLC `.pkg`、`ALL_DLC` 合集包（debug/自制包，安装为模组，名 “DRAG-ON DRAGOON 3 DOWNLOAD DATA”）、DLC Undub 模组文件夹。
@@ -133,9 +134,10 @@ LICENSE.txt  THIRD_PARTY_NOTICES.md
 - DLC: the six prologue chapters (Zero / One / Two / Three / Four / Five) and the official "Costume Color Change" package can be installed; DLC prologues can use Japanese voices (DLC Undub).
 
 ### Chinese interface
-- Launcher Settings → Language adds **繁體中文** (`DOD3_LANGUAGE = zh-s`) — the **game text** language (the official Traditional Chinese text). The Asian release has only one Chinese text, `COALESCED_CHN.BIN`, so the game text is pinned to that official Traditional Chinese text: any Chinese spelling is handled as `zh-s`. The launcher/setup interface itself is Simplified Chinese.
-- The whole launcher, setup wizard and messages are in Chinese (`lang/zh.po` 1208/1208); trophy names are the official Traditional Chinese.
-- Chinese is the default on first run: `dod3.default.ini` sets `DOD3_UI_LANGUAGE = zh`, `DOD3_LANGUAGE = zh-s`, `DOD3_FPS = 60`; the picture defaults to **borderless** (`RSX_DISPLAY = borderless`), 1920×1080 internal rendering (`RSX_SCALE = 1.5`), 1920×1080 window/output (`RSX_WINDOW = 1920x1080`), upscaling off (no `RSX_UPSCALE`) and sharpening off (`RSX_UPSCALE_SHARPNESS = 0`).
+- Launcher Settings → **Language (the game text)** adds **繁體中文** (`DOD3_LANGUAGE = zh-t`; Traditional = `zh-t`, Simplified = `zh-s`). This is the **in-game text and subtitles** language, the official Traditional Chinese text (`COALESCED_CHN.BIN`); the Asian release has only this one Chinese text, so any Chinese spelling in old configs resolves to the same official Traditional text.
+- The launcher/setup interface language is a separate setting: Settings → **Launcher Language**, Simplified Chinese (`DOD3_UI_LANGUAGE = zh`, the default). Simplified interface, Traditional game text; the two do not affect each other.
+- The whole launcher, setup wizard and messages are in Chinese (`lang/zh.po` 1209/1209); trophy names are the official Traditional Chinese.
+- Chinese is the default on first run: `dod3.default.ini` sets `DOD3_UI_LANGUAGE = zh`, `DOD3_LANGUAGE = zh-t`, `DOD3_FPS = 60`; the picture defaults to **borderless** (`RSX_DISPLAY = borderless`), 1920×1080 internal rendering (`RSX_SCALE = 1.5`), 1920×1080 window/output (`RSX_WINDOW = 1920x1080`), upscaling off (no `RSX_UPSCALE`) and sharpening off (`RSX_UPSCALE_SHARPNESS = 0`).
 
 ### Installer / DLC
 - 102 DLC and mod destinations fixed to `game/NPHB00633/USRDIR/...`; supports official DLC `.pkg`, the `ALL_DLC` bundle (a debug/homebrew package installed as a mod, titled "DRAG-ON DRAGOON 3 DOWNLOAD DATA") and the DLC Undub mod folder.

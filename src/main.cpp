@@ -3312,9 +3312,12 @@ int main(int argc, char** argv)
             /* the 102 package carries COALESCED_CHN.BIN (and CHT?): PS3_LANG's zh-s / zh-t */
             else if (!strcmp(l, "zh-s") || !strcmp(l, "zh") || !strcmp(l, "zh-cn") || !strcmp(l, "zh-hans")) lang = "zh-s";
 #if DOD3_EBOOT == 102
-            /* the Asian package has one Chinese text (COALESCED_CHN.BIN): zh-t would load the English INT table,
-             * so every Chinese spelling is pinned to Simplified Chinese here */
+            /* The user-facing codes keep their meaning: zh-t is Traditional Chinese, zh-s is Simplified. The Asian
+             * package has only one Chinese text (the official Traditional Chinese table, which the title picks when
+             * PS3_LANG is zh-s): zh-t (and every Chinese spelling, for old configs) therefore resolves to the table
+             * the title actually reads, PS3_LANG=zh-s. */
             else if (!strcmp(l, "zh-t") || !strcmp(l, "zh-tw") || !strcmp(l, "zh-hk") || !strcmp(l, "zh-hant")) lang = "zh-s";
+            else if (!strcmp(l, "zh-s") || !strcmp(l, "zh") || !strcmp(l, "zh-cn") || !strcmp(l, "zh-hans")) lang = "zh-s";
 #else
             else if (!strcmp(l, "zh-t") || !strcmp(l, "zh-tw") || !strcmp(l, "zh-hk") || !strcmp(l, "zh-hant")) lang = "zh-t";
 #endif
